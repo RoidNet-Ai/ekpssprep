@@ -1,0 +1,241 @@
+
+import 'dart:async';
+
+import 'package:material_ui/material_ui.dart';
+import 'package:shared_preferences/shared_preferences.dart';
+
+import '../../core/l10n/strings.dart';
+import '../../core/widgets/exam_text.dart';
+import '../../core/services/purchase_service.dart';
+import '../../data/questions.dart';
+import '../practice/question_page.dart' show recordAnswer;
+
+class MockPage extends StatefulWidget {
+  const MockPage({super.key});
+
+  @override
+  State<MockPage> createState() => _MockPageState();
+}
+
+class _MockPageState extends State<MockPage> {
+  List<Question>? _qs;
+  int _i = 0;
+  int _score = 0;
+  int? _picked;
+  bool _done = false;
+  int _best = -1;
+  int _extra = 0; // 0 none, 1 = +1/3, 2 = +2/3
+  int _left = 0;
+  Timer? _timer;
+
+  @override
+  void initState() {
+    super.initState();
+    SharedPreferences.getInstance().then((p) {
+      setState(() => _best = p.getInt('ekMockBest') ?? -1);
+    });
+  }
+
+  @override
+  void dispose() {
+    _timer?.cancel();
+    super.dispose();
+  }
+
+  void _start() {
+    _timer?.cancel();
+    final base = 30 * 60;
+    _left = base + base * _extra ~/ 3;
+    _timer = Timer.periodic(const Duration(seconds: 1), (_) {
+      if (!mounted || _done) return;
+      setState(() => _left--);
+      if (_left <= 0) _finish();
+    });
+    final shuffled = questions.toList()..shuffle();
+    setState(() {
+      _qs = shuffled.take(30).toList();
+      _i = 0;
+      _score = 0;
+      _picked = null;
+      _done = false;
+    });
+  }
+
+  Future<void> _finish() async {
+    _timer?.cancel();
+    if (_done) return;
+    final prefs = await SharedPreferences.getInstance();
+    if (_score > _best) {
+      _best = _score;
+      await prefs.setInt('ekMockBest', _score);
+    }
+    setState(() => _done = true);
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final t = context.t;
+    final lang = context.lang;
+    final pro = PurchaseService.proUnlocked;
+
+    if (!pro) {
+      return Center(
+        child: Padding(
+          padding: const EdgeInsets.all(24),
+          child: Column(mainAxisSize: MainAxisSize.min, children: [
+            const Icon(Icons.lock_outline, size: 48),
+            const SizedBox(height: 12),
+            Text(t('mockLocked'), textAlign: TextAlign.center),
+          ]),
+        ),
+      );
+    }
+
+    if (_qs == null) {
+      return Center(
+        child: Padding(
+          padding: const EdgeInsets.all(24),
+          child: Column(mainAxisSize: MainAxisSize.min, children: [
+            Text(t('mockTitle'),
+                style: Theme.of(context)
+                    .textTheme
+                    .headlineSmall
+                    ?.copyWith(fontWeight: FontWeight.w800)),
+            const SizedBox(height: 12),
+            Text(t('mockDesc'), textAlign: TextAlign.center),
+            if (_best >= 0) ...[
+              const SizedBox(height: 8),
+              Text(t('bestScore', {'n': '$_best', 'of': '30'}),
+                  style: const TextStyle(fontWeight: FontWeight.w700)),
+            ],
+            const SizedBox(height: 16),
+            Text(t('extraTime'),
+                style: const TextStyle(fontWeight: FontWeight.w700)),
+            const SizedBox(height: 8),
+            Wrap(spacing: 8, runSpacing: 8, alignment: WrapAlignment.center, children: [
+              for (final e in [
+                (0, 'extraNone'),
+                (1, 'extraThird'),
+                (2, 'extraTwoThirds'),
+              ])
+                ChoiceChip(
+                  label: Text(t(e.$2)),
+                  selected: _extra == e.$1,
+                  onSelected: (_) => setState(() => _extra = e.$1),
+                ),
+            ]),
+            const SizedBox(height: 16),
+            FilledButton.icon(
+              onPressed: _start,
+              icon: const Icon(Icons.play_arrow),
+              label: Text(t('mockStart')),
+            ),
+          ]),
+        ),
+      );
+    }
+
+    if (_done) {
+      return Center(
+        child: Padding(
+          padding: const EdgeInsets.all(24),
+          child: Column(mainAxisSize: MainAxisSize.min, children: [
+            Text(t('yourScore'),
+                style: Theme.of(context).textTheme.titleLarge),
+            if (_left <= 0) Text(t('timeUp')),
+            Text('$_score / 30',
+                style: Theme.of(context)
+                    .textTheme
+                    .displayMedium
+                    ?.copyWith(fontWeight: FontWeight.w800)),
+            const SizedBox(height: 16),
+            FilledButton.icon(
+              onPressed: _start,
+              icon: const Icon(Icons.replay),
+              label: Text(t('restart')),
+            ),
+          ]),
+        ),
+      );
+    }
+
+    final q = _qs![_i];
+    final answered = _picked != null;
+    final order = shuffledOrder(q);
+    final choiceList = q.choices(lang);
+    return ListView(
+      padding: const EdgeInsets.all(16),
+      children: [
+        LinearProgressIndicator(value: (_i + 1) / _qs!.length),
+        const SizedBox(height: 8),
+        Semantics(
+          label: t('timeLeft', {
+            'm': '${_left ~/ 60}',
+            's': (_left % 60).toString().padLeft(2, '0'),
+          }),
+          excludeSemantics: true,
+          child: Text(
+              t('timeLeft', {
+                'm': '${_left ~/ 60}',
+                's': (_left % 60).toString().padLeft(2, '0'),
+              }),
+              style: const TextStyle(fontWeight: FontWeight.w800, fontSize: 18)),
+        ),
+        const SizedBox(height: 8),
+        Text(t('questionOf', {'a': '${_i + 1}', 'b': '30'}),
+            style: Theme.of(context).textTheme.bodySmall),
+        const SizedBox(height: 8),
+        ExamText(q.q(lang),
+            style: const TextStyle(fontWeight: FontWeight.w800, fontSize: 18)),
+        const SizedBox(height: 16),
+        for (var i = 0; i < 4; i++)
+          Card(
+            color: !answered
+                ? null
+                : order[i] == q.correct
+                    ? Colors.green.shade100
+                    : i == _picked
+                        ? Colors.red.shade100
+                        : null,
+            child: ListTile(
+              leading: CircleAvatar(child: Text(String.fromCharCode(65 + i))),
+              title: ExamText(choiceList[order[i]], style: const TextStyle(fontSize: 18)),
+                trailing: !answered
+                  ? null
+                  : order[i] == q.correct
+                      ? const Icon(Icons.check_circle, semanticLabel: 'Doğru')
+                      : i == _picked
+                          ? const Icon(Icons.cancel, semanticLabel: 'Yanlış')
+                          : null,
+                minTileHeight: 64,
+              onTap: answered
+                  ? null
+                  : () {
+                      setState(() => _picked = i);
+                      if (order[i] == q.correct) _score++;
+                      recordAnswer(q.mod, order[i] == q.correct, q.id);
+                    },
+            ),
+          ),
+        if (answered) ...[
+          const SizedBox(height: 12),
+          ExamText('${t('explanation')}: ${q.exp(lang)}'),
+          const SizedBox(height: 12),
+          FilledButton(
+            onPressed: () {
+              if (_i + 1 >= _qs!.length) {
+                _finish();
+              } else {
+                setState(() {
+                  _i++;
+                  _picked = null;
+                });
+              }
+            },
+            child: Text(_i + 1 >= _qs!.length ? t('finish') : t('next')),
+          ),
+        ],
+      ],
+    );
+  }
+}

@@ -1,0 +1,94 @@
+import 'dart:io' show Platform;
+
+import 'package:flutter/foundation.dart';
+import 'package:flutter/services.dart';
+import 'package:purchases_flutter/purchases_flutter.dart';
+import 'package:shared_preferences/shared_preferences.dart';
+
+import '../config/app_config.dart';
+import '../config/iap_config.dart';
+
+class ProState {
+  const ProState({this.pro = false});
+  final bool pro;
+}
+
+enum PurchaseOutcome { success, cancelled, failed, unavailable }
+
+/// RevenueCat subscriptions (weekly / monthly / yearly) plus a lifetime
+/// one-time purchase. All grant the single `pro` entitlement. Without an SDK
+/// key nothing can be bought, so Pro features stay open rather than locking
+/// users out of something unbuyable.
+class PurchaseService {
+  PurchaseService._();
+
+  static final ValueNotifier<ProState> state = ValueNotifier(const ProState());
+  static bool disabled = false; // tests
+  static bool _configured = false;
+
+  /// True when a SDK key is present and purchases can work.
+  static bool get available => !disabled && AppConfig.iapEnabled && _configured;
+
+  static bool get proUnlocked => state.value.pro || !available;
+
+  static Future<void> init() async {
+    final prefs = await SharedPreferences.getInstance();
+    state.value = ProState(pro: prefs.getBool(IAPConfig.proStatusKey) ?? false);
+    if (disabled || !AppConfig.iapEnabled) return;
+    final key = Platform.isIOS ? IAPConfig.rcIosKey : IAPConfig.rcAndroidKey;
+    if (key.isEmpty) return;
+    try {
+      await Purchases.configure(PurchasesConfiguration(key));
+      _configured = true;
+      Purchases.addCustomerInfoUpdateListener(_apply);
+      _apply(await Purchases.getCustomerInfo());
+    } catch (e) {
+      debugPrint('Purchases init: $e');
+    }
+  }
+
+  static Future<void> _apply(CustomerInfo info) async {
+    final pro = info.entitlements.active.containsKey(IAPConfig.entitlementPro);
+    final prefs = await SharedPreferences.getInstance();
+    await prefs.setBool(IAPConfig.proStatusKey, pro);
+    await prefs.setBool(IAPConfig.premiumStatusKey, pro);
+    state.value = ProState(pro: pro);
+  }
+
+  static Future<Offerings?> offerings() async {
+    if (!available) return null;
+    try {
+      return await Purchases.getOfferings();
+    } catch (e) {
+      debugPrint('Offerings: $e');
+      return null;
+    }
+  }
+
+  static Future<PurchaseOutcome> buy(Package p) async {
+    if (!available) return PurchaseOutcome.unavailable;
+    try {
+      final r = await Purchases.purchase(PurchaseParams.package(p));
+      await _apply(r.customerInfo);
+      return PurchaseOutcome.success;
+    } on PlatformException catch (e) {
+      final code = PurchasesErrorHelper.getErrorCode(e);
+      return code == PurchasesErrorCode.purchaseCancelledError
+          ? PurchaseOutcome.cancelled
+          : PurchaseOutcome.failed;
+    } catch (_) {
+      return PurchaseOutcome.failed;
+    }
+  }
+
+  /// Returns true when something was restored.
+  static Future<bool?> restore() async {
+    if (!available) return null;
+    try {
+      await _apply(await Purchases.restorePurchases());
+      return state.value.pro;
+    } catch (_) {
+      return null;
+    }
+  }
+}

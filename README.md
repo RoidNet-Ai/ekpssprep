@@ -1,0 +1,24 @@
+# EKPSS Prep: Practice Questions
+
+Practice for the EKPSS (Engelli Kamu Personeli Seçme Sınavı). Idea 230 (research pack of Nov 30 2026).
+
+- Package: `com.roidnet.ekpssprep`
+- Flutter app. Interface TR + EN + AR (full RTL), dark and high-contrast themes, text size option. Question text is Turkish, as in the exam.
+- 83 original questions: Türkçe, Matematik, Atatürk İlkeleri ve İnkılap Tarihi, Temel Yurttaşlık, Türkiye Coğrafyası. 31 study cards.
+- Mock: 30 questions, 30 minutes (the official pace of 60 questions in 60 minutes), with +1/3 and +2/3 extra-time options.
+- Accessibility: read aloud (device tr-TR text-to-speech, flutter_tts), 64dp answer tiles, icons as well as colour for right and wrong, live-region feedback, semantic time label.
+- Monetization: first 30 questions free; Pro unlocks the rest (RevenueCat ids in lib/core/config/iap_config.dart). AdMob placeholders and Google test ids until the owner adds real ids. Store text mentions AdMob neutrally.
+
+## Provenance
+- Exam structure (Genel Yetenek + Genel Kültür, 60 questions, 60 minutes) and extra-time rules (30 min for low vision, 2/3 for reader/marker candidates, 1/3 for developmental and specific learning difficulties) come from the ÖSYM 2024 EKPSS guide (mirror: https://www.memurlar.net/common/news/documents/1092520/kilavuz_ekpd12022024.pdf). Users are told to check the current guide.
+- The 2026 EKPSS date (19 April 2026) is from https://www.osym.gov.tr/2026ekpss-basvurularin-alinmasi. No future date is claimed.
+- Subject distribution (15/15/10/6/3/5/6) is from press coverage (cumhuriyet.com.tr), labelled "gösterge" (indicative) in the cards.
+- Questions and explanations are original, not taken from past ÖSYM papers. Not affiliated with ÖSYM.
+
+## Owner notes
+- TalkBack/VoiceOver and large-text behaviour were not tested on a real device here. Do that before release.
+- Arabic UI uses Almarai only for UI text; Turkish content uses Roboto (Almarai lacks ğ ş İ ı).
+- The Turkish locale is an addition to the pack (EN+AR standard); the Turkish market is the target.
+
+## Gates
+`flutter analyze` clean; `flutter test` green; goldens via `flutter test --tags screenshots test/screenshot_test.dart`, visually inspected (TR, EN, AR).

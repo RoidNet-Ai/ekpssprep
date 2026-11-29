@@ -1,0 +1,14 @@
+-keep class io.flutter.** { *; }
+-dontwarn io.flutter.**
+-keep class com.google.firebase.** { *; }
+-dontwarn com.google.firebase.**
+-keep class com.google.android.gms.** { *; }
+-dontwarn com.google.android.gms.**
+-keep class com.android.billingclient.** { *; }
+-dontwarn com.android.billingclient.**
+-keepattributes *Annotation*, Signature, InnerClasses, EnclosingMethod
+-keep class com.google.android.gms.ads.** { *; }
+-dontwarn com.google.android.gms.ads.**
+-keep class com.google.android.ump.** { *; }
+-dontwarn com.google.android.ump.**
+-keepclassmembers enum * { *; }

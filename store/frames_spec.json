@@ -1,0 +1,104 @@
+{
+  "langs": {
+    "tr": [
+      {
+        "src": "tr_library",
+        "headline": "83 soru, 5 ders",
+        "pill": "SORU ÇÖZ"
+      },
+      {
+        "src": "tr_question",
+        "headline": "Soruları sesli dinleyin",
+        "pill": "SESLİ OKU"
+      },
+      {
+        "src": "tr_contrast",
+        "headline": "Yüksek karşıtlık, büyük yazı",
+        "pill": "ERİŞİLEBİLİR"
+      },
+      {
+        "src": "tr_glossary",
+        "headline": "Hızlı bilgi kartları",
+        "pill": "KARTLAR"
+      },
+      {
+        "src": "tr_stats",
+        "headline": "Zayıf derslerinizi görün",
+        "pill": "İLERLEME"
+      }
+    ],
+    "en": [
+      {
+        "src": "en_library",
+        "headline": "83 questions, 5 subjects",
+        "pill": "PRACTICE"
+      },
+      {
+        "src": "en_question",
+        "headline": "Hear every question",
+        "pill": "READ ALOUD"
+      },
+      {
+        "src": "en_contrast",
+        "headline": "High contrast, large text",
+        "pill": "ACCESSIBLE"
+      },
+      {
+        "src": "en_glossary",
+        "headline": "Quick study cards",
+        "pill": "CARDS"
+      },
+      {
+        "src": "en_stats",
+        "headline": "See your weak subjects",
+        "pill": "PROGRESS"
+      }
+    ],
+    "ar": [
+      {
+        "src": "ar_library",
+        "headline": "٨٣ سؤالا و٥ مواد",
+        "pill": "التدريب"
+      },
+      {
+        "src": "ar_question",
+        "headline": "استمع إلى كل سؤال",
+        "pill": "قراءة صوتية"
+      },
+      {
+        "src": "ar_contrast",
+        "headline": "تباين عالٍ وخط كبير",
+        "pill": "سهل الوصول"
+      },
+      {
+        "src": "ar_glossary",
+        "headline": "بطاقات مراجعة سريعة",
+        "pill": "البطاقات"
+      },
+      {
+        "src": "ar_stats",
+        "headline": "اعرف مواد ضعفك",
+        "pill": "التقدم"
+      }
+    ]
+  },
+  "c0": "EAF1FB",
+  "c1": "C5D8F2",
+  "pill": "FFC933",
+  "ink": "0B1F3A",
+  "nav_px": 360,
+  "titles": {
+    "tr": [
+      "EKPSS 2027",
+      "Soru Çözümü"
+    ],
+    "en": [
+      "EKPSS Prep 2027",
+      "Practice"
+    ],
+    "ar": [
+      "تحضير EKPSS 2027",
+      "أسئلة تدريب"
+    ]
+  }
+}
