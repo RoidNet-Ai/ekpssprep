@@ -1,6 +1,6 @@
 EKPSS (Engelli Kamu Personeli Seçme Sınavı) için sorularla çalışın: Genel Yetenek ve Genel Kültür konularında özgün sorular, deneme sınavı ve bilgi kartları.
 
-117 ÖZGÜN SORU
+137 ÖZGÜN SORU
 Türkçe, Matematik, Atatürk İlkeleri ve İnkılap Tarihi, Temel Yurttaşlık ve Türkiye Coğrafyası. Her sorunun kısa bir açıklaması var. Sorular özgündür, geçmiş ÖSYM sorusu değildir.
 
 30 SORULUK DENEME

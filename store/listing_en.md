@@ -1,10 +1,10 @@
 # EKPSS Prep: Practice Questions
 
-**Short:** 117 original EKPSS questions, mock exam, study cards, read aloud, easy to read
+**Short:** 137 original EKPSS questions, mock exam, study cards, read aloud, easy to read
 
 Practise for the EKPSS (Turkey's civil service exam for candidates with disabilities) with original Turkish-language questions, a mock exam and study cards covering General Ability and General Culture.
 
-117 ORIGINAL QUESTIONS
+137 ORIGINAL QUESTIONS
 Turkish, Mathematics, Atatürk's Principles and Republic History, Citizenship and Geography of Turkey. Every question has a short explanation. Questions are original, not past ÖSYM papers. Question text is in Turkish, as in the exam.
 
 30-QUESTION MOCK
@@ -24,4 +24,4 @@ The first 30 questions are free. Pro unlocks everything with a one-time purchase
 
 Important: this app is not affiliated with ÖSYM or any government body. Exam format and timing follow the ÖSYM 2024 EKPSS guide; the subject split is indicative. Always check the current official guide. Interface in Turkish, English or Arabic. Works offline. The free version may show Google AdMob ads.
 
-**What's new:** First release: 117 original questions, 30-question mock with extra-time options, study cards, high-contrast theme and read aloud.
+**What's new:** First release: 137 original questions, 30-question mock with extra-time options, study cards, high-contrast theme and read aloud.

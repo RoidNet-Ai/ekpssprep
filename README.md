@@ -4,7 +4,7 @@ Practice for the EKPSS (Engelli Kamu Personeli Seçme Sınavı). Idea 230 (resea
 
 - Package: `com.roidnet.ekpssprep`
 - Flutter app. Interface TR + EN + AR (full RTL), dark and high-contrast themes, text size option. Question text is Turkish, as in the exam.
-- 117 original questions: Türkçe, Matematik, Atatürk İlkeleri ve İnkılap Tarihi (Matematik 52 of them; Nov 30 2026: 34 math added, answers computed by script and checked against each explanation), Temel Yurttaşlık, Türkiye Coğrafyası. 31 study cards.
+- 137 original questions: Türkçe, Matematik, Atatürk İlkeleri ve İnkılap Tarihi (Matematik 52 of them; Nov 30 2026: 34 math added, answers computed by script and checked against each explanation), Temel Yurttaşlık, Türkiye Coğrafyası. 31 study cards.
 - Mock: 30 questions, 30 minutes (the official pace of 60 questions in 60 minutes), with +1/3 and +2/3 extra-time options.
 - Accessibility: read aloud (device tr-TR text-to-speech, flutter_tts), 64dp answer tiles, icons as well as colour for right and wrong, live-region feedback, semantic time label.
 - Monetization: first 30 questions free; Pro unlocks the rest (RevenueCat ids in lib/core/config/iap_config.dart). AdMob placeholders and Google test ids until the owner adds real ids. Store text mentions AdMob neutrally.
@@ -25,3 +25,6 @@ Practice for the EKPSS (Engelli Kamu Personeli Seçme Sınavı). Idea 230 (resea
 
 ## Exam facts card (added Nov 30 2026)
 The study-cards tab has an "About the exam" card (TR, EN, AR) with 5 notes. Source: ÖSYM news on the 2026-EKPSS, https://www.osym.gov.tr/ekpss-115-binden-fazla-adayin-katilimiyla-pazar-gunu-81-ilde-yapilacak . These are 2026 facts (levels, 60-question general ability and general culture tests, 60 minutes plus 20/30/40 extra minutes by disability group, 9/16/18 pt booklets, 4-year validity). The card tells users to read the 2027 guide once ÖSYM publishes it. Guide index: https://osym.gov.tr/2026ekpss-kilavuz-tablolar-ve-basvuru-bilgileri
+
+## Constitution questions (added Nov 30 2026)
+15 Temel Yurttaşlık questions are written from the text of the Türkiye Cumhuriyeti Anayasası published by TBMM (arts. 1 to 4, 10, 13, 19, 23, 28, 35, 38, 41, 42), https://cdn.tbmm.gov.tr/TbmmWeb/Yayinlar/Dosya/0e96a18f-24e8-41dd-ae87-18e19e3f4eb9.pdf . Each explanation cites the article. 5 Türkçe questions are original grammar items. Counts 117 to 137.
