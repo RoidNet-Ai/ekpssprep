@@ -1,10 +1,10 @@
 # EKPSS Hazırlık: Soru Çözümü
 
-**Short:** 83 özgün EKPSS sorusu, deneme, bilgi kartları, sesli okuma ve erişilebilir tema
+**Short:** 117 özgün EKPSS sorusu, deneme, bilgi kartları, sesli okuma ve erişilebilir tema
 
 EKPSS (Engelli Kamu Personeli Seçme Sınavı) için sorularla çalışın: Genel Yetenek ve Genel Kültür konularında özgün sorular, deneme sınavı ve bilgi kartları.
 
-83 ÖZGÜN SORU
+117 ÖZGÜN SORU
 Türkçe, Matematik, Atatürk İlkeleri ve İnkılap Tarihi, Temel Yurttaşlık ve Türkiye Coğrafyası. Her sorunun kısa bir açıklaması var. Sorular özgündür, geçmiş ÖSYM sorusu değildir.
 
 30 SORULUK DENEME
@@ -24,4 +24,4 @@ Derslere göre doğruluk oranınızı ve yanlış yaptığınız soruları gör�
 
 Önemli: Bu uygulama ÖSYM veya herhangi bir kamu kurumuyla bağlantılı değildir. Sınav yapısı ve süreler ÖSYM 2024 EKPSS kılavuzuna dayanır; ders dağılımı göstergedir. Güncel bilgi için her zaman ÖSYM'nin güncel kılavuzuna bakın. Arayüz Türkçe, İngilizce veya Arapça. İnternetsiz çalışır. Ücretsiz sürümde Google AdMob reklamları gösterilebilir.
 
-**What's new:** İlk sürüm: 83 özgün soru, 30 soruluk deneme, ek süre seçenekleri, bilgi kartları, yüksek karşıtlıklı tema ve sesli okuma.
+**What's new:** İlk sürüm: 117 özgün soru, 30 soruluk deneme, ek süre seçenekleri, bilgi kartları, yüksek karşıtlıklı tema ve sesli okuma.

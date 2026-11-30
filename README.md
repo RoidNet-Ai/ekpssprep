@@ -4,7 +4,7 @@ Practice for the EKPSS (Engelli Kamu Personeli Seçme Sınavı). Idea 230 (resea
 
 - Package: `com.roidnet.ekpssprep`
 - Flutter app. Interface TR + EN + AR (full RTL), dark and high-contrast themes, text size option. Question text is Turkish, as in the exam.
-- 83 original questions: Türkçe, Matematik, Atatürk İlkeleri ve İnkılap Tarihi, Temel Yurttaşlık, Türkiye Coğrafyası. 31 study cards.
+- 117 original questions: Türkçe, Matematik, Atatürk İlkeleri ve İnkılap Tarihi (Matematik 52 of them; Nov 30 2026: 34 math added, answers computed by script and checked against each explanation), Temel Yurttaşlık, Türkiye Coğrafyası. 31 study cards.
 - Mock: 30 questions, 30 minutes (the official pace of 60 questions in 60 minutes), with +1/3 and +2/3 extra-time options.
 - Accessibility: read aloud (device tr-TR text-to-speech, flutter_tts), 64dp answer tiles, icons as well as colour for right and wrong, live-region feedback, semantic time label.
 - Monetization: first 30 questions free; Pro unlocks the rest (RevenueCat ids in lib/core/config/iap_config.dart). AdMob placeholders and Google test ids until the owner adds real ids. Store text mentions AdMob neutrally.
