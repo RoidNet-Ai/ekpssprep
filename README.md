@@ -28,3 +28,5 @@ The study-cards tab has an "About the exam" card (TR, EN, AR) with 5 notes. Sour
 
 ## Constitution questions (added Nov 30 2026)
 15 Temel Yurttaşlık questions are written from the text of the Türkiye Cumhuriyeti Anayasası published by TBMM (arts. 1 to 4, 10, 13, 19, 23, 28, 35, 38, 41, 42), https://cdn.tbmm.gov.tr/TbmmWeb/Yayinlar/Dosya/0e96a18f-24e8-41dd-ae87-18e19e3f4eb9.pdf . Each explanation cites the article. 5 Türkçe questions are original grammar items. Counts 117 to 137. 21 Atatürk İlkeleri ve İnkılap Tarihi questions (to 156) are written from the MEB Atatürk chronology, https://www.meb.gov.tr/ataturk/Hayati/Kronoloji , each explanation names the source.
+
+12 Türkiye Coğrafyası questions (to 168; Coğrafya now 27) are written from the TÜBİTAK Ansiklopedi entry Türkiye Coğrafyası, https://ansiklopedi.tubitak.gov.tr/ansiklopedi/turkiye_cografyasi (area, temperature extremes, mean altitude, coastline, Pamukkale, Çukurpınar Düdeni, crops and chrome). Each explanation names the source. Nov 30 2026.
