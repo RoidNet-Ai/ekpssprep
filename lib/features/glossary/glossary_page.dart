@@ -39,6 +39,27 @@ class _GlossaryPageState extends State<GlossaryPage> {
         const SizedBox(height: 4),
         Text(t('questionsNote'), style: Theme.of(context).textTheme.bodySmall),
         const SizedBox(height: 12),
+        Card(
+          child: ExpansionTile(
+            leading: const Icon(Icons.info_outline),
+            title: Text(t('examFacts'),
+                style: const TextStyle(fontWeight: FontWeight.w800)),
+            childrenPadding: const EdgeInsets.fromLTRB(16, 0, 16, 16),
+            expandedCrossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              for (final i in [1, 2, 3, 4, 5]) ...[
+                Text(t('ef${i}t'),
+                    style: const TextStyle(fontWeight: FontWeight.w700)),
+                const SizedBox(height: 4),
+                Text(t('ef$i')),
+                const SizedBox(height: 4),
+                Text(t('ef${i}s'), style: Theme.of(context).textTheme.bodySmall),
+                const SizedBox(height: 12),
+              ],
+            ],
+          ),
+        ),
+        const SizedBox(height: 12),
         TextField(
           decoration: InputDecoration(
             hintText: t('searchGlossary'),

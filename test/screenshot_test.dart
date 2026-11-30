@@ -124,6 +124,11 @@ void main() {
       await tester.tap(find.text(allStrings[l]!['navGlossary']!));
       await _settle(tester);
       await _save(tester, '${l}_glossary');
+      await tester.tap(find.text(allStrings[l]!['examFacts']!));
+      await _settle(tester);
+      await _save(tester, '${l}_examfacts');
+      await tester.tap(find.text(allStrings[l]!['examFacts']!));
+      await _settle(tester);
       await tester.tap(find.text(allStrings[l]!['navStats']!));
       await _settle(tester);
       await _save(tester, '${l}_stats');

@@ -22,3 +22,6 @@ Practice for the EKPSS (Engelli Kamu Personeli Seçme Sınavı). Idea 230 (resea
 
 ## Gates
 `flutter analyze` clean; `flutter test` green; goldens via `flutter test --tags screenshots test/screenshot_test.dart`, visually inspected (TR, EN, AR).
+
+## Exam facts card (added Nov 30 2026)
+The study-cards tab has an "About the exam" card (TR, EN, AR) with 5 notes. Source: ÖSYM news on the 2026-EKPSS, https://www.osym.gov.tr/ekpss-115-binden-fazla-adayin-katilimiyla-pazar-gunu-81-ilde-yapilacak . These are 2026 facts (levels, 60-question general ability and general culture tests, 60 minutes plus 20/30/40 extra minutes by disability group, 9/16/18 pt booklets, 4-year validity). The card tells users to read the 2027 guide once ÖSYM publishes it. Guide index: https://osym.gov.tr/2026ekpss-kilavuz-tablolar-ve-basvuru-bilgileri
