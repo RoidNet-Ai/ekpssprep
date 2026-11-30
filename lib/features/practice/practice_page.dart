@@ -8,6 +8,7 @@ import '../../core/widgets/exam_text.dart';
 import '../../core/services/purchase_service.dart';
 import '../../core/store/app_store.dart';
 import '../../data/questions.dart';
+import '../study/study_page.dart';
 
 String modKey(String m) => 'mod${m[0].toUpperCase()}${m.substring(1)}';
 
@@ -42,6 +43,17 @@ class _PracticePageState extends ConsumerState<PracticePage> {
                 .headlineSmall
                 ?.copyWith(fontWeight: FontWeight.w800)),
         const SizedBox(height: 12),
+        Card(
+          child: ListTile(
+            leading: const Icon(Icons.event_note_outlined),
+            title: Text(t('studyTitle')),
+            subtitle: Text(t('studyReadiness')),
+            trailing: const Icon(Icons.chevron_right),
+            onTap: () => Navigator.of(context).push(
+                MaterialPageRoute<void>(builder: (_) => const StudyPage())),
+          ),
+        ),
+        const SizedBox(height: 4),
         SingleChildScrollView(
           scrollDirection: Axis.horizontal,
           child: Row(children: [

@@ -9,6 +9,7 @@ import '../../core/widgets/exam_text.dart';
 import '../../core/services/purchase_service.dart';
 import '../../data/questions.dart';
 import '../practice/question_page.dart' show recordAnswer;
+import '../study/study_data.dart';
 
 class MockPage extends StatefulWidget {
   const MockPage({super.key});
@@ -26,6 +27,8 @@ class _MockPageState extends State<MockPage> {
   int _best = -1;
   int _extra = 0; // 0 none, 1 = +1/3, 2 = +2/3
   int _left = 0;
+  int _deadlineMs = 0;
+  MockSnapshot? _saved;
   Timer? _timer;
 
   @override
@@ -33,6 +36,9 @@ class _MockPageState extends State<MockPage> {
     super.initState();
     SharedPreferences.getInstance().then((p) {
       setState(() => _best = p.getInt('ekMockBest') ?? -1);
+    });
+    loadMockSnapshot().then((s) {
+      if (mounted) setState(() => _saved = s);
     });
   }
 
@@ -42,15 +48,30 @@ class _MockPageState extends State<MockPage> {
     super.dispose();
   }
 
-  void _start() {
+  int _remaining() =>
+      ((_deadlineMs - DateTime.now().millisecondsSinceEpoch) / 1000).ceil();
+
+  Future<void> _persist(int index) => saveMockSnapshot(MockSnapshot(
+      ids: [for (final q in _qs!) q.id],
+      index: index,
+      score: _score,
+      deadlineMs: _deadlineMs,
+      extra: _extra));
+
+  void _runTimer() {
     _timer?.cancel();
-    final base = 30 * 60;
-    _left = base + base * _extra ~/ 3;
     _timer = Timer.periodic(const Duration(seconds: 1), (_) {
       if (!mounted || _done) return;
-      setState(() => _left--);
+      setState(() => _left = _remaining());
       if (_left <= 0) _finish();
     });
+  }
+
+  void _start() {
+    final base = 30 * 60;
+    final secs = base + base * _extra ~/ 3;
+    _deadlineMs = DateTime.now().millisecondsSinceEpoch + secs * 1000;
+    _left = secs;
     final shuffled = questions.toList()..shuffle();
     setState(() {
       _qs = shuffled.take(30).toList();
@@ -58,12 +79,39 @@ class _MockPageState extends State<MockPage> {
       _score = 0;
       _picked = null;
       _done = false;
+      _saved = null;
     });
+    _persist(0);
+    _runTimer();
+  }
+
+  void _resume() {
+    final snap = _saved;
+    if (snap == null) return;
+    final byId = {for (final q in questions) q.id: q};
+    final qs = [for (final id in snap.ids) byId[id]!];
+    _extra = snap.extra;
+    _deadlineMs = snap.deadlineMs;
+    _score = snap.score;
+    _left = _remaining();
+    setState(() {
+      _qs = qs;
+      _i = snap.index.clamp(0, qs.length - 1);
+      _picked = null;
+      _done = false;
+      _saved = null;
+    });
+    if (snap.index >= qs.length || _left <= 0) {
+      _finish();
+    } else {
+      _runTimer();
+    }
   }
 
   Future<void> _finish() async {
     _timer?.cancel();
     if (_done) return;
+    await clearMockSnapshot();
     final prefs = await SharedPreferences.getInstance();
     if (_score > _best) {
       _best = _score;
@@ -102,6 +150,33 @@ class _MockPageState extends State<MockPage> {
                     .headlineSmall
                     ?.copyWith(fontWeight: FontWeight.w800)),
             const SizedBox(height: 12),
+            if (_saved != null) ...[
+              Card(
+                child: Padding(
+                  padding: const EdgeInsets.all(12),
+                  child: Column(children: [
+                    Text(t('mockResumeTitle'),
+                        style: const TextStyle(fontWeight: FontWeight.w800)),
+                    const SizedBox(height: 4),
+                    Text(t('mockResumeBody'), textAlign: TextAlign.center),
+                    const SizedBox(height: 8),
+                    Wrap(spacing: 8, children: [
+                      FilledButton(
+                          key: const Key('mock_resume'),
+                          onPressed: _resume,
+                          child: Text(t('mockResume'))),
+                      OutlinedButton(
+                          onPressed: () async {
+                            await clearMockSnapshot();
+                            if (mounted) setState(() => _saved = null);
+                          },
+                          child: Text(t('mockDiscard'))),
+                    ]),
+                  ]),
+                ),
+              ),
+              const SizedBox(height: 12),
+            ],
             Text(t('mockDesc'), textAlign: TextAlign.center),
             if (_best >= 0) ...[
               const SizedBox(height: 8),
@@ -214,6 +289,7 @@ class _MockPageState extends State<MockPage> {
                       setState(() => _picked = i);
                       if (order[i] == q.correct) _score++;
                       recordAnswer(q.mod, order[i] == q.correct, q.id);
+                      _persist(_i + 1);
                     },
             ),
           ),
