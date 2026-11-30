@@ -123,7 +123,7 @@ class _QuestionPageState extends State<QuestionPage> {
                               : t('wrong'),
                           style: TextStyle(
                               fontWeight: FontWeight.w800,
-                              color: _picked == q.correct
+                              color: order[_picked!] == q.correct
                                   ? Colors.green.shade800
                                   : Colors.red.shade800)),
                       const SizedBox(height: 8),
