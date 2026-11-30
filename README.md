@@ -10,7 +10,7 @@ Practice for the EKPSS (Engelli Kamu Personeli Seçme Sınavı). Idea 230 (resea
 - Monetization: first 30 questions free; Pro unlocks the rest (RevenueCat ids in lib/core/config/iap_config.dart). AdMob placeholders and Google test ids until the owner adds real ids. Store text mentions AdMob neutrally.
 
 ## Provenance
-- Exam structure (Genel Yetenek + Genel Kültür, 60 questions, 60 minutes) and extra-time rules (30 min for low vision, 2/3 for reader/marker candidates, 1/3 for developmental and specific learning difficulties) come from the ÖSYM 2024 EKPSS guide (mirror: https://www.memurlar.net/common/news/documents/1092520/kilavuz_ekpd12022024.pdf). Users are told to check the current guide.
+- Exam structure (Genel Yetenek + Genel Kültür, 60 questions, 60 minutes) and extra-time rules (30 min for low vision, 2/3 for reader/marker candidates, 1/3 for developmental and specific learning difficulties) come from the ÖSYM 2024 EKPSS guide (official guide index: https://osym.gov.tr/2026ekpss-kilavuz-tablolar-ve-basvuru-bilgileri). Users are told to check the current guide.
 - The 2026 EKPSS date (19 April 2026) is from https://www.osym.gov.tr/2026ekpss-basvurularin-alinmasi. No future date is claimed.
 - Subject distribution (15/15/10/6/3/5/6) is from press coverage (cumhuriyet.com.tr), labelled "gösterge" (indicative) in the cards.
 - Questions and explanations are original, not taken from past ÖSYM papers. Not affiliated with ÖSYM.
