@@ -54,7 +54,8 @@ class RoidnetApp extends ConsumerWidget {
       builder: (context, child) => MediaQuery(
         data: MediaQuery.of(context).copyWith(
           textScaler: TextScaler.linear(
-              MediaQuery.of(context).textScaler.scale(1) * app.textScale),
+            MediaQuery.of(context).textScaler.scale(1) * app.textScale,
+          ),
         ),
         child: Theme(
           data: AppTheme.forLang(Theme.of(context), context.lang),

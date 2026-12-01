@@ -34,17 +34,25 @@ class _HomePageState extends State<HomePage> {
         onDestinationSelected: (i) => setState(() => _tab = i),
         destinations: [
           NavigationDestination(
-              icon: const Icon(Icons.quiz_outlined), label: t('navPractice')),
+            icon: const Icon(Icons.quiz_outlined),
+            label: t('navPractice'),
+          ),
           NavigationDestination(
-              icon: const Icon(Icons.timer_outlined), label: t('navMock')),
+            icon: const Icon(Icons.timer_outlined),
+            label: t('navMock'),
+          ),
           NavigationDestination(
-              icon: const Icon(Icons.menu_book_outlined),
-              label: t('navGlossary')),
+            icon: const Icon(Icons.menu_book_outlined),
+            label: t('navGlossary'),
+          ),
           NavigationDestination(
-              icon: const Icon(Icons.insights_outlined), label: t('navStats')),
+            icon: const Icon(Icons.insights_outlined),
+            label: t('navStats'),
+          ),
           NavigationDestination(
-              icon: const Icon(Icons.settings_outlined),
-              label: t('navSettings')),
+            icon: const Icon(Icons.settings_outlined),
+            label: t('navSettings'),
+          ),
         ],
       ),
     );

@@ -13,7 +13,8 @@ class Readiness {
 
   String? get weakest {
     if (byMod.isEmpty) return null;
-    final l = byMod.entries.toList()..sort((a, b) => a.value.compareTo(b.value));
+    final l = byMod.entries.toList()
+      ..sort((a, b) => a.value.compareTo(b.value));
     return l.first.key;
   }
 }
@@ -62,12 +63,13 @@ int suggestedGoal(int daysLeft) {
 
 /// An interrupted timed mock, so a killed app continues where it stopped.
 class MockSnapshot {
-  const MockSnapshot(
-      {required this.ids,
-      required this.index,
-      required this.score,
-      required this.deadlineMs,
-      required this.extra});
+  const MockSnapshot({
+    required this.ids,
+    required this.index,
+    required this.score,
+    required this.deadlineMs,
+    required this.extra,
+  });
   final List<String> ids;
   final int index;
   final int score;
@@ -75,12 +77,12 @@ class MockSnapshot {
   final int extra;
 
   Map<String, dynamic> toJson() => {
-        'ids': ids,
-        'i': index,
-        's': score,
-        'd': deadlineMs,
-        'x': extra,
-      };
+    'ids': ids,
+    'i': index,
+    's': score,
+    'd': deadlineMs,
+    'x': extra,
+  };
 
   static MockSnapshot? fromJson(Map<String, dynamic> j) {
     try {

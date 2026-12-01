@@ -13,10 +13,10 @@ const Map<String, String> langNativeNames = {
 const Set<String> rtlLangCodes = {'ar'};
 
 Map<String, Map<String, String>> get allStrings => {
-      'tr': trStrings,
-      'en': enStrings,
-      'ar': arStrings,
-    };
+  'tr': trStrings,
+  'en': enStrings,
+  'ar': arStrings,
+};
 
 extension Tr on BuildContext {
   String get lang {
@@ -161,14 +161,17 @@ const Map<String, String> enStrings = {
   'studyGoal': 'Daily question goal',
   'studyGoalSuggest': 'Suggested for your exam date: {n} a day',
   'studyReminder': 'Daily reminder',
-  'studyReminderHint': 'Optional. Asks for notification permission when you turn it on.',
+  'studyReminderHint':
+      'Optional. Asks for notification permission when you turn it on.',
   'studyReminderTime': 'Reminder time',
   'studyReminderBody': 'Time for today\'s {n} practice questions.',
   'studyReminderChannel': 'Study reminders',
-  'studyReminderDenied': 'Notifications are not allowed, so the reminder stays off.',
+  'studyReminderDenied':
+      'Notifications are not allowed, so the reminder stays off.',
   'studyTranslationNote': 'Arabic and Turkish text was written by the app team and has not been native-reviewed.',
   'mockResumeTitle': 'Unfinished mock exam',
-  'mockResumeBody': 'You have a mock exam in progress. Continue where you left off?',
+  'mockResumeBody':
+      'You have a mock exam in progress. Continue where you left off?',
   'mockResume': 'Continue',
   'mockDiscard': 'Discard',
   'navStudy': 'Study plan',
@@ -261,7 +264,8 @@ const Map<String, String> trStrings = {
   'restart': 'Tekrar dene',
   'yourScore': 'Puanınız',
   'mockStart': 'Denemeyi başlat',
-  'mockDesc': 'Her dersten 30 rastgele soru, süre sayacıyla. Gerekirse ek süre seçin.',
+  'mockDesc':
+      'Her dersten 30 rastgele soru, süre sayacıyla. Gerekirse ek süre seçin.',
   'mockLocked': 'Denemeler Pro kapsamındadır.',
   'extraTime': 'Ek süre',
   'extraNone': 'Yok (30 dk)',
@@ -304,10 +308,12 @@ const Map<String, String> trStrings = {
   'studyReminderTime': 'Hatırlatma saati',
   'studyReminderBody': 'Bugünün {n} sorusunu çözme zamanı.',
   'studyReminderChannel': 'Çalışma hatırlatıcıları',
-  'studyReminderDenied': 'Bildirimlere izin verilmedi, hatırlatıcı kapalı kalıyor.',
+  'studyReminderDenied':
+      'Bildirimlere izin verilmedi, hatırlatıcı kapalı kalıyor.',
   'studyTranslationNote': 'Arapça ve Türkçe metinler uygulama ekibi tarafından yazılmıştır, ana dili o olan biri tarafından gözden geçirilmemiştir.',
   'mockResumeTitle': 'Yarım kalan deneme',
-  'mockResumeBody': 'Devam eden bir deneme sınavın var. Kaldığın yerden devam edilsin mi?',
+  'mockResumeBody':
+      'Devam eden bir deneme sınavın var. Kaldığın yerden devam edilsin mi?',
   'mockResume': 'Devam et',
   'mockDiscard': 'Vazgeç',
   'navStudy': 'Çalışma planı',
@@ -400,7 +406,8 @@ const Map<String, String> arStrings = {
   'restart': 'حاول مجددا',
   'yourScore': 'نتيجتك',
   'mockStart': 'ابدأ الاختبار التجريبي',
-  'mockDesc': '٣٠ سؤالا عشوائيا من كل المواد مع مؤقت. اختر وقتا إضافيا إذا احتجت.',
+  'mockDesc':
+      '٣٠ سؤالا عشوائيا من كل المواد مع مؤقت. اختر وقتا إضافيا إذا احتجت.',
   'mockLocked': 'الاختبارات التجريبية ضمن النسخة الاحترافية.',
   'extraTime': 'وقت إضافي',
   'extraNone': 'بدون (٣٠ دقيقة)',
@@ -444,7 +451,8 @@ const Map<String, String> arStrings = {
   'studyReminderBody': 'حان وقت حل {n} من أسئلة اليوم.',
   'studyReminderChannel': 'تذكيرات الدراسة',
   'studyReminderDenied': 'الإشعارات غير مسموحة، لذلك يبقى التذكير متوقفًا.',
-  'studyTranslationNote': 'كتب فريق التطبيق النصوص العربية والتركية ولم يراجعها متحدث أصلي.',
+  'studyTranslationNote':
+      'كتب فريق التطبيق النصوص العربية والتركية ولم يراجعها متحدث أصلي.',
   'mockResumeTitle': 'اختبار تجريبي غير مكتمل',
   'mockResumeBody': 'لديك اختبار تجريبي قيد التنفيذ. هل تتابع من حيث توقفت؟',
   'mockResume': 'متابعة',

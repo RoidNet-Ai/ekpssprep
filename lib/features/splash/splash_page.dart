@@ -60,23 +60,25 @@ class _SplashPageState extends State<SplashPage> {
             children: [
               ClipRRect(
                 borderRadius: BorderRadius.circular(28),
-                child: Image.asset('assets/icon/icon.png', width: 112, height: 112),
+                child: Image.asset(
+                  'assets/icon/icon.png',
+                  width: 112,
+                  height: 112,
+                ),
               ),
               const SizedBox(height: 20),
               Text(
                 context.t('appName'),
                 style: Theme.of(context).textTheme.headlineSmall?.copyWith(
-                      color: Colors.white,
-                      fontWeight: FontWeight.w800,
-                    ),
+                  color: Colors.white,
+                  fontWeight: FontWeight.w800,
+                ),
                 textAlign: TextAlign.center,
               ),
               const SizedBox(height: 8),
               Text(
                 context.t('appTagline'),
-                style: Theme.of(context)
-                    .textTheme
-                    .bodyMedium
+                style: Theme.of(context).textTheme.bodyMedium
                     ?.copyWith(color: Colors.white70),
                 textAlign: TextAlign.center,
               ),
@@ -92,9 +94,7 @@ class _SplashPageState extends State<SplashPage> {
               const SizedBox(height: 12),
               Text(
                 _status,
-                style: Theme.of(context)
-                    .textTheme
-                    .labelMedium
+                style: Theme.of(context).textTheme.labelMedium
                     ?.copyWith(color: Colors.white70),
               ),
             ],

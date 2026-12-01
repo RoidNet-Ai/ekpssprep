@@ -4,7 +4,13 @@ import 'package:material_ui/material_ui.dart';
 /// font, so it stays correct inside the Arabic (right-to-left) interface and
 /// shows every Turkish letter (the bundled Arabic font has no ğ, ş, İ, ı).
 class ExamText extends StatelessWidget {
-  const ExamText(this.text, {super.key, this.style, this.maxLines, this.overflow});
+  const ExamText(
+    this.text, {
+    super.key,
+    this.style,
+    this.maxLines,
+    this.overflow,
+  });
   final String text;
   final TextStyle? style;
   final int? maxLines;

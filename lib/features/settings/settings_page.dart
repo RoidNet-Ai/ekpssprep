@@ -8,7 +8,6 @@ import 'package:url_launcher/url_launcher.dart';
 
 import '../../core/config/app_config.dart';
 import '../../core/l10n/strings.dart';
-import '../../core/services/feedback_service.dart';
 import '../../core/store/app_store.dart';
 
 /// Unified RoidNet settings: language, theme, rate, feedback, share,
@@ -43,10 +42,14 @@ class SettingsPage extends ConsumerWidget {
                     underline: const SizedBox.shrink(),
                     items: [
                       DropdownMenuItem(
-                          value: 'system', child: Text(t('themeSystem'))),
+                        value: 'system',
+                        child: Text(t('themeSystem')),
+                      ),
                       for (final c in supportedLangCodes)
                         DropdownMenuItem(
-                            value: c, child: Text(langNativeNames[c]!)),
+                          value: c,
+                          child: Text(langNativeNames[c]!),
+                        ),
                     ],
                     onChanged: (v) =>
                         ref.read(appProvider.notifier).setLang(v ?? 'system'),
@@ -61,13 +64,21 @@ class SettingsPage extends ConsumerWidget {
                     underline: const SizedBox.shrink(),
                     items: [
                       DropdownMenuItem(
-                          value: 'system', child: Text(t('themeSystem'))),
+                        value: 'system',
+                        child: Text(t('themeSystem')),
+                      ),
                       DropdownMenuItem(
-                          value: 'light', child: Text(t('themeLight'))),
+                        value: 'light',
+                        child: Text(t('themeLight')),
+                      ),
                       DropdownMenuItem(
-                          value: 'dark', child: Text(t('themeDark'))),
+                        value: 'dark',
+                        child: Text(t('themeDark')),
+                      ),
                       DropdownMenuItem(
-                          value: 'contrast', child: Text(t('themeContrast'))),
+                        value: 'contrast',
+                        child: Text(t('themeContrast')),
+                      ),
                     ],
                     onChanged: (v) =>
                         ref.read(appProvider.notifier).setTheme(v ?? 'system'),
@@ -82,11 +93,17 @@ class SettingsPage extends ConsumerWidget {
                     underline: const SizedBox.shrink(),
                     items: [
                       DropdownMenuItem(
-                          value: 1.0, child: Text(t('textSizeNormal'))),
+                        value: 1.0,
+                        child: Text(t('textSizeNormal')),
+                      ),
                       DropdownMenuItem(
-                          value: 1.3, child: Text(t('textSizeLarge'))),
+                        value: 1.3,
+                        child: Text(t('textSizeLarge')),
+                      ),
                       DropdownMenuItem(
-                          value: 1.6, child: Text(t('textSizeXL'))),
+                        value: 1.6,
+                        child: Text(t('textSizeXL')),
+                      ),
                     ],
                     onChanged: (v) =>
                         ref.read(appProvider.notifier).setTextScale(v ?? 1.0),
@@ -119,11 +136,6 @@ class SettingsPage extends ConsumerWidget {
                   },
                 ),
                 const Divider(height: 1),
-                ListTile(
-                  leading: const Icon(Icons.chat_bubble_outline),
-                  title: Text(t('feedback')),
-                  onTap: () => _showFeedback(context),
-                ),
                 const Divider(height: 1),
                 Builder(
                   builder: (tileContext) => ListTile(
@@ -131,13 +143,15 @@ class SettingsPage extends ConsumerWidget {
                     title: Text(t('shareApp')),
                     onTap: () {
                       final box = tileContext.findRenderObject() as RenderBox?;
-                      SharePlus.instance.share(ShareParams(
-                        text: t('shareText', {'url': AppConfig.playStoreUrl}),
-                        subject: t('shareSubject'),
-                        sharePositionOrigin: box != null
-                            ? box.localToGlobal(Offset.zero) & box.size
-                            : null,
-                      ));
+                      SharePlus.instance.share(
+                        ShareParams(
+                          text: t('shareText', {'url': AppConfig.playStoreUrl}),
+                          subject: t('shareSubject'),
+                          sharePositionOrigin: box != null
+                              ? box.localToGlobal(Offset.zero) & box.size
+                              : null,
+                        ),
+                      );
                     },
                   ),
                 ),
@@ -175,74 +189,31 @@ class SettingsPage extends ConsumerWidget {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Text(AppConfig.developerName,
-                      style: Theme.of(context)
-                          .textTheme
-                          .titleMedium
-                          ?.copyWith(fontWeight: FontWeight.w700)),
+                  Text(
+                    AppConfig.developerName,
+                    style: Theme.of(context).textTheme.titleMedium
+                        ?.copyWith(fontWeight: FontWeight.w700),
+                  ),
                   const SizedBox(height: 4),
                   Text(AppConfig.supportEmail),
                   const SizedBox(height: 8),
                   FutureBuilder<PackageInfo>(
                     future: PackageInfo.fromPlatform(),
-                    builder: (c, s) => Text(
-                        '${t('version')}: ${s.data?.version ?? '1.0.0'}'),
+                    builder: (c, s) =>
+                        Text('${t('version')}: ${s.data?.version ?? '1.0.0'}'),
                   ),
                   const SizedBox(height: 8),
-                  Text(t('aboutAds'),
-                      style: Theme.of(context).textTheme.bodySmall),
-                  Text(t('aboutData'),
-                      style: Theme.of(context).textTheme.bodySmall),
+                  Text(
+                    t('aboutAds'),
+                    style: Theme.of(context).textTheme.bodySmall,
+                  ),
+                  Text(
+                    t('aboutData'),
+                    style: Theme.of(context).textTheme.bodySmall,
+                  ),
                 ],
               ),
             ),
-          ),
-        ],
-      ),
-    );
-  }
-
-  void _showFeedback(BuildContext context) {
-    final message = TextEditingController();
-    final email = TextEditingController();
-    showDialog<void>(
-      context: context,
-      builder: (c) => AlertDialog(
-        title: Text(c.t('feedback')),
-        content: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            TextField(
-              controller: email,
-              decoration: InputDecoration(hintText: c.t('feedbackEmailHint')),
-              keyboardType: TextInputType.emailAddress,
-            ),
-            const SizedBox(height: 8),
-            TextField(
-              controller: message,
-              decoration: InputDecoration(hintText: c.t('feedbackHint')),
-              maxLines: 4,
-            ),
-          ],
-        ),
-        actions: [
-          TextButton(
-            onPressed: () => Navigator.of(c).pop(),
-            child: Text(c.t('maybeLater')),
-          ),
-          FilledButton(
-            onPressed: () async {
-              final text = message.text.trim();
-              if (text.isEmpty) return;
-              Navigator.of(c).pop();
-              await FeedbackService.send(
-                  message: text, email: email.text.trim(), language: Localizations.localeOf(context).languageCode);
-              if (context.mounted) {
-                ScaffoldMessenger.of(context).showSnackBar(
-                    SnackBar(content: Text(context.t('feedbackThanks'))));
-              }
-            },
-            child: Text(c.t('send')),
           ),
         ],
       ),

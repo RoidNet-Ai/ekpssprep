@@ -1,4 +1,3 @@
-
 import 'dart:async';
 
 import 'package:material_ui/material_ui.dart';
@@ -51,12 +50,15 @@ class _MockPageState extends State<MockPage> {
   int _remaining() =>
       ((_deadlineMs - DateTime.now().millisecondsSinceEpoch) / 1000).ceil();
 
-  Future<void> _persist(int index) => saveMockSnapshot(MockSnapshot(
+  Future<void> _persist(int index) => saveMockSnapshot(
+    MockSnapshot(
       ids: [for (final q in _qs!) q.id],
       index: index,
       score: _score,
       deadlineMs: _deadlineMs,
-      extra: _extra));
+      extra: _extra,
+    ),
+  );
 
   void _runTimer() {
     _timer?.cancel();
@@ -130,11 +132,14 @@ class _MockPageState extends State<MockPage> {
       return Center(
         child: Padding(
           padding: const EdgeInsets.all(24),
-          child: Column(mainAxisSize: MainAxisSize.min, children: [
-            const Icon(Icons.lock_outline, size: 48),
-            const SizedBox(height: 12),
-            Text(t('mockLocked'), textAlign: TextAlign.center),
-          ]),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              const Icon(Icons.lock_outline, size: 48),
+              const SizedBox(height: 12),
+              Text(t('mockLocked'), textAlign: TextAlign.center),
+            ],
+          ),
         ),
       );
     }
@@ -143,69 +148,90 @@ class _MockPageState extends State<MockPage> {
       return Center(
         child: Padding(
           padding: const EdgeInsets.all(24),
-          child: Column(mainAxisSize: MainAxisSize.min, children: [
-            Text(t('mockTitle'),
-                style: Theme.of(context)
-                    .textTheme
-                    .headlineSmall
-                    ?.copyWith(fontWeight: FontWeight.w800)),
-            const SizedBox(height: 12),
-            if (_saved != null) ...[
-              Card(
-                child: Padding(
-                  padding: const EdgeInsets.all(12),
-                  child: Column(children: [
-                    Text(t('mockResumeTitle'),
-                        style: const TextStyle(fontWeight: FontWeight.w800)),
-                    const SizedBox(height: 4),
-                    Text(t('mockResumeBody'), textAlign: TextAlign.center),
-                    const SizedBox(height: 8),
-                    Wrap(spacing: 8, children: [
-                      FilledButton(
-                          key: const Key('mock_resume'),
-                          onPressed: _resume,
-                          child: Text(t('mockResume'))),
-                      OutlinedButton(
-                          onPressed: () async {
-                            await clearMockSnapshot();
-                            if (mounted) setState(() => _saved = null);
-                          },
-                          child: Text(t('mockDiscard'))),
-                    ]),
-                  ]),
-                ),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Text(
+                t('mockTitle'),
+                style: Theme.of(context).textTheme.headlineSmall
+                    ?.copyWith(fontWeight: FontWeight.w800),
               ),
               const SizedBox(height: 12),
-            ],
-            Text(t('mockDesc'), textAlign: TextAlign.center),
-            if (_best >= 0) ...[
-              const SizedBox(height: 8),
-              Text(t('bestScore', {'n': '$_best', 'of': '30'}),
-                  style: const TextStyle(fontWeight: FontWeight.w700)),
-            ],
-            const SizedBox(height: 16),
-            Text(t('extraTime'),
-                style: const TextStyle(fontWeight: FontWeight.w700)),
-            const SizedBox(height: 8),
-            Wrap(spacing: 8, runSpacing: 8, alignment: WrapAlignment.center, children: [
-              for (final e in [
-                (0, 'extraNone'),
-                (1, 'extraThird'),
-                (2, 'extraTwoThirds'),
-              ])
-                ChoiceChip(
-                  label: Text(t(e.$2)),
-                  selected: _extra == e.$1,
-                  onSelected: (_) => setState(() => _extra = e.$1),
+              if (_saved != null) ...[
+                Card(
+                  child: Padding(
+                    padding: const EdgeInsets.all(12),
+                    child: Column(
+                      children: [
+                        Text(
+                          t('mockResumeTitle'),
+                          style: const TextStyle(fontWeight: FontWeight.w800),
+                        ),
+                        const SizedBox(height: 4),
+                        Text(t('mockResumeBody'), textAlign: TextAlign.center),
+                        const SizedBox(height: 8),
+                        Wrap(
+                          spacing: 8,
+                          children: [
+                            FilledButton(
+                              key: const Key('mock_resume'),
+                              onPressed: _resume,
+                              child: Text(t('mockResume')),
+                            ),
+                            OutlinedButton(
+                              onPressed: () async {
+                                await clearMockSnapshot();
+                                if (mounted) setState(() => _saved = null);
+                              },
+                              child: Text(t('mockDiscard')),
+                            ),
+                          ],
+                        ),
+                      ],
+                    ),
+                  ),
                 ),
-            ]),
-            const SizedBox(height: 16),
-            FilledButton.icon(
-              onPressed: _start,
-              icon: const Icon(Icons.play_arrow),
-              label: Text(t('mockStart')),
-            ),
-          ]),
+                const SizedBox(height: 12),
+              ],
+              Text(t('mockDesc'), textAlign: TextAlign.center),
+              if (_best >= 0) ...[
+                const SizedBox(height: 8),
+                Text(
+                  t('bestScore', {'n': '$_best', 'of': '30'}),
+                  style: const TextStyle(fontWeight: FontWeight.w700),
+                ),
+              ],
+              const SizedBox(height: 16),
+              Text(
+                t('extraTime'),
+                style: const TextStyle(fontWeight: FontWeight.w700),
+              ),
+              const SizedBox(height: 8),
+              Wrap(
+                spacing: 8,
+                runSpacing: 8,
+                alignment: WrapAlignment.center,
+                children: [
+                  for (final e in [
+                    (0, 'extraNone'),
+                    (1, 'extraThird'),
+                    (2, 'extraTwoThirds'),
+                  ])
+                    ChoiceChip(
+                      label: Text(t(e.$2)),
+                      selected: _extra == e.$1,
+                      onSelected: (_) => setState(() => _extra = e.$1),
+                    ),
+                ],
+              ),
+              const SizedBox(height: 16),
+              FilledButton.icon(
+                onPressed: _start,
+                icon: const Icon(Icons.play_arrow),
+                label: Text(t('mockStart')),
+              ),
+            ],
+          ),
         ),
       );
     }
@@ -214,22 +240,27 @@ class _MockPageState extends State<MockPage> {
       return Center(
         child: Padding(
           padding: const EdgeInsets.all(24),
-          child: Column(mainAxisSize: MainAxisSize.min, children: [
-            Text(t('yourScore'),
-                style: Theme.of(context).textTheme.titleLarge),
-            if (_left <= 0) Text(t('timeUp')),
-            Text('$_score / 30',
-                style: Theme.of(context)
-                    .textTheme
-                    .displayMedium
-                    ?.copyWith(fontWeight: FontWeight.w800)),
-            const SizedBox(height: 16),
-            FilledButton.icon(
-              onPressed: _start,
-              icon: const Icon(Icons.replay),
-              label: Text(t('restart')),
-            ),
-          ]),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Text(
+                t('yourScore'),
+                style: Theme.of(context).textTheme.titleLarge,
+              ),
+              if (_left <= 0) Text(t('timeUp')),
+              Text(
+                '$_score / 30',
+                style: Theme.of(context).textTheme.displayMedium
+                    ?.copyWith(fontWeight: FontWeight.w800),
+              ),
+              const SizedBox(height: 16),
+              FilledButton.icon(
+                onPressed: _start,
+                icon: const Icon(Icons.replay),
+                label: Text(t('restart')),
+              ),
+            ],
+          ),
         ),
       );
     }
@@ -250,39 +281,47 @@ class _MockPageState extends State<MockPage> {
           }),
           excludeSemantics: true,
           child: Text(
-              t('timeLeft', {
-                'm': '${_left ~/ 60}',
-                's': (_left % 60).toString().padLeft(2, '0'),
-              }),
-              style: const TextStyle(fontWeight: FontWeight.w800, fontSize: 18)),
+            t('timeLeft', {
+              'm': '${_left ~/ 60}',
+              's': (_left % 60).toString().padLeft(2, '0'),
+            }),
+            style: const TextStyle(fontWeight: FontWeight.w800, fontSize: 18),
+          ),
         ),
         const SizedBox(height: 8),
-        Text(t('questionOf', {'a': '${_i + 1}', 'b': '30'}),
-            style: Theme.of(context).textTheme.bodySmall),
+        Text(
+          t('questionOf', {'a': '${_i + 1}', 'b': '30'}),
+          style: Theme.of(context).textTheme.bodySmall,
+        ),
         const SizedBox(height: 8),
-        ExamText(q.q(lang),
-            style: const TextStyle(fontWeight: FontWeight.w800, fontSize: 18)),
+        ExamText(
+          q.q(lang),
+          style: const TextStyle(fontWeight: FontWeight.w800, fontSize: 18),
+        ),
         const SizedBox(height: 16),
         for (var i = 0; i < 4; i++)
           Card(
             color: !answered
                 ? null
                 : order[i] == q.correct
-                    ? Colors.green.shade100
-                    : i == _picked
-                        ? Colors.red.shade100
-                        : null,
+                ? Colors.green.shade100
+                : i == _picked
+                ? Colors.red.shade100
+                : null,
             child: ListTile(
               leading: CircleAvatar(child: Text(String.fromCharCode(65 + i))),
-              title: ExamText(choiceList[order[i]], style: const TextStyle(fontSize: 18)),
-                trailing: !answered
+              title: ExamText(
+                choiceList[order[i]],
+                style: const TextStyle(fontSize: 18),
+              ),
+              trailing: !answered
                   ? null
                   : order[i] == q.correct
-                      ? const Icon(Icons.check_circle, semanticLabel: 'Doğru')
-                      : i == _picked
-                          ? const Icon(Icons.cancel, semanticLabel: 'Yanlış')
-                          : null,
-                minTileHeight: 64,
+                  ? const Icon(Icons.check_circle, semanticLabel: 'Doğru')
+                  : i == _picked
+                  ? const Icon(Icons.cancel, semanticLabel: 'Yanlış')
+                  : null,
+              minTileHeight: 64,
               onTap: answered
                   ? null
                   : () {

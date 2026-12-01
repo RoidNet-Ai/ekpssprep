@@ -26,7 +26,8 @@ class _PracticePageState extends ConsumerState<PracticePage> {
   Widget build(BuildContext context) {
     final t = context.t;
     final pro = PurchaseService.proUnlocked;
-    final missed = ref.watch(prefsProvider).getStringList('ekMissed') ?? const [];
+    final missed =
+        ref.watch(prefsProvider).getStringList('ekMissed') ?? const [];
     var list = questions.toList();
     if (_mod == 'missed') {
       list = list.where((q) => missed.contains(q.id)).toList();
@@ -37,11 +38,11 @@ class _PracticePageState extends ConsumerState<PracticePage> {
     return ListView(
       padding: const EdgeInsets.all(16),
       children: [
-        Text(t('practiceTitle'),
-            style: Theme.of(context)
-                .textTheme
-                .headlineSmall
-                ?.copyWith(fontWeight: FontWeight.w800)),
+        Text(
+          t('practiceTitle'),
+          style: Theme.of(context).textTheme.headlineSmall
+              ?.copyWith(fontWeight: FontWeight.w800),
+        ),
         const SizedBox(height: 12),
         Card(
           child: ListTile(
@@ -49,73 +50,82 @@ class _PracticePageState extends ConsumerState<PracticePage> {
             title: Text(t('studyTitle')),
             subtitle: Text(t('studyReadiness')),
             trailing: const Icon(Icons.chevron_right),
-            onTap: () => Navigator.of(context).push(
-                MaterialPageRoute<void>(builder: (_) => const StudyPage())),
+            onTap: () => Navigator.of(
+              context,
+            ).push(MaterialPageRoute<void>(builder: (_) => const StudyPage())),
           ),
         ),
         const SizedBox(height: 4),
         SingleChildScrollView(
           scrollDirection: Axis.horizontal,
-          child: Row(children: [
-            Padding(
-              padding: const EdgeInsetsDirectional.only(end: 8),
-              child: ChoiceChip(
-                label: Text(t('all')),
-                selected: _mod == 'all',
-                onSelected: (_) => setState(() => _mod = 'all'),
-              ),
-            ),
-            Padding(
-              padding: const EdgeInsetsDirectional.only(end: 8),
-              child: ChoiceChip(
-                label: Text(t('missedChip', {'n': '${missed.length}'})),
-                selected: _mod == 'missed',
-                onSelected: (_) => setState(() => _mod = 'missed'),
-              ),
-            ),
-            for (final m in qMods)
+          child: Row(
+            children: [
               Padding(
                 padding: const EdgeInsetsDirectional.only(end: 8),
                 child: ChoiceChip(
-                  label: Text(t(modKey(m))),
-                  selected: _mod == m,
-                  onSelected: (_) => setState(() => _mod = m),
+                  label: Text(t('all')),
+                  selected: _mod == 'all',
+                  onSelected: (_) => setState(() => _mod = 'all'),
                 ),
               ),
-          ]),
+              Padding(
+                padding: const EdgeInsetsDirectional.only(end: 8),
+                child: ChoiceChip(
+                  label: Text(t('missedChip', {'n': '${missed.length}'})),
+                  selected: _mod == 'missed',
+                  onSelected: (_) => setState(() => _mod = 'missed'),
+                ),
+              ),
+              for (final m in qMods)
+                Padding(
+                  padding: const EdgeInsetsDirectional.only(end: 8),
+                  child: ChoiceChip(
+                    label: Text(t(modKey(m))),
+                    selected: _mod == m,
+                    onSelected: (_) => setState(() => _mod = m),
+                  ),
+                ),
+            ],
+          ),
         ),
         if (!pro) ...[
           const SizedBox(height: 8),
-          Text(t('freeBanner', {'n': '${IAPConfig.freeItemCount}'}),
-              style: Theme.of(context).textTheme.bodySmall),
+          Text(
+            t('freeBanner', {'n': '${IAPConfig.freeItemCount}'}),
+            style: Theme.of(context).textTheme.bodySmall,
+          ),
         ],
         const SizedBox(height: 12),
         if (_mod == 'missed' && list.isEmpty) Text(t('missedEmpty')),
         for (var i = 0; i < list.length; i++)
-          Builder(builder: (context) {
-            final q = list[i];
-            final idx = questions.indexOf(q);
-            final locked = !pro && idx >= IAPConfig.freeItemCount;
-            return Card(
-              child: ListTile(
-                leading: CircleAvatar(child: Text('${i + 1}')),
-                title: ExamText(q.q(context.lang),
+          Builder(
+            builder: (context) {
+              final q = list[i];
+              final idx = questions.indexOf(q);
+              final locked = !pro && idx >= IAPConfig.freeItemCount;
+              return Card(
+                child: ListTile(
+                  leading: CircleAvatar(child: Text('${i + 1}')),
+                  title: ExamText(
+                    q.q(context.lang),
                     maxLines: 2,
                     overflow: TextOverflow.ellipsis,
-                    style: const TextStyle(fontWeight: FontWeight.w600)),
-                subtitle: Text(t(modKey(q.mod))),
-                trailing: locked ? const Icon(Icons.lock_outline) : null,
-                onTap: () async {
-                  if (locked) {
-                    context.push('/paywall');
-                    return;
-                  }
-                  await context.push('/question/${q.id}');
-                  if (mounted) setState(() {});
-                },
-              ),
-            );
-          }),
+                    style: const TextStyle(fontWeight: FontWeight.w600),
+                  ),
+                  subtitle: Text(t(modKey(q.mod))),
+                  trailing: locked ? const Icon(Icons.lock_outline) : null,
+                  onTap: () async {
+                    if (locked) {
+                      context.push('/paywall');
+                      return;
+                    }
+                    await context.push('/question/${q.id}');
+                    if (mounted) setState(() {});
+                  },
+                ),
+              );
+            },
+          ),
       ],
     );
   }

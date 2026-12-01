@@ -1,6 +1,5 @@
 import 'dart:convert';
 
-
 import 'package:material_ui/material_ui.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -14,14 +13,20 @@ import 'practice_page.dart' show modKey;
 Future<void> recordAnswer(String mod, bool ok, [String? id]) async {
   final prefs = await SharedPreferences.getInstance();
   if (id != null) {
-    await prefs.setStringList('ekMissed',
-        updateMissed(prefs.getStringList('ekMissed') ?? const [], id, ok));
+    await prefs.setStringList(
+      'ekMissed',
+      updateMissed(prefs.getStringList('ekMissed') ?? const [], id, ok),
+    );
   }
   final raw = prefs.getString('ekStats');
-  final Map<String, dynamic> m =
-      raw == null ? {} : jsonDecode(raw) as Map<String, dynamic>;
+  final Map<String, dynamic> m = raw == null
+      ? {}
+      : jsonDecode(raw) as Map<String, dynamic>;
   final cur = (m[mod] as List?) ?? [0, 0];
-  m[mod] = [(cur[0] as num).toInt() + 1, (cur[1] as num).toInt() + (ok ? 1 : 0)];
+  m[mod] = [
+    (cur[0] as num).toInt() + 1,
+    (cur[1] as num).toInt() + (ok ? 1 : 0),
+  ];
   await prefs.setString('ekStats', jsonEncode(m));
 }
 
@@ -64,37 +69,46 @@ class _QuestionPageState extends State<QuestionPage> {
       body: ListView(
         padding: const EdgeInsets.all(16),
         children: [
-          Text(t('questionOf', {'a': '${idx + 1}', 'b': '${questions.length}'}),
-              style: Theme.of(context).textTheme.bodySmall),
+          Text(
+            t('questionOf', {'a': '${idx + 1}', 'b': '${questions.length}'}),
+            style: Theme.of(context).textTheme.bodySmall,
+          ),
           const SizedBox(height: 8),
-          ExamText(q.q(lang),
-              style:
-                  const TextStyle(fontWeight: FontWeight.w800, fontSize: 20)),
-          Text(t('questionsNote'), style: Theme.of(context).textTheme.bodySmall),
+          ExamText(
+            q.q(lang),
+            style: const TextStyle(fontWeight: FontWeight.w800, fontSize: 20),
+          ),
+          Text(
+            t('questionsNote'),
+            style: Theme.of(context).textTheme.bodySmall,
+          ),
           const SizedBox(height: 16),
           for (var i = 0; i < 4; i++)
             Card(
               color: !answered
                   ? null
                   : order[i] == q.correct
-                      ? Colors.green.shade100
-                      : i == _picked
-                          ? Colors.red.shade100
-                          : null,
+                  ? Colors.green.shade100
+                  : i == _picked
+                  ? Colors.red.shade100
+                  : null,
               child: ListTile(
-                leading: CircleAvatar(
-                    child: Text(String.fromCharCode(65 + i))),
-                title: ExamText(choiceList[order[i]],
-                    style: const TextStyle(fontSize: 18)),
+                leading: CircleAvatar(child: Text(String.fromCharCode(65 + i))),
+                title: ExamText(
+                  choiceList[order[i]],
+                  style: const TextStyle(fontSize: 18),
+                ),
                 trailing: !answered
                     ? null
                     : order[i] == q.correct
-                        ? const Icon(Icons.check_circle, semanticLabel: 'Doğru')
-                        : i == _picked
-                            ? const Icon(Icons.cancel, semanticLabel: 'Yanlış')
-                            : null,
-                contentPadding:
-                    const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
+                    ? const Icon(Icons.check_circle, semanticLabel: 'Doğru')
+                    : i == _picked
+                    ? const Icon(Icons.cancel, semanticLabel: 'Yanlış')
+                    : null,
+                contentPadding: const EdgeInsets.symmetric(
+                  horizontal: 16,
+                  vertical: 10,
+                ),
                 minTileHeight: 64,
                 onTap: answered
                     ? null
@@ -112,32 +126,38 @@ class _QuestionPageState extends State<QuestionPage> {
             Semantics(
               liveRegion: true,
               child: Card(
-              child: Padding(
-                padding: const EdgeInsets.all(16),
-                child: Column(
+                child: Padding(
+                  padding: const EdgeInsets.all(16),
+                  child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Text(
-                          order[_picked!] == q.correct
-                              ? t('correct')
-                              : t('wrong'),
-                          style: TextStyle(
-                              fontWeight: FontWeight.w800,
-                              color: order[_picked!] == q.correct
-                                  ? Colors.green.shade800
-                                  : Colors.red.shade800)),
+                        order[_picked!] == q.correct
+                            ? t('correct')
+                            : t('wrong'),
+                        style: TextStyle(
+                          fontWeight: FontWeight.w800,
+                          color: order[_picked!] == q.correct
+                              ? Colors.green.shade800
+                              : Colors.red.shade800,
+                        ),
+                      ),
                       const SizedBox(height: 8),
                       ExamText('${t('explanation')}: ${q.exp(lang)}'),
-                    ]),
+                    ],
+                  ),
+                ),
               ),
-            )),
+            ),
             const SizedBox(height: 12),
             if (idx + 1 < questions.length)
               FilledButton.icon(
                 onPressed: () => Navigator.of(context).pushReplacement(
-                    MaterialPageRoute(
-                        builder: (_) =>
-                            QuestionPage(questionId: questions[idx + 1].id))),
+                  MaterialPageRoute(
+                    builder: (_) =>
+                        QuestionPage(questionId: questions[idx + 1].id),
+                  ),
+                ),
                 icon: const Icon(Icons.arrow_forward),
                 label: Text(t('next')),
               ),

@@ -34,10 +34,17 @@ class _PaywallPageState extends State<PaywallPage> {
   List<Package> get _packages {
     final current = _offerings?.current;
     if (current == null) return [];
-    final order = [PackageType.weekly, PackageType.monthly, PackageType.annual, PackageType.lifetime];
+    final order = [
+      PackageType.weekly,
+      PackageType.monthly,
+      PackageType.annual,
+      PackageType.lifetime,
+    ];
     final list = [...current.availablePackages];
-    list.sort((a, b) =>
-        order.indexOf(a.packageType).compareTo(order.indexOf(b.packageType)));
+    list.sort(
+      (a, b) =>
+          order.indexOf(a.packageType).compareTo(order.indexOf(b.packageType)),
+    );
     return list;
   }
 
@@ -104,15 +111,16 @@ class _PaywallPageState extends State<PaywallPage> {
                 onPressed: () => context.pop(),
               ),
             ),
-            Icon(Icons.workspace_premium_rounded,
-                size: 72, color: AppColors.highlight),
+            Icon(
+              Icons.workspace_premium_rounded,
+              size: 72,
+              color: AppColors.highlight,
+            ),
             const SizedBox(height: 12),
             Text(
               t('upgradeTitle'),
               textAlign: TextAlign.center,
-              style: Theme.of(context)
-                  .textTheme
-                  .headlineSmall
+              style: Theme.of(context).textTheme.headlineSmall
                   ?.copyWith(fontWeight: FontWeight.w800),
             ),
             const SizedBox(height: 8),
@@ -155,16 +163,24 @@ class _PaywallPageState extends State<PaywallPage> {
               spacing: 16,
               children: [
                 InkWell(
-                  onTap: () => launchUrl(Uri.parse(AppConfig.termsOfUseUrl),
-                      mode: LaunchMode.externalApplication),
-                  child: Text(t('terms'),
-                      style: TextStyle(color: scheme.primary, fontSize: 12)),
+                  onTap: () => launchUrl(
+                    Uri.parse(AppConfig.termsOfUseUrl),
+                    mode: LaunchMode.externalApplication,
+                  ),
+                  child: Text(
+                    t('terms'),
+                    style: TextStyle(color: scheme.primary, fontSize: 12),
+                  ),
                 ),
                 InkWell(
-                  onTap: () => launchUrl(Uri.parse(AppConfig.privacyPolicyUrl),
-                      mode: LaunchMode.externalApplication),
-                  child: Text(t('privacy'),
-                      style: TextStyle(color: scheme.primary, fontSize: 12)),
+                  onTap: () => launchUrl(
+                    Uri.parse(AppConfig.privacyPolicyUrl),
+                    mode: LaunchMode.externalApplication,
+                  ),
+                  child: Text(
+                    t('privacy'),
+                    style: TextStyle(color: scheme.primary, fontSize: 12),
+                  ),
                 ),
               ],
             ),
@@ -214,25 +230,23 @@ class _PackageTile extends StatelessWidget {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Text(label,
-                        style: Theme.of(context)
-                            .textTheme
-                            .titleMedium
-                            ?.copyWith(fontWeight: FontWeight.w700)),
+                    Text(
+                      label,
+                      style: Theme.of(context).textTheme.titleMedium
+                          ?.copyWith(fontWeight: FontWeight.w700),
+                    ),
                     if (highlighted)
-                      Text(badge,
-                          style: Theme.of(context)
-                              .textTheme
-                              .labelSmall
-                              ?.copyWith(color: scheme.primary)),
+                      Text(
+                        badge,
+                        style: Theme.of(context).textTheme.labelSmall
+                            ?.copyWith(color: scheme.primary),
+                      ),
                   ],
                 ),
               ),
               Text(
                 package.storeProduct.priceString,
-                style: Theme.of(context)
-                    .textTheme
-                    .titleMedium
+                style: Theme.of(context).textTheme.titleMedium
                     ?.copyWith(fontWeight: FontWeight.w800),
               ),
             ],

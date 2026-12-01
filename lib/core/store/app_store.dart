@@ -23,13 +23,12 @@ class AppState {
     String? themeCode,
     double? textScale,
     Set<String>? favorites,
-  }) =>
-      AppState(
-        langCode: langCode ?? this.langCode,
-        themeCode: themeCode ?? this.themeCode,
-        textScale: textScale ?? this.textScale,
-        favorites: favorites ?? this.favorites,
-      );
+  }) => AppState(
+    langCode: langCode ?? this.langCode,
+    themeCode: themeCode ?? this.themeCode,
+    textScale: textScale ?? this.textScale,
+    favorites: favorites ?? this.favorites,
+  );
 }
 
 final appProvider = NotifierProvider<AppStore, AppState>(AppStore.new);

@@ -60,22 +60,25 @@ class AppUpdateService {
       final needsForce = force && min.isNotEmpty && newer(min, current);
       final needsOptional = latest.isNotEmpty && newer(latest, current);
       if ((!needsForce && !needsOptional) || !context.mounted) return;
-      final url = (level[Platform.isAndroid
-                  ? 'store_url_android'
-                  : 'store_url_ios'] ??
-              level['store_url'] ??
-              (Platform.isAndroid
-                  ? AppConfig.playStoreUrl
-                  : AppConfig.appStoreUrl))
-          as String;
+      final url =
+          (level[Platform.isAndroid ? 'store_url_android' : 'store_url_ios'] ??
+                  level['store_url'] ??
+                  (Platform.isAndroid
+                      ? AppConfig.playStoreUrl
+                      : AppConfig.appStoreUrl))
+              as String;
       final isAr = context.isAr;
-      final title = (isAr
-              ? level['update_title_ar'] ?? level['update_title_en']
-              : level['update_title_en'] ?? level['update_title_ar']) as String? ??
+      final title =
+          (isAr
+                  ? level['update_title_ar'] ?? level['update_title_en']
+                  : level['update_title_en'] ?? level['update_title_ar'])
+              as String? ??
           (isAr ? 'تحديث متوفر' : 'Update available');
-      final msg = (isAr
-              ? level['update_msg_ar'] ?? level['update_msg_en']
-              : level['update_msg_en'] ?? level['update_msg_ar']) as String? ??
+      final msg =
+          (isAr
+                  ? level['update_msg_ar'] ?? level['update_msg_en']
+                  : level['update_msg_en'] ?? level['update_msg_ar'])
+              as String? ??
           (isAr
               ? 'يتوفر إصدار أحدث من التطبيق.'
               : 'A newer version of the app is available.');
@@ -94,8 +97,10 @@ class AppUpdateService {
                   child: Text(isAr ? 'لاحقاً' : 'Later'),
                 ),
               FilledButton(
-                onPressed: () => launchUrl(Uri.parse(url),
-                    mode: LaunchMode.externalApplication),
+                onPressed: () => launchUrl(
+                  Uri.parse(url),
+                  mode: LaunchMode.externalApplication,
+                ),
                 child: Text(isAr ? 'تحديث' : 'Update'),
               ),
             ],
