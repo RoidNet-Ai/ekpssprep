@@ -4,7 +4,7 @@ import 'package:ekpssprep/data/questions.dart';
 
 void main() {
   test('question bank is valid', () {
-    expect(questions.length, 621);
+    expect(questions.length, 662);
     final ids = questions.map((q) => q.id).toSet();
     expect(ids.length, questions.length);
     for (final q in questions) {
