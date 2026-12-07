@@ -119,6 +119,9 @@ void main() {
       _go(tester, '/question/q0');
       await _settle(tester);
       await _save(tester, '${l}_question');
+      await tester.tap(find.text('B').first);
+      await _settle(tester);
+      await _save(tester, '${l}_answered');
       _go(tester, '/home');
       await _settle(tester);
       await tester.tap(find.text(allStrings[l]!['navGlossary']!));
