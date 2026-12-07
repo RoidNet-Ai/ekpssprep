@@ -36,7 +36,7 @@ extension Tr on BuildContext {
 }
 
 const Map<String, String> enStrings = {
-  'appName': 'EKPSS Prep 2027: Practice',
+  'appName': 'EKPSS Prep',
   'appTagline': 'Accessible practice for the EKPSS exam',
   'loading': 'Getting ready...',
   'ready': 'Ready',
@@ -178,7 +178,7 @@ const Map<String, String> enStrings = {
 };
 
 const Map<String, String> trStrings = {
-  'appName': 'EKPSS 2027 Soru Çözümü Deneme',
+  'appName': 'EKPSS Hazırlık',
   'appTagline': 'EKPSS için erişilebilir soru çözümü',
   'loading': 'Hazırlanıyor...',
   'ready': 'Hazır',
@@ -320,7 +320,7 @@ const Map<String, String> trStrings = {
 };
 
 const Map<String, String> arStrings = {
-  'appName': 'تحضير EKPSS 2027 أسئلة تدريب',
+  'appName': 'تحضير EKPSS',
   'appTagline': 'تدريب سهل الوصول لاختبار EKPSS',
   'loading': 'جارٍ التجهيز...',
   'ready': 'جاهز',
