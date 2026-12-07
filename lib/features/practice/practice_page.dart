@@ -192,7 +192,7 @@ class _PracticePageState extends ConsumerState<PracticePage> {
                               borderRadius: BorderRadius.circular(3),
                             ),
                             const SizedBox(height: 4),
-                            Text('$done / $n', style: tt.bodySmall),
+                            Text('\u2066$done / $n\u2069', style: tt.bodySmall),
                           ],
                         ),
                       ),
