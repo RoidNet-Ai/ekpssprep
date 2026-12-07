@@ -32,3 +32,6 @@ The study-cards tab has an "About the exam" card (TR, EN, AR) with 5 notes. Sour
 12 Türkiye Coğrafyası questions (to 168; Coğrafya 27) are written from the TÜBİTAK Ansiklopedi entry Türkiye Coğrafyası, https://ansiklopedi.tubitak.gov.tr/ansiklopedi/turkiye_cografyasi (area, temperature extremes, mean altitude, coastline, Pamukkale, Çukurpınar Düdeni, crops and chrome). Each explanation names the source. Nov 30 2026.
 
 10 more Türkiye Coğrafyası questions (to 178; Coğrafya now 37) are written from the MEB Coğrafya 10 ders kitabı (EBA), https://ogmmateryal.eba.gov.tr/panel/upload/etkilesimli/kitap/cografya/10/unite1/files/basic-html/page49.html and page76.html (landforms, horst, volcanic mountains, peak heights, Çanakkale Boğazı, Ege coast). Each explanation names the source. Note: this book gives mean altitude 1132 m and TÜBİTAK gives 1131 m; the 1131 m question cites TÜBİTAK. Nov 30 2026.
+
+## RevenueCat keys
+Public RevenueCat SDK keys (not secrets) are in `revenuecat.dart_defines.json`. Build with `flutter build ... --dart-define-from-file=revenuecat.dart_defines.json`; the code reads `RC_IOS_KEY` / `RC_ANDROID_KEY` via `String.fromEnvironment`. For CI, pass the same two values as dart-defines.
