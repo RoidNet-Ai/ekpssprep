@@ -85,9 +85,9 @@ class _StudyPageState extends State<StudyPage> {
   );
 
   Future<void> _toggleReminder(bool on) async {
-    final p = await SharedPreferences.getInstance();
     final t = context.t;
     final messenger = ScaffoldMessenger.of(context);
+    final p = await SharedPreferences.getInstance();
     if (!on) {
       await ReminderService.instance.cancel();
       await p.setBool('ekRemOn', false);
