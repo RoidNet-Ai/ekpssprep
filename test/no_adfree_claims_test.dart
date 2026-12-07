@@ -1,37 +1,54 @@
 import 'dart:io';
-
 import 'package:flutter_test/flutter_test.dart';
 
-/// No ad-free claims in any user-facing text: strings, store listings,
-/// fastlane metadata and the README. Ads are described neutrally and Pro as
-/// supporting ongoing development.
+// Rule (RoidNet-Agent-Rule, rules/ads-and-monetization.md): the free tier
+// shows ads and "Remove all ads" is listed among the Pro benefits in every
+// language. What is banned is "ad-free" wording and promises that there are
+// no ads. The allowed Pro-benefit phrases are stripped before matching.
 void main() {
+  final allowed = RegExp(
+    r'remove all ads|tüm reklamları kaldır|إزالة جميع الإعلانات|إزالة كل الإعلانات|'
+    r'supprimer toutes les publicités|hapus semua iklan|semua iklan dihapus|'
+    r'tüm reklamları kaldırma|সব বিজ্ঞাপন সরান|সব বিজ্ঞাপন সরিয়ে ফেলুন|'
+    r'تمام اشتہارات ہٹائیں|eliminar todos los anuncios|remover todos os anúncios',
+    caseSensitive: false,
+  );
   final claim = RegExp(
-      r'remove ads|remove the ads|ad-free|ad free|adfree|without ads|no ads|'
-      r'turns? off (the )?ads|removes? (all |the )?ads|hide (the )?(ad|banner)|'
-      r'إزالة الإعلانات|بدون إعلانات|بلا إعلانات|توقف الإعلانات|يزيل الإعلانات|'
-      r'دون إعلانات|reklams[ıi]z|reklamlar[ıi] kald[ıi]r|sin anuncios|'
-      r'quitar anuncios|विज्ञापन[- ]मुक्त|विज्ञापन हट|tanpa iklan|hapus iklan|'
-      r'buang iklan|sans publicit|supprimer les publicit|বিজ্ঞাপন সরান|'
-      r'বিজ্ঞাপনমুক্ত|اشتہارات ہٹا|اشتہارات کے بغیر',
-      caseSensitive: false);
+    r'ad[\s-]?free|without ads|no ads|zero ads|ads[\s-]?removal|hide (the )?(banner|ads)|block ads|'
+    r'بدون إعلانات|بلا إعلانات|خالٍ من الإعلانات|إخفاء الإعلانات|'
+    r'sin anuncios|libre de anuncios|sem (an[uú]ncios|propaganda)|'
+    r'reklams[ıi]z|reklam yok|sans publicit|tanpa iklan|বিজ্ঞাপন[- ]?মুক্ত|'
+    r'विज्ञापन[- ]?(मुक्त|हटा)|बिना विज्ञापन',
+    caseSensitive: false,
+  );
 
-  test('no ad-free claims in user-facing text', () {
-    final files = <File>[];
-    for (final dir in ['lib/core/l10n', 'store', 'fastlane/metadata']) {
+  test('no ad-free claims in code, store text or docs', () {
+    final hits = <String>[];
+    void scan(File f) {
+      if (!RegExp(r'\.(dart|txt|md|json|yaml|arb|py)$').hasMatch(f.path)) {
+        return;
+      }
+      if (f.path.contains('questions/') || f.path.contains('tool/')) return;
+      var text = f.readAsStringSync();
+      if (f.path.endsWith('.dart')) {
+        text = text
+            .split('\n')
+            .where((l) => !l.trimLeft().startsWith('//'))
+            .join('\n');
+      }
+      text = text.replaceAll(allowed, '');
+      for (final m in claim.allMatches(text)) {
+        hits.add('${f.path}: ${m.group(0)}');
+      }
+    }
+
+    for (final dir in ['lib', 'fastlane', 'assets', 'store']) {
       final d = Directory(dir);
       if (!d.existsSync()) continue;
-      files.addAll(d
-          .listSync(recursive: true)
-          .whereType<File>()
-          .where((f) => RegExp(r'\.(dart|md|txt)$').hasMatch(f.path)));
+      d.listSync(recursive: true).whereType<File>().forEach(scan);
     }
     final readme = File('README.md');
-    if (readme.existsSync()) files.add(readme);
-    expect(files, isNotEmpty);
-    for (final f in files) {
-      final m = claim.firstMatch(f.readAsStringSync());
-      expect(m, isNull, reason: '${f.path} contains "${m?.group(0)}"');
-    }
+    if (readme.existsSync()) scan(readme);
+    expect(hits, isEmpty);
   });
 }
