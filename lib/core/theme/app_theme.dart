@@ -21,9 +21,19 @@ class AppTheme {
       brightness: brightness,
     );
     return base.copyWith(
+      scaffoldBackgroundColor: brightness == Brightness.light
+          ? const Color(0xFFF2F5FB)
+          : null,
       cardTheme: CardThemeData(
         clipBehavior: Clip.antiAlias,
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
+        elevation: 0,
+        color: brightness == Brightness.light
+            ? Colors.white
+            : scheme.surfaceContainerHigh,
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(20),
+          side: BorderSide(color: scheme.outlineVariant.withValues(alpha: 0.5)),
+        ),
       ),
       inputDecorationTheme: InputDecorationTheme(
         border: OutlineInputBorder(borderRadius: BorderRadius.circular(12)),

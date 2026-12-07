@@ -115,6 +115,8 @@ void main() {
     });
     testWidgets('screens $l', (tester) async {
       await _pump(tester, lang: l);
+      _go(tester, '/home');
+      await _settle(tester);
       await _save(tester, '${l}_library');
       _go(tester, '/question/q0');
       await _settle(tester);

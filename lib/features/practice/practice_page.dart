@@ -1,3 +1,5 @@
+import 'dart:convert';
+
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -9,6 +11,22 @@ import '../../core/services/purchase_service.dart';
 import '../../core/store/app_store.dart';
 import '../../data/questions.dart';
 import '../study/study_page.dart';
+import '../../core/theme/app_theme.dart';
+
+const _modIcons = <String, IconData>{
+  'turkce': Icons.menu_book_rounded,
+  'mat': Icons.calculate_rounded,
+  'tarih': Icons.account_balance_rounded,
+  'yurt': Icons.groups_rounded,
+  'cog': Icons.public_rounded,
+};
+const _modColors = <String, Color>{
+  'turkce': Color(0xFFD64550),
+  'mat': Color(0xFF2F7DE1),
+  'tarih': Color(0xFFB7791F),
+  'yurt': Color(0xFF2E9E6B),
+  'cog': Color(0xFF7A5AF8),
+};
 
 String modKey(String m) => 'mod${m[0].toUpperCase()}${m.substring(1)}';
 
@@ -21,6 +39,184 @@ class PracticePage extends ConsumerStatefulWidget {
 
 class _PracticePageState extends ConsumerState<PracticePage> {
   String _mod = 'all';
+
+  List<Widget> _overview(BuildContext context, int missedCount) {
+    final t = context.t;
+    final raw = ref.watch(prefsProvider).getString('ekStats');
+    final Map<String, dynamic> st = raw == null
+        ? {}
+        : jsonDecode(raw) as Map<String, dynamic>;
+    int solved(String m) => ((st[m] as List?)?[0] as num?)?.toInt() ?? 0;
+    int right(String m) => ((st[m] as List?)?[1] as num?)?.toInt() ?? 0;
+    final totalSolved = qMods.fold<int>(0, (a, m) => a + solved(m));
+    final totalRight = qMods.fold<int>(0, (a, m) => a + right(m));
+    final total = questions.length;
+    final frac = total == 0 ? 0.0 : (totalSolved / total).clamp(0.0, 1.0);
+    final acc = totalSolved == 0 ? 0 : (totalRight / totalSolved * 100).round();
+    final tt = Theme.of(context).textTheme;
+    final pro = PurchaseService.proUnlocked;
+    return [
+      Container(
+        padding: const EdgeInsets.all(20),
+        decoration: BoxDecoration(
+          borderRadius: BorderRadius.circular(28),
+          gradient: const LinearGradient(
+            begin: Alignment.topLeft,
+            end: Alignment.bottomRight,
+            colors: [AppColors.deep, AppColors.seed, Color(0xFF2B5CA8)],
+          ),
+        ),
+        child: Column(
+          children: [
+            Row(
+              children: [
+                SizedBox(
+                  width: 92,
+                  height: 92,
+                  child: Stack(
+                    alignment: Alignment.center,
+                    children: [
+                      SizedBox.expand(
+                        child: CircularProgressIndicator(
+                          value: frac,
+                          strokeWidth: 9,
+                          strokeCap: StrokeCap.round,
+                          backgroundColor: Colors.white24,
+                          color: AppColors.accent,
+                        ),
+                      ),
+                      Text(
+                        '${(frac * 100).round()}%',
+                        style: tt.headlineSmall?.copyWith(
+                          color: Colors.white,
+                          fontWeight: FontWeight.w800,
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+                const SizedBox(width: 18),
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        '$totalSolved / $total',
+                        style: tt.headlineSmall?.copyWith(
+                          color: Colors.white,
+                          fontWeight: FontWeight.w800,
+                        ),
+                      ),
+                      const SizedBox(height: 4),
+                      Text(
+                        t('navStats') + ': $acc%',
+                        style: tt.bodyMedium?.copyWith(color: Colors.white70),
+                      ),
+                    ],
+                  ),
+                ),
+              ],
+            ),
+            const SizedBox(height: 18),
+            SizedBox(
+              width: double.infinity,
+              height: 52,
+              child: FilledButton.icon(
+                style: FilledButton.styleFrom(
+                  backgroundColor: AppColors.accent,
+                  foregroundColor: AppColors.deep,
+                ),
+                onPressed: () async {
+                  final i = totalSolved % total;
+                  final locked = !pro && i >= IAPConfig.freeItemCount;
+                  if (locked) {
+                    context.push('/paywall');
+                    return;
+                  }
+                  await context.push('/question/${questions[i].id}');
+                  if (mounted) setState(() {});
+                },
+                icon: const Icon(Icons.play_arrow_rounded, size: 26),
+                label: Text(
+                  t('continueBtn'),
+                  style: const TextStyle(
+                    fontSize: 16,
+                    fontWeight: FontWeight.w800,
+                  ),
+                ),
+              ),
+            ),
+          ],
+        ),
+      ),
+      const SizedBox(height: 14),
+      for (final m in qMods) ...[
+        Builder(
+          builder: (context) {
+            final n = questions.where((q) => q.mod == m).length;
+            final done = solved(m);
+            final c = _modColors[m]!;
+            return Card(
+              child: InkWell(
+                onTap: () => setState(() => _mod = m),
+                child: Padding(
+                  padding: const EdgeInsets.all(14),
+                  child: Row(
+                    children: [
+                      Container(
+                        width: 48,
+                        height: 48,
+                        decoration: BoxDecoration(
+                          color: c.withValues(alpha: 0.14),
+                          borderRadius: BorderRadius.circular(14),
+                        ),
+                        child: Icon(_modIcons[m], color: c),
+                      ),
+                      const SizedBox(width: 14),
+                      Expanded(
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Text(
+                              t(modKey(m)),
+                              style: tt.titleMedium?.copyWith(
+                                fontWeight: FontWeight.w800,
+                              ),
+                            ),
+                            const SizedBox(height: 6),
+                            LinearProgressIndicator(
+                              value: n == 0 ? 0 : (done / n).clamp(0.0, 1.0),
+                              minHeight: 6,
+                              color: c,
+                              backgroundColor: c.withValues(alpha: 0.15),
+                              borderRadius: BorderRadius.circular(3),
+                            ),
+                            const SizedBox(height: 4),
+                            Text('$done / $n', style: tt.bodySmall),
+                          ],
+                        ),
+                      ),
+                      const Icon(Icons.chevron_right),
+                    ],
+                  ),
+                ),
+              ),
+            );
+          },
+        ),
+        const SizedBox(height: 8),
+      ],
+      Card(
+        child: ListTile(
+          leading: const Icon(Icons.replay_rounded),
+          title: Text(t('missedChip', {'n': '$missedCount'})),
+          trailing: const Icon(Icons.chevron_right),
+          onTap: () => setState(() => _mod = 'missed'),
+        ),
+      ),
+      const SizedBox(height: 8),
+    ];
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -44,6 +240,7 @@ class _PracticePageState extends ConsumerState<PracticePage> {
               ?.copyWith(fontWeight: FontWeight.w800),
         ),
         const SizedBox(height: 12),
+        if (_mod == 'all') ..._overview(context, missed.length),
         Card(
           child: ListTile(
             leading: const Icon(Icons.event_note_outlined),
@@ -56,39 +253,40 @@ class _PracticePageState extends ConsumerState<PracticePage> {
           ),
         ),
         const SizedBox(height: 4),
-        SingleChildScrollView(
-          scrollDirection: Axis.horizontal,
-          child: Row(
-            children: [
-              Padding(
-                padding: const EdgeInsetsDirectional.only(end: 8),
-                child: ChoiceChip(
-                  label: Text(t('all')),
-                  selected: _mod == 'all',
-                  onSelected: (_) => setState(() => _mod = 'all'),
-                ),
-              ),
-              Padding(
-                padding: const EdgeInsetsDirectional.only(end: 8),
-                child: ChoiceChip(
-                  label: Text(t('missedChip', {'n': '${missed.length}'})),
-                  selected: _mod == 'missed',
-                  onSelected: (_) => setState(() => _mod = 'missed'),
-                ),
-              ),
-              for (final m in qMods)
+        if (_mod != 'all')
+          SingleChildScrollView(
+            scrollDirection: Axis.horizontal,
+            child: Row(
+              children: [
                 Padding(
                   padding: const EdgeInsetsDirectional.only(end: 8),
                   child: ChoiceChip(
-                    label: Text(t(modKey(m))),
-                    selected: _mod == m,
-                    onSelected: (_) => setState(() => _mod = m),
+                    label: Text(t('all')),
+                    selected: _mod == 'all',
+                    onSelected: (_) => setState(() => _mod = 'all'),
                   ),
                 ),
-            ],
+                Padding(
+                  padding: const EdgeInsetsDirectional.only(end: 8),
+                  child: ChoiceChip(
+                    label: Text(t('missedChip', {'n': '${missed.length}'})),
+                    selected: _mod == 'missed',
+                    onSelected: (_) => setState(() => _mod = 'missed'),
+                  ),
+                ),
+                for (final m in qMods)
+                  Padding(
+                    padding: const EdgeInsetsDirectional.only(end: 8),
+                    child: ChoiceChip(
+                      label: Text(t(modKey(m))),
+                      selected: _mod == m,
+                      onSelected: (_) => setState(() => _mod = m),
+                    ),
+                  ),
+              ],
+            ),
           ),
-        ),
-        if (!pro) ...[
+        if (!pro && _mod != 'all') ...[
           const SizedBox(height: 8),
           Text(
             t('freeBanner', {'n': '${IAPConfig.freeItemCount}'}),
@@ -97,7 +295,7 @@ class _PracticePageState extends ConsumerState<PracticePage> {
         ],
         const SizedBox(height: 12),
         if (_mod == 'missed' && list.isEmpty) Text(t('missedEmpty')),
-        for (var i = 0; i < list.length; i++)
+        for (var i = 0; i < (_mod == 'all' ? 0 : list.length); i++)
           Builder(
             builder: (context) {
               final q = list[i];
