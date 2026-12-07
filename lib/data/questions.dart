@@ -9846,8 +9846,8 @@ const List<Question> questions = [
       'قانون التنظيم الأساسي 1921',
     ],
     correct: 2,
-    expEn: 'YÖK, 1982 Anayasası\'yla kurulmuş bir yükseköğretim düzenleme ve denetleme kurumudur.',
-    expAr: 'أُنشئ مجلس التعليم العالي بدستور 1982 لتنظيم التعليم الجامعي والإشراف عليه.',
+    expEn: 'YÖK, 1981\'de 2547 sayılı kanunla kuruldu; 1982 Anayasası\'yla anayasal kurum hâline geldi.',
+    expAr: 'أُنشئ مجلس التعليم العالي بالقانون رقم 2547 عام 1981؛ وأصبح مؤسسة دستورية بدستور 1982.',
   ),
   Question(
     id: 'q677',
