@@ -101,7 +101,7 @@ class _PracticePageState extends ConsumerState<PracticePage> {
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Text(
-                        '$totalSolved / $total',
+                        '\u2066$totalSolved / $total\u2069',
                         style: tt.headlineSmall?.copyWith(
                           color: Colors.white,
                           fontWeight: FontWeight.w800,
@@ -109,7 +109,7 @@ class _PracticePageState extends ConsumerState<PracticePage> {
                       ),
                       const SizedBox(height: 4),
                       Text(
-                        t('navStats') + ': $acc%',
+                        t('correctPct', {'n': '$acc'}),
                         style: tt.bodyMedium?.copyWith(color: Colors.white70),
                       ),
                     ],
