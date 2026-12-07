@@ -28,7 +28,7 @@ class ExamText extends StatelessWidget {
           maxLines: maxLines,
           overflow: overflow,
           textAlign: TextAlign.left,
-          style: base.copyWith(fontFamily: 'Roboto'),
+          style: base.copyWith(fontFamily: 'Roboto', fontFamilyFallback: const ['Almarai']),
         ),
       ),
     );

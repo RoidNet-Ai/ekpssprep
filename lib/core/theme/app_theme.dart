@@ -2,7 +2,7 @@ import 'package:material_ui/material_ui.dart';
 
 /// Per-app palette (set by the stamping script from the opportunity pack).
 class AppColors {
-  static const Color seed = Color(0xFF4E342E);
+  static const Color seed = Color(0xFF1A3A6B);
   static const Color accent = Color(0xFFFFC933);
   static const Color deep = Color(0xFF0B1F3A);
   static const Color highlight = Color(0xFFEAF1FB);
