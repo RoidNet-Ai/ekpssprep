@@ -1,3 +1,4 @@
+import '../../core/services/ad_service.dart';
 import 'dart:convert';
 
 import 'package:material_ui/material_ui.dart';
@@ -39,6 +40,57 @@ class PracticePage extends ConsumerStatefulWidget {
 
 class _PracticePageState extends ConsumerState<PracticePage> {
   String _mod = 'all';
+  int _answeredBack = 0;
+  Set<String> _adUnlocked = {};
+
+  @override
+  void initState() {
+    super.initState();
+    adUnlockedIds().then((ids) {
+      if (mounted) setState(() => _adUnlocked = ids);
+    });
+  }
+
+  Future<void> _offerUnlockChoices(Question q) async {
+    final t = context.t;
+    final choice = await showDialog<String>(
+      context: context,
+      builder: (ctx) => AlertDialog(
+        title: Text(t('unlockAdTitle')),
+        content: Text(t('unlockAdBody')),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.of(ctx).pop('later'),
+            child: Text(t('notNow')),
+          ),
+          TextButton(
+            onPressed: () => Navigator.of(ctx).pop('pro'),
+            child: Text(t('seePro')),
+          ),
+          FilledButton(
+            onPressed: () => Navigator.of(ctx).pop('ad'),
+            child: Text(t('watchAdUnlock')),
+          ),
+        ],
+      ),
+    );
+    if (!mounted || choice == null || choice == 'later') return;
+    if (choice == 'pro') {
+      context.push('/paywall', extra: 'locked');
+      return;
+    }
+    // Strictly opt-in rewarded ad; unlock only on the SDK reward callback.
+    final shown = await AdService.showRewarded(onEarned: () {
+      adUnlockQuestion(q.id);
+    });
+    if (!mounted) return;
+    if (!shown) {
+      context.push('/paywall', extra: 'locked');
+      return;
+    }
+    final ids = await adUnlockedIds();
+    if (mounted) setState(() => _adUnlocked = ids);
+  }
 
   List<Widget> _overview(BuildContext context, int missedCount) {
     final t = context.t;
@@ -301,7 +353,8 @@ class _PracticePageState extends ConsumerState<PracticePage> {
           Builder(
             builder: (context) {
               final q = list[i];
-              final locked = !pro && !isQuestionFree(q);
+              final locked =
+                  !pro && !isQuestionFree(q) && !_adUnlocked.contains(q.id);
               return Card(
                 child: ListTile(
                   leading: CircleAvatar(child: Text('${i + 1}')),
@@ -315,11 +368,17 @@ class _PracticePageState extends ConsumerState<PracticePage> {
                   trailing: locked ? const Icon(Icons.lock_outline) : null,
                   onTap: () async {
                     if (locked) {
-                      context.push('/paywall', extra: 'locked');
+                      _offerUnlockChoices(q);
                       return;
                     }
                     await context.push('/question/${q.id}');
                     if (mounted) setState(() {});
+                    // Natural break: a question is finished and the list is
+                    // back on screen. Capped inside AdService.
+                    _answeredBack++;
+                    if (_answeredBack % 5 == 0) {
+                      AdService.maybeShowInterstitial();
+                    }
                   },
                 ),
               );

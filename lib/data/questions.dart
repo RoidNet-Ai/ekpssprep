@@ -1,3 +1,4 @@
+import 'package:shared_preferences/shared_preferences.dart';
 import 'dart:math';
 
 import '../core/config/iap_config.dart';
@@ -18023,6 +18024,30 @@ final Map<String, int> questionModuleSizes = (() {
 
 /// True when [q] is inside the free slice of its module: the first
 /// [IAPConfig.freeCountFor] questions of that module stay free.
+const _adUnlockDayKey = 'ekAdUnlockDay';
+const _adUnlockIdsKey = 'ekAdUnlockIds';
+
+/// Ids unlocked for today by a rewarded ad (strictly opt-in).
+Future<Set<String>> adUnlockedIds() async {
+  final prefs = await SharedPreferences.getInstance();
+  final n = DateTime.now();
+  final today = '${n.year}-${n.month}-${n.day}';
+  if (prefs.getString(_adUnlockDayKey) != today) return {};
+  return (prefs.getStringList(_adUnlockIdsKey) ?? const []).toSet();
+}
+
+Future<void> adUnlockQuestion(String id) async {
+  final prefs = await SharedPreferences.getInstance();
+  final n = DateTime.now();
+  final today = '${n.year}-${n.month}-${n.day}';
+  final ids = prefs.getString(_adUnlockDayKey) == today
+      ? (prefs.getStringList(_adUnlockIdsKey) ?? const []).toSet()
+      : <String>{};
+  ids.add(id);
+  await prefs.setString(_adUnlockDayKey, today);
+  await prefs.setStringList(_adUnlockIdsKey, ids.toList());
+}
+
 bool isQuestionFree(Question q) =>
     (questionModulePos[q.id] ?? 0) <
     IAPConfig.freeCountFor(questionModuleSizes[q.mod] ?? 0);

@@ -11,6 +11,14 @@ import 'core/services/firebase_service.dart';
 import 'core/services/purchase_service.dart';
 import 'core/store/app_store.dart';
 
+class _AdLifecycle extends WidgetsBindingObserver {
+  @override
+  void didChangeAppLifecycleState(AppLifecycleState state) {
+    if (state == AppLifecycleState.paused) AdService.onAppPaused();
+    if (state == AppLifecycleState.resumed) AdService.onAppResumed();
+  }
+}
+
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
   await FirebaseService.init();
@@ -26,6 +34,8 @@ Future<void> main() async {
   }
   await PurchaseService.init(); // cached entitlement first, then RevenueCat
   unawaited(AdService.init());
+  unawaited(AdService.markLaunchSeen());
+  WidgetsBinding.instance.addObserver(_AdLifecycle());
   runApp(
     ProviderScope(
       overrides: [prefsProvider.overrideWithValue(prefs)],

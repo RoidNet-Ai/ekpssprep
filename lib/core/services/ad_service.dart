@@ -25,6 +25,43 @@ class AdService {
   static bool _loading = false;
   static int _retry = 2;
   static DateTime? _lastShown;
+  static final DateTime _startedAt = DateTime.now();
+  static AppOpenAd? _appOpen;
+  static bool _aoLoading = false;
+  static bool _firstLaunch = false;
+
+  static const _interDayKey = 'ad_inter_day';
+  static const _interCountKey = 'ad_inter_count';
+  static const _aoLastKey = 'ad_ao_last';
+  static const _aoDayKey = 'ad_ao_day';
+  static const _aoCountKey = 'ad_ao_count';
+  static const _launchedKey = 'ad_seen_first_launch';
+
+  static String _today() {
+    final n = DateTime.now();
+    return '${n.year}-${n.month.toString().padLeft(2, '0')}-${n.day.toString().padLeft(2, '0')}';
+  }
+
+  static Future<bool> _underDayCap(String dayKey, String countKey, int maxPerDay) async {
+    final p = await SharedPreferences.getInstance();
+    final c = p.getString(dayKey) == _today() ? (p.getInt(countKey) ?? 0) : 0;
+    return c < maxPerDay;
+  }
+
+  static Future<void> _bumpDay(String dayKey, String countKey) async {
+    final p = await SharedPreferences.getInstance();
+    final c = p.getString(dayKey) == _today() ? (p.getInt(countKey) ?? 0) : 0;
+    await p.setString(dayKey, _today());
+    await p.setInt(countKey, c + 1);
+  }
+
+  /// Marks the first launch so app-open ads never show on it.
+  static Future<void> markLaunchSeen() async {
+    if (disabled) return;
+    final p = await SharedPreferences.getInstance();
+    _firstLaunch = !(p.getBool(_launchedKey) ?? false);
+    await p.setBool(_launchedKey, true);
+  }
   static final ValueNotifier<bool> ready = ValueNotifier(false);
 
   /// Set by widget and screenshot tests: no plugin calls, no ads.
@@ -140,9 +177,12 @@ class AdService {
     );
   }
 
-  /// Shows an interstitial at a natural break, at most once every 3 minutes.
+  /// Shows an interstitial at a natural break: at most once every 3 minutes,
+  /// 4 per day, and never in the first 90 seconds of a session.
   static Future<void> maybeShowInterstitial() async {
     if (!canRequestAds || await isPremium()) return;
+    if (DateTime.now().difference(_startedAt).inSeconds < 90) return;
+    if (!await _underDayCap(_interDayKey, _interCountKey, 4)) return;
     final ad = _interstitial;
     final last = _lastShown;
     if (ad == null) {
@@ -154,6 +194,7 @@ class AdService {
       return;
     }
     _interstitial = null;
+    await _bumpDay(_interDayKey, _interCountKey);
     ad.fullScreenContentCallback = FullScreenContentCallback(
       onAdDismissedFullScreenContent: (a) {
         a.dispose();
@@ -166,5 +207,97 @@ class AdService {
     );
     _lastShown = DateTime.now();
     await ad.show();
+  }
+
+  // ---------------- app open (capped, never on first launch) ----------------
+
+  static Future<void> onAppPaused() async {
+    if (!canRequestAds || !AdConfig.hasAppOpen || _firstLaunch) return;
+    if (await isPremium()) return;
+    if (!await _underDayCap(_aoDayKey, _aoCountKey, 3)) return;
+    final p = await SharedPreferences.getInstance();
+    final last = p.getInt(_aoLastKey) ?? 0;
+    if (DateTime.now().millisecondsSinceEpoch - last < 4 * 3600 * 1000) return;
+    if (_appOpen != null || _aoLoading) return;
+    _aoLoading = true;
+    AppOpenAd.load(
+      adUnitId: AdConfig.appOpenAdUnitId,
+      request: adRequest,
+      adLoadCallback: AppOpenAdLoadCallback(
+        onAdLoaded: (ad) {
+          _appOpen = ad;
+          _aoLoading = false;
+        },
+        onAdFailedToLoad: (_) {
+          _appOpen = null;
+          _aoLoading = false;
+        },
+      ),
+    );
+  }
+
+  static Future<void> onAppResumed() async {
+    if (!canRequestAds) return;
+    final ad = _appOpen;
+    _appOpen = null;
+    if (ad == null) return;
+    if (await isPremium()) {
+      ad.dispose();
+      return;
+    }
+    final last = _lastShown;
+    if (last != null &&
+        DateTime.now().difference(last) < const Duration(seconds: 60)) {
+      ad.dispose();
+      return; // never stack two full-screen ads
+    }
+    final p = await SharedPreferences.getInstance();
+    await p.setInt(_aoLastKey, DateTime.now().millisecondsSinceEpoch);
+    await _bumpDay(_aoDayKey, _aoCountKey);
+    _lastShown = DateTime.now();
+    ad.fullScreenContentCallback = FullScreenContentCallback(
+      onAdDismissedFullScreenContent: (a) => a.dispose(),
+      onAdFailedToShowFullScreenContent: (a, _) => a.dispose(),
+    );
+    ad.show();
+  }
+
+  // ---------------- rewarded (strictly opt-in) ----------------
+
+  /// Called only from an explicit button tap. [onEarned] fires exclusively
+  /// from the SDK reward callback. Returns true when the ad was shown.
+  static Future<bool> showRewarded({required void Function() onEarned}) async {
+    if (!canRequestAds || !AdConfig.hasRewarded || await isPremium()) {
+      return false;
+    }
+    final completer = Completer<bool>();
+    var done = false;
+    void finish(bool v) {
+      if (done) return;
+      done = true;
+      if (!completer.isCompleted) completer.complete(v);
+    }
+
+    RewardedAd.load(
+      adUnitId: AdConfig.rewardedAdUnitId,
+      request: adRequest,
+      rewardedAdLoadCallback: RewardedAdLoadCallback(
+        onAdLoaded: (ad) {
+          ad.fullScreenContentCallback = FullScreenContentCallback(
+            onAdDismissedFullScreenContent: (a) {
+              a.dispose();
+              finish(true);
+            },
+            onAdFailedToShowFullScreenContent: (a, _) {
+              a.dispose();
+              finish(false);
+            },
+          );
+          ad.show(onUserEarnedReward: (a, r) => onEarned());
+        },
+        onAdFailedToLoad: (_) => finish(false),
+      ),
+    );
+    return completer.future;
   }
 }

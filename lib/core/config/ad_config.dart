@@ -29,6 +29,23 @@ class AdConfig {
   static const String _testInterstitialIos =
       'ca-app-pub-3940256099942544/4411468910';
 
+  static const String _appopenAndroid =
+      String.fromEnvironment('ADMOB_APPOPEN_ANDROID');
+  static const String _appopenIos = String.fromEnvironment('ADMOB_APPOPEN_IOS');
+  static const String _rewardedAndroid =
+      String.fromEnvironment('ADMOB_REWARDED_ANDROID');
+  static const String _rewardedIos =
+      String.fromEnvironment('ADMOB_REWARDED_IOS');
+
+  static const String _testAppOpenAndroid =
+      'ca-app-pub-3940256099942544/9257395921';
+  static const String _testAppOpenIos =
+      'ca-app-pub-3940256099942544/5575463023';
+  static const String _testRewardedAndroid =
+      'ca-app-pub-3940256099942544/5224354917';
+  static const String _testRewardedIos =
+      'ca-app-pub-3940256099942544/1712485313';
+
   static bool get _android => Platform.isAndroid;
 
   static String get bannerUnitId {
@@ -42,6 +59,21 @@ class AdConfig {
     if (kReleaseMode && real.isNotEmpty) return real;
     return _android ? _testInterstitialAndroid : _testInterstitialIos;
   }
+
+  static String get appOpenAdUnitId {
+    final real = _android ? _appopenAndroid : _appopenIos;
+    if (kReleaseMode && real.isNotEmpty) return real;
+    return _android ? _testAppOpenAndroid : _testAppOpenIos;
+  }
+
+  static String get rewardedAdUnitId {
+    final real = _android ? _rewardedAndroid : _rewardedIos;
+    if (kReleaseMode && real.isNotEmpty) return real;
+    return _android ? _testRewardedAndroid : _testRewardedIos;
+  }
+
+  static bool get hasAppOpen => appOpenAdUnitId.isNotEmpty;
+  static bool get hasRewarded => rewardedAdUnitId.isNotEmpty;
 
   static const bool tagForChildDirectedTreatment = false;
   static const String maxAdContentRating = 'G';
