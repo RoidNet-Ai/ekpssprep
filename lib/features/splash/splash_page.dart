@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import 'package:material_ui/material_ui.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../core/l10n/strings.dart';
@@ -39,7 +40,11 @@ class _SplashPageState extends State<SplashPage> {
     if (elapsed < 1800) {
       await Future<void>.delayed(Duration(milliseconds: 1800 - elapsed));
     }
-    if (mounted) context.go('/home');
+    if (!mounted) return;
+    final prefs = await SharedPreferences.getInstance();
+    final onboarded = prefs.getBool('onboarded') ?? false;
+    if (!mounted) return;
+    context.go(onboarded ? '/home' : '/onboarding');
   }
 
   @override

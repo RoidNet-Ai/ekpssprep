@@ -130,7 +130,7 @@ class _PracticePageState extends ConsumerState<PracticePage> {
                   final i = totalSolved % total;
                   final locked = !pro && i >= IAPConfig.freeItemCount;
                   if (locked) {
-                    context.push('/paywall');
+                    context.push('/paywall', extra: 'locked');
                     return;
                   }
                   await context.push('/question/${questions[i].id}');
@@ -314,7 +314,7 @@ class _PracticePageState extends ConsumerState<PracticePage> {
                   trailing: locked ? const Icon(Icons.lock_outline) : null,
                   onTap: () async {
                     if (locked) {
-                      context.push('/paywall');
+                      context.push('/paywall', extra: 'locked');
                       return;
                     }
                     await context.push('/question/${q.id}');

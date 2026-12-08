@@ -10,7 +10,7 @@ void main() {
   testWidgets('app boots to practice questions', (tester) async {
     AdService.disabled = true;
     PurchaseService.disabled = true;
-    SharedPreferences.setMockInitialValues({'langCode': 'en'});
+    SharedPreferences.setMockInitialValues({'langCode': 'en', 'onboarded': true});
     final prefs = await SharedPreferences.getInstance();
     await tester.pumpWidget(
       ProviderScope(

@@ -7,6 +7,7 @@ import 'core/store/app_store.dart';
 import 'core/theme/app_theme.dart';
 import 'features/home/home_page.dart';
 import 'features/practice/question_page.dart';
+import 'features/onboarding/onboarding_page.dart';
 import 'features/paywall/paywall_page.dart';
 import 'features/settings/settings_page.dart';
 import 'features/splash/splash_page.dart';
@@ -23,8 +24,11 @@ final _router = GoRouter(
     ),
     GoRoute(
       path: '/paywall',
-      builder: (_, s) => PaywallPage(welcome: s.extra == true),
+      builder: (_, s) => PaywallPage(
+          source: PaywallSource.values.asNameMap()[s.extra as String?] ??
+              PaywallSource.settings),
     ),
+    GoRoute(path: '/onboarding', builder: (_, _) => const OnboardingPage()),
   ],
 );
 
