@@ -1,5 +1,7 @@
 import 'dart:math';
 
+import '../core/config/iap_config.dart';
+
 /// Original EKPSS-style practice questions (Turkish), written for this app.
 /// Exam facts come from the ÖSYM EKPSS guide; subject weights are indicative.
 /// Questions are not taken from past ÖSYM papers.
@@ -17998,3 +18000,35 @@ const List<GlossaryTerm> glossary = [
     'EBOB: ortak asal çarpanların en küçük üsleri çarpımı. EKOK: tüm asal çarpanların en büyük üsleri çarpımı. EBOB · EKOK = iki sayının çarpımı.',
   ),
 ];
+
+/// Question id -> zero-based position inside its module.
+final Map<String, int> questionModulePos = (() {
+  final counts = <String, int>{};
+  final pos = <String, int>{};
+  for (final q in questions) {
+    pos[q.id] = counts[q.mod] ?? 0;
+    counts[q.mod] = (counts[q.mod] ?? 0) + 1;
+  }
+  return pos;
+})();
+
+/// Module id -> question count.
+final Map<String, int> questionModuleSizes = (() {
+  final sizes = <String, int>{};
+  for (final q in questions) {
+    sizes[q.mod] = (sizes[q.mod] ?? 0) + 1;
+  }
+  return sizes;
+})();
+
+/// True when [q] is inside the free slice of its module: the first
+/// [IAPConfig.freeCountFor] questions of that module stay free.
+bool isQuestionFree(Question q) =>
+    (questionModulePos[q.id] ?? 0) <
+    IAPConfig.freeCountFor(questionModuleSizes[q.mod] ?? 0);
+
+/// Total number of questions that stay free across all modules.
+int freeQuestionCount() => qMods.fold<int>(
+      0,
+      (a, m) => a + IAPConfig.freeCountFor(questionModuleSizes[m] ?? 0),
+    );

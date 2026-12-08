@@ -5,9 +5,9 @@ import 'package:purchases_flutter/purchases_flutter.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 import '../../core/config/app_config.dart';
-import '../../core/config/iap_config.dart';
 import '../../core/l10n/strings.dart';
 import '../../core/services/purchase_service.dart';
+import '../../data/questions.dart';
 import '../../core/theme/app_theme.dart';
 
 /// Where the paywall was opened from. Only picks the headline.
@@ -376,7 +376,7 @@ class _CompareCard extends StatelessWidget {
       (
         Icons.quiz_rounded,
         t('pwRowQ'),
-        t('pwQFree', {'n': '${IAPConfig.freeItemCount}'}),
+        t('pwQFree', {'n': '$freeQuestionCount'}),
         t('pwQPro')
       ),
       (Icons.timer_rounded, t('pwRowMocks'), t('pwMFree'), t('pwMPro')),

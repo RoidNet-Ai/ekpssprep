@@ -29,6 +29,9 @@ class IAPConfig {
   static const String proStatusKey = 'is_pro';
   static const String premiumStatusKey = 'is_premium'; // ads off
 
-  /// Free tier: this many library items stay free, the rest are Pro.
-  static const int freeItemCount = 30;
+  /// Free tier: the first 35% of every question module stays free, the rest
+  /// is Pro. About 400 of the 1,142 questions across the five modules.
+  static const double freeFraction = 0.35;
+  static int freeCountFor(int moduleSize) =>
+      (moduleSize * freeFraction).floor();
 }

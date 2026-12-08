@@ -128,7 +128,7 @@ class _PracticePageState extends ConsumerState<PracticePage> {
                 ),
                 onPressed: () async {
                   final i = totalSolved % total;
-                  final locked = !pro && i >= IAPConfig.freeItemCount;
+                  final locked = !pro && !isQuestionFree(questions[i]);
                   if (locked) {
                     context.push('/paywall', extra: 'locked');
                     return;
@@ -286,10 +286,12 @@ class _PracticePageState extends ConsumerState<PracticePage> {
               ],
             ),
           ),
-        if (!pro && _mod != 'all') ...[
+        if (!pro && qMods.contains(_mod)) ...[
           const SizedBox(height: 8),
           Text(
-            t('freeBanner', {'n': '${IAPConfig.freeItemCount}'}),
+            t('freeBanner', {
+              'n': '${IAPConfig.freeCountFor(list.length)}'
+            }),
             style: Theme.of(context).textTheme.bodySmall,
           ),
         ],
@@ -299,8 +301,7 @@ class _PracticePageState extends ConsumerState<PracticePage> {
           Builder(
             builder: (context) {
               final q = list[i];
-              final idx = questions.indexOf(q);
-              final locked = !pro && idx >= IAPConfig.freeItemCount;
+              final locked = !pro && !isQuestionFree(q);
               return Card(
                 child: ListTile(
                   leading: CircleAvatar(child: Text('${i + 1}')),
