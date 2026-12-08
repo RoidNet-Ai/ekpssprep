@@ -1,12 +1,12 @@
 EKPSS (Engelli Kamu Personeli Seçme Sınavı) için sorularla çalışın: Genel Yetenek ve Genel Kültür konularında özgün sorular, deneme sınavı ve bilgi kartları.
 
-202 ÖZGÜN SORU
+1.100+ ÖZGÜN SORU
 Türkçe, Matematik, Atatürk İlkeleri ve İnkılap Tarihi, Temel Yurttaşlık ve Türkiye Coğrafyası. Her sorunun kısa bir açıklaması var. Sorular özgündür, geçmiş ÖSYM sorusu değildir.
 
 30 SORULUK DENEME
 Sayaçlı deneme, resmi hızla (1 soruya 1 dakika). ÖSYM 2024 kılavuzundaki ek süre kurallarına göre +1/3 ve +2/3 süre seçebilirsiniz.
 
-ERİŞİLEBİLİR TASARIM
+GÖRÜNÜM SEÇENEKLERİ
 Yüksek karşıtlıklı tema, büyük yazı seçeneği, soruları sesli okuma (cihazınızdaki Türkçe ses), büyük dokunma alanları, doğru ve yanlışı renge ek olarak simgeyle gösterme.
 
 BİLGİ KARTLARI

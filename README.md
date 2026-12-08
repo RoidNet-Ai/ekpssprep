@@ -4,10 +4,10 @@ Practice for the EKPSS (Engelli Kamu Personeli Seçme Sınavı). Idea 230 (resea
 
 - Package: `com.roidnet.ekpssprep`
 - Flutter app. Interface TR + EN + AR (full RTL), dark and high-contrast themes, text size option. Question text is Turkish, as in the exam.
-- 202 original questions: Türkçe, Matematik, Atatürk İlkeleri ve İnkılap Tarihi (Matematik 76 of them; Nov 30 2026: 58 math added, answers computed by script and checked against each explanation), Temel Yurttaşlık, Türkiye Coğrafyası. 31 study cards.
+- 1,142 questions in lib/data/questions.dart (counted from the data, unique ids): Türkçe 249, Matematik 274, Atatürk İlkeleri ve İnkılap Tarihi 227, Temel Yurttaşlık 205, Türkiye Coğrafyası 187. Question text is Turkish in every interface language; 761 questions also carry an Arabic translation (shown in the Arabic interface). 31 glossary/study cards. Older counts below (202, 117 to 137, to 156/178) are history from earlier batches.
 - Mock: 30 questions, 30 minutes (the official pace of 60 questions in 60 minutes), with +1/3 and +2/3 extra-time options.
-- Accessibility: read aloud (device tr-TR text-to-speech, flutter_tts), 64dp answer tiles, icons as well as colour for right and wrong, live-region feedback, semantic time label.
-- Monetization: first 30 questions free; Pro unlocks the rest (RevenueCat ids in lib/core/config/iap_config.dart). AdMob placeholders and Google test ids until the owner adds real ids. Store text mentions AdMob neutrally.
+- Accessibility (features present, not tested on a device, so not claimed in store text): read aloud (device tr-TR text-to-speech, flutter_tts), 64dp answer tiles, icons as well as colour for right and wrong, live-region feedback, semantic time label.
+- Monetization: first 30 questions free; Pro unlocks the rest. Products in lib/core/config/iap_config.dart: pro_weekly, pro_monthly, pro_yearly (subscriptions) and pro_lifetime (one-time); RevenueCat has the same four. Any Pro entitlement turns ads off. AdMob placeholders and Google test ids until the owner adds real ids. Store text mentions AdMob neutrally.
 
 ## Provenance
 - Exam structure (Genel Yetenek + Genel Kültür, 60 questions, 60 minutes) and extra-time rules (30 min for low vision, 2/3 for reader/marker candidates, 1/3 for developmental and specific learning difficulties) come from the ÖSYM 2024 EKPSS guide (official guide index: https://osym.gov.tr/2026ekpss-kilavuz-tablolar-ve-basvuru-bilgileri). Users are told to check the current guide.

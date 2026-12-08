@@ -1,6 +1,6 @@
-Accessible practice for EKPSS candidates.
+Practice for EKPSS candidates.
 
-1,100+ original questions in English and Arabic.
+1,100+ original questions. Question text is in Turkish, as in the exam. In the Arabic interface, many questions also have Arabic translations.
 
 - Original questions by topic with explained answers
 - Mock exams and progress tracking

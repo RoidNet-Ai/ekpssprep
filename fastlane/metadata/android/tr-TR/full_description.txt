@@ -1,6 +1,6 @@
-EKPSS'ye hazırlanan adaylar için erişilebilir soru çözme uygulaması.
+EKPSS'ye hazırlanan adaylar için soru çözme uygulaması.
 
-Sorular İngilizce ve Arapça dillerindedir.
+1.100'den fazla özgün soru. Soru metinleri sınavdaki gibi Türkçedir. Arapça arayüzde birçok sorunun Arapça çevirisi de vardır.
 
 - Konu bazlı özgün sorular ve açıklamalı cevaplar
 - Deneme sınavı ve ilerleme takibi
