@@ -36,6 +36,13 @@ class AdConfig {
       String.fromEnvironment('ADMOB_REWARDED_ANDROID');
   static const String _rewardedIos =
       String.fromEnvironment('ADMOB_REWARDED_IOS');
+  static const String _nativeAndroid =
+      String.fromEnvironment('ADMOB_NATIVE_ANDROID');
+  static const String _nativeIos = String.fromEnvironment('ADMOB_NATIVE_IOS');
+
+  static const String _testNativeAndroid =
+      'ca-app-pub-3940256099942544/2247696110';
+  static const String _testNativeIos = 'ca-app-pub-3940256099942544/3986624511';
 
   static const String _testAppOpenAndroid =
       'ca-app-pub-3940256099942544/9257395921';
@@ -77,4 +84,13 @@ class AdConfig {
 
   static const bool tagForChildDirectedTreatment = false;
   static const String maxAdContentRating = 'G';
+
+  static String get nativeAdUnitId {
+    if (Platform.isIOS) {
+      return _nativeIos.isNotEmpty ? _nativeIos : _testNativeIos;
+    }
+    return _nativeAndroid.isNotEmpty ? _nativeAndroid : _testNativeAndroid;
+  }
+
+  static bool get hasNative => nativeAdUnitId.isNotEmpty;
 }

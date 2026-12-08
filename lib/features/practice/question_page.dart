@@ -1,3 +1,4 @@
+import '../../core/widgets/native_ad_card.dart';
 import 'dart:convert';
 
 import 'package:material_ui/material_ui.dart';
@@ -143,6 +144,7 @@ class _QuestionPageState extends State<QuestionPage> {
                       },
               ),
             ),
+          const NativeAdCard(),
           if (answered) ...[
             const SizedBox(height: 12),
             Semantics(
