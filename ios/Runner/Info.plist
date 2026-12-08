@@ -69,6 +69,6 @@
 	<key>NSUserTrackingUsageDescription</key>
 	<string>We ask permission to keep the free version supported by relevant ads.</string>
 	<key>GADApplicationIdentifier</key>
-	<string>ca-app-pub-3940256099942544~1458002511</string>
+	<string>$(ADMOB_APPLICATION_ID)</string>
 </dict>
 </plist>

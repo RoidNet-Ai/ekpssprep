@@ -6,14 +6,19 @@ import 'package:flutter/foundation.dart';
 /// the IDs as a file; until they are pasted below, release builds keep
 /// serving Google's public test units so nothing breaks or misattributes.
 class AdConfig {
-  // TODO(roidnet): paste real IDs from Muhammad's AdMob file for this app.
+  // Real IDs come from CI secrets via dart-define (never committed).
+  // --dart-define=ADMOB_BANNER_ANDROID=... etc. Empty define = test units.
   static const String admobAppIdAndroid = '';
   static const String admobAppIdIos = '';
 
-  static const String _bannerAndroid = '';
-  static const String _interstitialAndroid = '';
-  static const String _bannerIos = '';
-  static const String _interstitialIos = '';
+  static const String _bannerAndroid =
+      String.fromEnvironment('ADMOB_BANNER_ANDROID');
+  static const String _interstitialAndroid =
+      String.fromEnvironment('ADMOB_INTERSTITIAL_ANDROID');
+  static const String _bannerIos =
+      String.fromEnvironment('ADMOB_BANNER_IOS');
+  static const String _interstitialIos =
+      String.fromEnvironment('ADMOB_INTERSTITIAL_IOS');
 
   // Google public test units.
   static const String _testBannerAndroid =
