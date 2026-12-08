@@ -4,6 +4,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 import '../../core/l10n/strings.dart';
 import '../../core/theme/app_theme.dart';
+import '../../widgets/back_scope.dart';
 
 class _IntroPage {
   const _IntroPage(this.icon, this.title, this.body);
@@ -60,7 +61,15 @@ class _OnboardingPageState extends State<OnboardingPage> {
       _IntroPage(Icons.timer_rounded, t('ob3Title'), t('ob3Body')),
     ];
     final last = _page == pages.length - 1;
-    return Scaffold(
+    return BackScope(
+      message: t('pressBackAgain'),
+      onBack: () {
+        if (_page == 0) return false;
+        _controller.previousPage(
+            duration: const Duration(milliseconds: 280), curve: Curves.easeOut);
+        return true;
+      },
+      child: Scaffold(
       body: SafeArea(
         child: Column(
           children: [
@@ -140,6 +149,7 @@ class _OnboardingPageState extends State<OnboardingPage> {
           ],
         ),
       ),
+    ),
     );
   }
 }

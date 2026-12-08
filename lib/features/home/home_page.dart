@@ -6,6 +6,7 @@ import '../mock/mock_page.dart';
 import '../glossary/glossary_page.dart';
 import '../stats/stats_page.dart';
 import '../settings/settings_page.dart';
+import '../../widgets/back_scope.dart';
 
 class HomePage extends StatefulWidget {
   const HomePage({super.key});
@@ -27,7 +28,14 @@ class _HomePageState extends State<HomePage> {
       StatsPage(),
       SettingsPage(),
     ];
-    return Scaffold(
+    return BackScope(
+      message: t('pressBackAgain'),
+      onBack: () {
+        if (_tab == 0) return false;
+        setState(() => _tab = 0);
+        return true;
+      },
+      child: Scaffold(
       body: SafeArea(child: pages[_tab]),
       bottomNavigationBar: NavigationBar(
         selectedIndex: _tab,
@@ -55,6 +63,7 @@ class _HomePageState extends State<HomePage> {
           ),
         ],
       ),
+    ),
     );
   }
 }
