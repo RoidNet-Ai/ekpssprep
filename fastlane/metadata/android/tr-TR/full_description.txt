@@ -2,11 +2,11 @@ EKPSS'ye hazırlanan adaylar için erişilebilir soru çözme uygulaması.
 
 Sorular İngilizce ve Arapça dillerindedir.
 
-✅ Konu bazlı özgün sorular ve açıklamalı cevaplar
-✅ Deneme sınavı ve ilerleme takibi
-✅ Çalışma kartları
-✅ Yüksek kontrast ve büyük yazı
-✅ İnternet olmadan çalışır
+- Konu bazlı özgün sorular ve açıklamalı cevaplar
+- Deneme sınavı ve ilerleme takibi
+- Çalışma kartları
+- Yüksek kontrast ve büyük yazı
+- İnternet olmadan çalışır
 
 Ücretsiz kullanım mümkündür. Pro: tüm reklamları kaldır ve tüm içeriğin kilidini aç.
 
