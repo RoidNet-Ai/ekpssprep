@@ -6,6 +6,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../config/ad_config.dart';
 import '../l10n/strings.dart';
+import '../services/ad_service.dart';
 import '../services/purchase_service.dart';
 
 /// Quiz-area native ad, placed below the answer options: clearly labeled
@@ -31,6 +32,15 @@ class _NativeAdCardState extends State<NativeAdCard> {
     if (_isTest || PurchaseService.state.value.pro || !AdConfig.hasNative) {
       return;
     }
+    _loadWhenReady();
+  }
+
+  /// Never request an ad before the SDK is initialized with consent:
+  /// loading early can crash or ANR.
+  Future<void> _loadWhenReady() async {
+    await AdService.init();
+    if (!mounted || _ad != null) return;
+    if (!AdService.canRequestAds || PurchaseService.state.value.pro) return;
     _ad = NativeAd(
       adUnitId: AdConfig.nativeAdUnitId,
       listener: NativeAdListener(

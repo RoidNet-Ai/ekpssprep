@@ -41,6 +41,16 @@ class PracticePage extends ConsumerStatefulWidget {
 class _PracticePageState extends ConsumerState<PracticePage> {
   String _mod = 'all';
   int _answeredBack = 0;
+
+  @override
+  void dispose() {
+    // Session end: the practice flow is closing after real engagement.
+    // Interstitial only here (never mid-practice); capped inside AdService.
+    if (_answeredBack >= 5) {
+      AdService.maybeShowInterstitial();
+    }
+    super.dispose();
+  }
   Set<String> _adUnlocked = {};
 
   @override
@@ -373,12 +383,7 @@ class _PracticePageState extends ConsumerState<PracticePage> {
                     }
                     await context.push('/question/${q.id}');
                     if (mounted) setState(() {});
-                    // Natural break: a question is finished and the list is
-                    // back on screen. Capped inside AdService.
                     _answeredBack++;
-                    if (_answeredBack % 5 == 0) {
-                      AdService.maybeShowInterstitial();
-                    }
                   },
                 ),
               );
