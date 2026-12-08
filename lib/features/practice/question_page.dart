@@ -48,6 +48,14 @@ class _QuestionPageState extends State<QuestionPage> {
     final t = context.t;
     final lang = context.lang;
     final idx = questions.indexWhere((x) => x.id == widget.questionId);
+    if (idx < 0) {
+      // Unknown/stale id (bank changed, bad deep link): never crash to the
+      // release grey screen.
+      return Scaffold(
+        appBar: AppBar(),
+        body: Center(child: Text(t('questionNotFound'))),
+      );
+    }
     final q = questions[idx];
     final answered = _picked != null;
     final order = shuffledOrder(q);
