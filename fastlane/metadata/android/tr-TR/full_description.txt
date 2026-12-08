@@ -4,7 +4,7 @@ EKPSS'ye hazırlanan adaylar için soru çözme uygulaması.
 
 - Konu bazlı özgün sorular ve açıklamalı cevaplar
 - Deneme sınavı ve ilerleme takibi
-- Çalışma kartları
+- Bilgi kartları
 - Yüksek kontrast ve büyük yazı
 - İnternet olmadan çalışır
 
