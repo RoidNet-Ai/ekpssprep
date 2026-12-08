@@ -28,14 +28,12 @@ class AdService {
   static final DateTime _startedAt = DateTime.now();
   static AppOpenAd? _appOpen;
   static bool _aoLoading = false;
-  static bool _firstLaunch = false;
 
   static const _interDayKey = 'ad_inter_day';
   static const _interCountKey = 'ad_inter_count';
   static const _aoLastKey = 'ad_ao_last';
   static const _aoDayKey = 'ad_ao_day';
   static const _aoCountKey = 'ad_ao_count';
-  static const _launchedKey = 'ad_seen_first_launch';
 
   static String _today() {
     final n = DateTime.now();
@@ -55,13 +53,6 @@ class AdService {
     await p.setInt(countKey, c + 1);
   }
 
-  /// Marks the first launch so app-open ads never show on it.
-  static Future<void> markLaunchSeen() async {
-    if (disabled) return;
-    final p = await SharedPreferences.getInstance();
-    _firstLaunch = !(p.getBool(_launchedKey) ?? false);
-    await p.setBool(_launchedKey, true);
-  }
   static final ValueNotifier<bool> ready = ValueNotifier(false);
 
   /// Set by widget and screenshot tests: no plugin calls, no ads.
@@ -209,10 +200,10 @@ class AdService {
     await ad.show();
   }
 
-  // ---------------- app open (capped, never on first launch) ----------------
+  // ---------------- app open (capped) ----------------
 
   static Future<void> onAppPaused() async {
-    if (!canRequestAds || !AdConfig.hasAppOpen || _firstLaunch) return;
+    if (!canRequestAds || !AdConfig.hasAppOpen) return;
     if (await isPremium()) return;
     if (!await _underDayCap(_aoDayKey, _aoCountKey, 3)) return;
     final p = await SharedPreferences.getInstance();

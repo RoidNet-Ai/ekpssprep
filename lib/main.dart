@@ -34,7 +34,6 @@ Future<void> main() async {
   }
   await PurchaseService.init(); // cached entitlement first, then RevenueCat
   unawaited(AdService.init());
-  unawaited(AdService.markLaunchSeen());
   WidgetsBinding.instance.addObserver(_AdLifecycle());
   runApp(
     ProviderScope(
