@@ -1,5 +1,6 @@
 import 'dart:async';
 
+import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -138,6 +139,11 @@ class _MockPageState extends State<MockPage> {
               const Icon(Icons.lock_outline, size: 48),
               const SizedBox(height: 12),
               Text(t('mockLocked'), textAlign: TextAlign.center),
+              const SizedBox(height: 16),
+              FilledButton(
+                onPressed: () => context.push('/paywall', extra: 'mock'),
+                child: Text(t('pro')),
+              ),
             ],
           ),
         ),
@@ -308,11 +314,24 @@ class _MockPageState extends State<MockPage> {
                 : i == _picked
                 ? Colors.red.shade100
                 : null,
+            // The answered states use a fixed pale background, so the ink
+            // must be dark in BOTH themes (was unreadable in dark mode).
             child: ListTile(
+              textColor: (!answered || (order[i] != q.correct && i != _picked))
+                  ? null
+                  : const Color(0xFF1B1B1B),
+              iconColor: (!answered || (order[i] != q.correct && i != _picked))
+                  ? null
+                  : const Color(0xFF1B1B1B),
               leading: CircleAvatar(child: Text(String.fromCharCode(65 + i))),
               title: ExamText(
                 choiceList[order[i]],
-                style: const TextStyle(fontSize: 18),
+                style: TextStyle(
+                  fontSize: 18,
+                  color: !answered || (order[i] != q.correct && i != _picked)
+                      ? null
+                      : const Color(0xFF1B1B1B),
+                ),
               ),
               trailing: !answered
                   ? null

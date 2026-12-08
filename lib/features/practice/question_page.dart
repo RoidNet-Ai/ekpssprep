@@ -92,11 +92,25 @@ class _QuestionPageState extends State<QuestionPage> {
                   : i == _picked
                   ? Colors.red.shade100
                   : null,
+              // The answered states use a fixed pale background, so the ink
+              // must be dark in BOTH themes (was unreadable in dark mode).
               child: ListTile(
+                textColor: (!answered || (order[i] != q.correct && i != _picked))
+                    ? null
+                    : const Color(0xFF1B1B1B),
+                iconColor: (!answered || (order[i] != q.correct && i != _picked))
+                    ? null
+                    : const Color(0xFF1B1B1B),
                 leading: CircleAvatar(child: Text(String.fromCharCode(65 + i))),
                 title: ExamText(
                   choiceList[order[i]],
-                  style: const TextStyle(fontSize: 18),
+                  style: TextStyle(
+                    fontSize: 18,
+                    color: !answered ||
+                            (order[i] != q.correct && i != _picked)
+                        ? null
+                        : const Color(0xFF1B1B1B),
+                  ),
                 ),
                 trailing: !answered
                     ? null
