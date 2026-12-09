@@ -70,7 +70,9 @@ bool _arObliqueContext(String value, String placeholder) {
   if (i <= 0) return false;
   final before = value.substring(0, i).trimRight();
   final sp = before.lastIndexOf(' ');
-  final word = sp < 0 ? before : before.substring(sp + 1);
+  var word = sp < 0 ? before : before.substring(sp + 1);
+  // Strip attached punctuation (e.g. 'سلسلة:' before the placeholder).
+  word = word.replaceAll(RegExp(r'[:،.!؟?;]+$'), '');
   return arPrepositions.contains(word);
 }
 
