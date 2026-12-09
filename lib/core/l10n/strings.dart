@@ -35,13 +35,16 @@ extension Tr on BuildContext {
       final forms = formMap == null ? null : formMap[k];
       final n = forms == null ? null : int.tryParse(v);
       if (forms != null && n != null) {
-        final f = n == 1
+        var f = n == 1
             ? forms[0]
             : n == 2
                 ? forms[1]
                 : (n >= 3 && n <= 10)
                     ? forms[2]
                     : forms[3];
+        if (n == 2 && forms.length > 4 && _arObliqueContext(s, '{$k}')) {
+          f = forms[4];
+        }
         s = s.replaceAll('{$k}', f.replaceAll('N', '$n'));
       } else {
         s = s.replaceAll('{$k}', v);
@@ -51,16 +54,37 @@ extension Tr on BuildContext {
   }
 }
 
-/// Arabic count phrases per key+arg: [one, two, few (3-10), many (11+)].
+/// Arabic prepositions that put a following dual into the oblique form
+/// (في يومين / من سؤالين / نحو دقيقتين, not يومان/سؤالان/دقيقتان).
+const Set<String> arPrepositions = {
+  'في', 'من', 'إلى', 'الى', 'على', 'عن', 'ب', 'ل', 'خلال', 'نحو', 'مع',
+  'حتى', 'مذ', 'منذ', 'بعد', 'قبل', 'بين', 'لدى', 'ضمن',
+  // construct (idafa) heads also govern the genitive: سلسلة يومين
+  'سلسلة', 'مراجعة',
+};
+
+/// True when [placeholder] in [value] directly follows an Arabic
+/// preposition, so a dual count form must use its oblique variant.
+bool _arObliqueContext(String value, String placeholder) {
+  final i = value.indexOf(placeholder);
+  if (i <= 0) return false;
+  final before = value.substring(0, i).trimRight();
+  final sp = before.lastIndexOf(' ');
+  final word = sp < 0 ? before : before.substring(sp + 1);
+  return arPrepositions.contains(word);
+}
+
+/// Arabic count phrases per key+arg: [one, two, few (3-10), many (11+),
+/// oblique two].
 /// 'N' marks where the number goes. Keeps plural agreement correct.
 const Map<String, Map<String, List<String>>> arCountForms = {
   'studyDaysLeft': {'n': arDay},
   'answered': {
-    'n': ['سؤال واحد مجاب عنه', 'سؤالان مجاب عنهما', 'N أسئلة مجاب عنها', 'N سؤالًا مجاب عنها']
+    'n': ['سؤال واحد مجاب عنه', 'سؤالان مجاب عنهما', 'N أسئلة مجاب عنها', 'N سؤالًا مجاب عنها', 'سؤالين مجاب عنهما']
   },
 };
-const List<String> arDay = ['يوم واحد', 'يومان', 'N أيام', 'N يومًا'];
-const List<String> arQuestion = ['سؤال واحد', 'سؤالان', 'N أسئلة', 'N سؤالًا'];
+const List<String> arDay = ['يوم واحد', 'يومان', 'N أيام', 'N يومًا', 'يومين'];
+const List<String> arQuestion = ['سؤال واحد', 'سؤالان', 'N أسئلة', 'N سؤالًا', 'سؤالين'];
 
 const Map<String, String> enStrings = {
   'appName': 'EKPSS Prep',
