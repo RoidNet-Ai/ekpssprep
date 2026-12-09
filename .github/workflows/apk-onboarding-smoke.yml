@@ -1,0 +1,77 @@
+name: APK onboarding smoke (real emulator, adb)
+
+# Installs the actual published release APK on an emulator and drives it with
+# real taps, capturing screenshots. This reproduces what the user does on his
+# phone with the exact binary he installed - no test harness involved.
+on:
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: 'Release tag holding the APK (e.g. v1.0.0-3)'
+        required: true
+      package:
+        description: 'Android package name'
+        required: true
+
+jobs:
+  smoke:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Fetch the APK from the release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          mkdir -p apk
+          gh release download "${{ inputs.tag }}" --pattern "*.apk" --dir apk --clobber
+          ls -l apk
+
+      - name: Enable KVM
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+
+      - name: Install and drive the real APK
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 30
+          target: google_apis
+          arch: x86_64
+          profile: pixel_5
+          disable-animations: false
+          script: |
+            set -x
+            adb wait-for-device
+            adb install -r apk/app-release.apk
+            adb shell am start -n ${{ inputs.package }}/.MainActivity
+            sleep 15
+            adb exec-out screencap -p > shot1.png
+            adb shell input tap 540 2100
+            sleep 4
+            adb exec-out screencap -p > shot2.png
+            adb shell input tap 540 2100
+            sleep 4
+            adb exec-out screencap -p > shot3.png
+            adb shell input tap 540 2100
+            sleep 6
+            adb exec-out screencap -p > shot4.png
+            adb shell input tap 540 2100
+            sleep 6
+            adb exec-out screencap -p > shot5.png
+            adb shell dumpsys activity activities | grep -i "mResumedActivity" > resumed.txt || true
+            adb logcat -d > logcat.txt || true
+            ls -l *.png
+
+      - name: Upload evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: apk-onboarding-smoke
+          path: |
+            shot*.png
+            resumed.txt
+            logcat.txt
+          if-no-files-found: ignore
