@@ -247,6 +247,14 @@ class _PaywallPageState extends State<PaywallPage> {
               child: Text(t('restore')),
             ),
             const SizedBox(height: 8),
+            Padding(
+              padding: const EdgeInsets.only(bottom: 8),
+              child: Text(
+                t('pwRenewal'),
+                textAlign: TextAlign.center,
+                style: Theme.of(context).textTheme.bodySmall,
+              ),
+            ),
             Wrap(
               alignment: WrapAlignment.center,
               spacing: 16,
