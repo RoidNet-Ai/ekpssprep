@@ -108,7 +108,13 @@ class AdService {
 
   static Future<void> init() {
     if (disabled || !AppConfig.adsEnabled) return Future.value();
-    return _initFuture ??= _doInit();
+    if (_initialized) return Future.value();
+    // A failed attempt must not latch: when the SDK did not come up, drop the
+    // memoised future so the next call (any widget's initState, a resume) tries
+    // again instead of returning the dead one.
+    return _initFuture ??= _doInit().whenComplete(() {
+      if (!_initialized) _initFuture = null;
+    });
   }
 
   static Future<void> _doInit() async {
@@ -135,19 +141,49 @@ class AdService {
         },
       );
       await done.future.timeout(const Duration(seconds: 20), onTimeout: () {});
-      _canRequest = await ConsentInformation.instance.canRequestAds();
-      if (_canRequest) {
-        await _askTracking();
-        await MobileAds.instance.initialize();
-        _initialized = true;
-        ready.value = true;
-        if (!await isPremium()) {
-          _loadInterstitial();
-          unawaited(_loadAppOpen());
-        }
-      }
+      await _initializeAds(0);
     } catch (e) {
       debugPrint('AdService init: $e');
+    }
+  }
+
+  /// Consent can come back false on the first check (the UMP state is not ready
+  /// yet on a cold start) and a failed SDK init is usually transient. Either one
+  /// used to end ad loading for the whole session, so re-check canRequestAds()
+  /// and retry initialize with backoff; only a successful initialize sets
+  /// _initialized and ready, so a failed attempt never latches a "done" flag.
+  static Future<void> _initializeAds(int attempt) async {
+    if (_initialized) return;
+    var allowed = false;
+    try {
+      allowed = await ConsentInformation.instance.canRequestAds();
+    } catch (e) {
+      debugPrint('canRequestAds: $e');
+    }
+    _canRequest = allowed;
+    if (!allowed) {
+      if (attempt < 4) {
+        await Future<void>.delayed(Duration(seconds: 3 * (attempt + 1)));
+        return _initializeAds(attempt + 1);
+      }
+      debugPrint('Ads: consent not granted after ${attempt + 1} checks');
+      return;
+    }
+    try {
+      if (attempt == 0) await _askTracking();
+      await MobileAds.instance.initialize();
+      _initialized = true;
+      ready.value = true;
+      if (!await isPremium()) {
+        _loadInterstitial();
+        unawaited(_loadAppOpen());
+      }
+    } catch (e) {
+      debugPrint('MobileAds init failed: $e');
+      if (attempt < 4) {
+        await Future<void>.delayed(Duration(seconds: 3 * (attempt + 1)));
+        return _initializeAds(attempt + 1);
+      }
     }
   }
 
