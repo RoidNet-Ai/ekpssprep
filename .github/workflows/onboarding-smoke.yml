@@ -67,27 +67,42 @@ jobs:
           api-level: 30
           target: google_apis
           arch: x86_64
-          profile: pixel_5
-          disable-animations: false
+          profile: pixel
+          cores: 2
+          disable-animations: true
+          emulator-options: -no-window -no-snapshot -no-audio -no-boot-anim -gpu swiftshader_indirect -memory 2048
           script: |
-            set -x
+            set +e
             adb wait-for-device
+            adb shell settings put global window_animation_scale 0
+            adb shell settings put global transition_animation_scale 0
+            adb shell settings put global animator_duration_scale 0
             adb install -r build/app/outputs/apk/release/app-release.apk
+            adb logcat -c
+            ( adb logcat -v time > logcat_live.txt 2>&1 & )
             adb shell am start -n com.roidnet.ekpssprep/.MainActivity
-            sleep 20
+            sleep 15
             adb exec-out screencap -p > shot1.png
-            adb shell input tap 540 2100
-            sleep 5
+            adb shell input tap 540 2000
+            sleep 4
             adb exec-out screencap -p > shot2.png
-            adb shell input tap 540 2100
-            sleep 5
+            adb shell input tap 540 2000
+            sleep 4
             adb exec-out screencap -p > shot3.png
-            adb shell input tap 540 2100
-            sleep 8
-            adb exec-out screencap -p > shot4.png
-            adb shell dumpsys activity activities | grep -i mResumedActivity > resumed.txt || true
-            adb logcat -d > logcat.txt || true
-            ls -l *.png
+            echo "--- tapping the final Start button ---"
+            adb shell input tap 540 2000
+            for i in 1 2 3 4 5 6 7 8; do
+              sleep 5
+              adb exec-out screencap -p > start$i.png
+              echo "shot start$i.png taken"
+            done
+            adb shell uiautomator dump /sdcard/ui.xml
+            adb pull /sdcard/ui.xml ui.xml
+            adb shell dumpsys activity activities > activity.txt 2>&1
+            adb logcat -d -v time > logcat.txt
+            echo "--- app-tagged log lines ---"
+            grep -iE "ekpssprep|flutter|Purchases|RevenueCat|BillingClient|onboarding" logcat.txt | tail -120
+            ls -l *.png *.txt *.xml
 
       - name: Upload evidence
         if: always()
@@ -96,6 +111,9 @@ jobs:
           name: onboarding-smoke
           path: |
             shot*.png
-            resumed.txt
+            start*.png
+            ui.xml
+            activity.txt
             logcat.txt
+            logcat_live.txt
           if-no-files-found: ignore
