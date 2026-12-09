@@ -17,8 +17,16 @@ enum PaywallSource { firstOpen, limit, locked, mock, settings, welcome }
 /// offerings, restore, terms/privacy links. When no SDK key is configured,
 /// the page still explains Pro and never offers a broken purchase.
 class PaywallPage extends StatefulWidget {
-  const PaywallPage({super.key, this.source = PaywallSource.settings});
+  const PaywallPage({
+    super.key,
+    this.source = PaywallSource.settings,
+    this.previewOfferings,
+  });
   final PaywallSource source;
+
+  /// Test/review hook: render these offerings instead of loading from
+  /// RevenueCat. Null in production.
+  final Offerings? previewOfferings;
 
   @override
   State<PaywallPage> createState() => _PaywallPageState();
@@ -31,9 +39,13 @@ class _PaywallPageState extends State<PaywallPage> {
   @override
   void initState() {
     super.initState();
-    PurchaseService.offerings().then((o) {
-      if (mounted) setState(() => _offerings = o);
-    });
+    if (widget.previewOfferings != null) {
+      _offerings = widget.previewOfferings;
+    } else {
+      PurchaseService.offerings().then((o) {
+        if (mounted) setState(() => _offerings = o);
+      });
+    }
   }
 
   List<Package> get _packages {
