@@ -124,9 +124,9 @@ class _QuestionPageState extends State<QuestionPage> {
                 trailing: !answered
                     ? null
                     : order[i] == q.correct
-                    ? const Icon(Icons.check_circle, semanticLabel: 'Doğru')
+                    ? Icon(Icons.check_circle, semanticLabel: t('correct'))
                     : i == _picked
-                    ? const Icon(Icons.cancel, semanticLabel: 'Yanlış')
+                    ? Icon(Icons.cancel, semanticLabel: t('wrong'))
                     : null,
                 contentPadding: const EdgeInsets.symmetric(
                   horizontal: 16,

@@ -81,6 +81,14 @@ bool _arObliqueContext(String value, String placeholder) {
 /// 'N' marks where the number goes. Keeps plural agreement correct.
 const Map<String, Map<String, List<String>>> arCountForms = {
   'studyDaysLeft': {'n': arDay},
+  'freeBanner': {
+    'n': ['سؤال واحد مفتوح', 'سؤالان مفتوحان', 'N أسئلة مفتوحة', 'N سؤالًا مفتوحًا', 'سؤالين مفتوحين']
+  },
+  'freeLimitRow': {
+    'free': ['سؤال واحد مجاني', 'سؤالان مجانيان', 'N أسئلة مجانية', 'N سؤالًا مجانيًا', 'سؤالين مجانيين'],
+    'total': arQuestion,
+    'left': ['سؤال واحد مقفل', 'سؤالان مقفلان', 'N أسئلة مقفلة', 'N سؤالًا مقفلًا', 'سؤالين مقفلين'],
+  },
   'answered': {
     'n': ['سؤال واحد مجاب عنه', 'سؤالان مجاب عنهما', 'N أسئلة مجاب عنها', 'N سؤالًا مجاب عنها', 'سؤالين مجاب عنهما']
   },
@@ -536,7 +544,7 @@ const Map<String, String> arStrings = {
   'glossaryTitle': 'بطاقات المراجعة',
   'statsTitle': 'تقدمك',
   'searchGlossary': 'ابحث في البطاقات...',
-  'freeBanner': 'النسخة المجانية: أول {n} سؤال مفتوحة',
+  'freeBanner': 'النسخة المجانية: أول {n}',
   'unlockAdTitle': 'هذا السؤال مقفل',
   'unlockAdBody': 'شاهد إعلاناً قصيراً لفتحه اليوم، أو اشترك في Pro لفتح كل شيء.',
   'watchAdUnlock': 'شاهد إعلاناً للفتح',
@@ -615,5 +623,5 @@ const Map<String, String> arStrings = {
   'mockDiscard': 'تجاهل',
   'navStudy': 'خطة الدراسة',
   'freeLimitTitle': 'الأسئلة المجانية تنتهي هنا',
-  'freeLimitRow': '{free} من {total} سؤال مجانًا، و{left} مقفلة.',
+  'freeLimitRow': '{free} من {total}، و{left}.',
 };
