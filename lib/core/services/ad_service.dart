@@ -29,6 +29,45 @@ class AdService {
   static AppOpenAd? _appOpen;
   static bool _aoLoading = false;
 
+  /// When the last full-screen ad closed. No other full-screen ad may follow
+  /// within [_suppressWindow]: AdMob does not allow an app-open ad to answer
+  /// another ad's dismissal, and stacked full-screen ads are what get
+  /// accounts limited.
+  static DateTime? _lastAdClosedAt;
+  static DateTime? _pausedAt;
+  static const Duration _suppressWindow = Duration(seconds: 60);
+  static const Duration _minBackground = Duration(seconds: 30);
+
+  /// True while the suppression window is open.
+  static bool get suppressed {
+    final t = _lastAdClosedAt;
+    return t != null && DateTime.now().difference(t) < _suppressWindow;
+  }
+
+  /// Test hook: pretend a full-screen ad just closed.
+  @visibleForTesting
+  static void debugMarkAdClosed() => _lastAdClosedAt = DateTime.now();
+
+  /// The whole app-open decision, as a pure function so it can be tested.
+  /// [coldStart] is a first launch of the process; otherwise the app has to
+  /// have been in the background for [_minBackground] and no other ad may have
+  /// closed inside [_suppressWindow].
+  @visibleForTesting
+  static bool appOpenAllowed({
+    required DateTime now,
+    DateTime? pausedAt,
+    DateTime? lastAdClosedAt,
+    bool coldStart = false,
+  }) {
+    if (lastAdClosedAt != null &&
+        now.difference(lastAdClosedAt) < _suppressWindow) {
+      return false;
+    }
+    if (coldStart) return true;
+    if (pausedAt == null) return false;
+    return now.difference(pausedAt) >= _minBackground;
+  }
+
   static const _interDayKey = 'ad_inter_day';
   static const _interCountKey = 'ad_inter_count';
   static const _aoLastKey = 'ad_ao_last';
@@ -187,15 +226,18 @@ class AdService {
         DateTime.now().difference(last) < const Duration(minutes: 3)) {
       return;
     }
+    if (suppressed) return; // another full-screen ad just closed
     _interstitial = null;
     await _bumpDay(_interDayKey, _interCountKey);
     ad.fullScreenContentCallback = FullScreenContentCallback(
       onAdDismissedFullScreenContent: (a) {
         a.dispose();
+        _lastAdClosedAt = DateTime.now();
         _loadInterstitial();
       },
       onAdFailedToShowFullScreenContent: (a, e) {
         a.dispose();
+        _lastAdClosedAt = DateTime.now();
         _loadInterstitial();
       },
     );
@@ -205,7 +247,10 @@ class AdService {
 
   // ---------------- app open (capped) ----------------
 
-  static Future<void> onAppPaused() => _loadAppOpen();
+  static Future<void> onAppPaused() {
+    _pausedAt = DateTime.now();
+    return _loadAppOpen();
+  }
 
   /// Loads an app-open ad ahead of time so returning to the app never waits on
   /// a download. Caps are checked here, before any request goes out.
@@ -243,9 +288,16 @@ class AdService {
       ad.dispose();
       return;
     }
+    final now = DateTime.now();
+    final pausedAt = _pausedAt;
+    _pausedAt = null;
+    if (!appOpenAllowed(now: now, pausedAt: pausedAt, lastAdClosedAt: _lastAdClosedAt)) {
+      ad.dispose();
+      return; // never answer another ad, and never fire on a quick switch
+    }
     final last = _lastShown;
     if (last != null &&
-        DateTime.now().difference(last) < const Duration(seconds: 60)) {
+        now.difference(last) < const Duration(seconds: 60)) {
       ad.dispose();
       return; // never stack two full-screen ads
     }
@@ -254,8 +306,14 @@ class AdService {
     await _bumpDay(_aoDayKey, _aoCountKey);
     _lastShown = DateTime.now();
     ad.fullScreenContentCallback = FullScreenContentCallback(
-      onAdDismissedFullScreenContent: (a) => a.dispose(),
-      onAdFailedToShowFullScreenContent: (a, _) => a.dispose(),
+      onAdDismissedFullScreenContent: (a) {
+        a.dispose();
+        _lastAdClosedAt = DateTime.now();
+      },
+      onAdFailedToShowFullScreenContent: (a, _) {
+        a.dispose();
+        _lastAdClosedAt = DateTime.now();
+      },
     );
     ad.show();
   }
@@ -284,10 +342,12 @@ class AdService {
           ad.fullScreenContentCallback = FullScreenContentCallback(
             onAdDismissedFullScreenContent: (a) {
               a.dispose();
+              _lastAdClosedAt = DateTime.now();
               finish(true);
             },
             onAdFailedToShowFullScreenContent: (a, _) {
               a.dispose();
+              _lastAdClosedAt = DateTime.now();
               finish(false);
             },
           );

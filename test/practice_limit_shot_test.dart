@@ -67,6 +67,17 @@ void main() {
         await tester.pump(const Duration(milliseconds: 300));
       }
 
+      // Overview first: the subject cards with their free counts.
+      await tester.runAsync(() async {
+        final b0 =
+            key.currentContext!.findRenderObject()! as RenderRepaintBoundary;
+        final i0 = await b0.toImage(pixelRatio: 2);
+        final d0 = await i0.toByteData(format: ui.ImageByteFormat.png);
+        File('build/limit/overview.png')
+          ..createSync(recursive: true)
+          ..writeAsBytesSync(d0!.buffer.asUint8List());
+      });
+
       // Open one module so the question list is shown.
       await tester.tap(find.text('Turkish'));
       for (var i = 0; i < 8; i++) {

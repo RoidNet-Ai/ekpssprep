@@ -164,6 +164,21 @@ class _PracticePageState extends ConsumerState<PracticePage> {
     );
   }
 
+  /// Rewarded video for a whole module, reachable from the subject card on
+  /// the Practice tab so it does not need a scroll into the question list.
+  Future<void> _watchAdForModule(String m) async {
+    final shown = await AdService.showRewarded(onEarned: () {
+      grantSectionUnlocks(m);
+    });
+    if (!mounted) return;
+    if (!shown) {
+      context.push('/paywall', extra: 'locked');
+      return;
+    }
+    final u = await allSectionUnlocks();
+    if (mounted) setState(() => _unlocks = u);
+  }
+
   List<Widget> _overview(BuildContext context, int missedCount) {
     final t = context.t;
     final raw = ref.watch(prefsProvider).getString('ekStats');
@@ -317,6 +332,51 @@ class _PracticePageState extends ConsumerState<PracticePage> {
                             ),
                             const SizedBox(height: 4),
                             Text('\u2066$done / $n\u2069', style: tt.bodySmall),
+                            if (!pro) ...[
+                              const SizedBox(height: 4),
+                              Row(
+                                children: [
+                                  Icon(Icons.lock_outline_rounded,
+                                      size: 14, color: tt.bodySmall?.color),
+                                  const SizedBox(width: 4),
+                                  Expanded(
+                                    child: Text(
+                                      t('freeLimitRow', {
+                                        'free': '${freeLimitFor(m, _unlocks)}',
+                                        'total': '$n',
+                                        'left':
+                                            '${n - freeLimitFor(m, _unlocks)}',
+                                      }),
+                                      style: TextStyle(
+                                        fontSize: 12,
+                                        color: tt.bodySmall?.color,
+                                      ),
+                                    ),
+                                  ),
+                                ],
+                              ),
+                              if (n > freeLimitFor(m, _unlocks))
+                                Align(
+                                  alignment: AlignmentDirectional.centerStart,
+                                  child: TextButton.icon(
+                                    style: TextButton.styleFrom(
+                                      padding: const EdgeInsets.symmetric(
+                                          horizontal: 8),
+                                      minimumSize: const Size(0, 34),
+                                      tapTargetSize:
+                                          MaterialTapTargetSize.shrinkWrap,
+                                    ),
+                                    onPressed: () => _watchAdForModule(m),
+                                    icon: const Icon(
+                                        Icons.play_circle_outline_rounded,
+                                        size: 18),
+                                    label: Text(
+                                      t('watchAdUnlock'),
+                                      style: const TextStyle(fontSize: 13),
+                                    ),
+                                  ),
+                                ),
+                            ],
                           ],
                         ),
                       ),
