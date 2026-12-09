@@ -8,7 +8,7 @@ EKPSS'ye hazırlanan adaylar için soru çözme uygulaması.
 - Yüksek kontrast ve büyük yazı
 - İnternet olmadan çalışır
 
-Ücretsiz: her modülün ilk 30 sorusu, reklamlarla. Pro: tüm sorular, deneme sınavları ve tüm reklamlar kaldırılır.
+Ücretsiz: her modülün %35'i (en fazla 100 soru), reklamlarla. Pro: tüm sorular, deneme sınavları ve tüm reklamlar kaldırılır.
 
 Uygulamada reklamlar bulunur (Google AdMob); reklamlar cihazınızın reklam kimliğini kullanabilir. Herhangi bir satın alma tüm reklamları kaldırır.
 
