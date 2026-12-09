@@ -1,0 +1,101 @@
+name: Onboarding smoke on emulator (x86_64 release APK)
+
+# Builds the app as a signed RELEASE APK for x86_64 (the emulator's
+# architecture; the shipped APK is arm64-only and cannot run there), installs
+# it, and drives onboarding with real taps, capturing screenshots and logcat.
+on:
+  workflow_dispatch:
+    inputs:
+      version_name:
+        description: 'Version name'
+        required: true
+        default: '1.0.0'
+      version_code:
+        description: 'Version code'
+        required: true
+        default: '90'
+
+jobs:
+  smoke:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          cache: true
+
+      - name: Prepare Android signing
+        run: |
+          echo "storePassword=${{ secrets.KEYSTORE_STORE_PASSWORD }}" > android/key.properties
+          echo "keyPassword=${{ secrets.KEYSTORE_KEY_PASSWORD }}" >> android/key.properties
+          echo "keyAlias=${{ secrets.KEYSTORE_KEY_ALIAS }}" >> android/key.properties
+          echo "storeFile=upload-key.jks" >> android/key.properties
+          echo "${{ secrets.KEYSTORE_BASE64 }}" | base64 --decode > android/app/upload-key.jks
+          sed -i '/org.gradle.java.home/d' android/gradle.properties || true
+
+      - name: Build x86_64 release APK
+        run: |
+          sed -i "s/^version: .*/version: ${{ inputs.version_name }}+${{ inputs.version_code }}/" pubspec.yaml
+          flutter pub get
+          flutter build apk --release --target-platform android-x64 --no-pub \
+            --dart-define-from-file=revenuecat.dart_defines.json \
+            --dart-define=ADMOB_BANNER_ANDROID=${{ secrets.ADMOB_BANNER_ANDROID }} \
+            --dart-define=ADMOB_INTERSTITIAL_ANDROID=${{ secrets.ADMOB_INTERSTITIAL_ANDROID }} \
+            --dart-define=ADMOB_APPOPEN_ANDROID=${{ secrets.ADMOB_APPOPEN_ANDROID }} \
+            --dart-define=ADMOB_REWARDED_ANDROID=${{ secrets.ADMOB_REWARDED_ANDROID }} \
+            --dart-define=ADMOB_NATIVE_ANDROID=${{ secrets.ADMOB_NATIVE_ANDROID }} \
+            -PADMOB_APP_ID_ANDROID=${{ secrets.ADMOB_APP_ID_ANDROID }}
+          ls -l build/app/outputs/apk/release/
+
+      - name: Enable KVM
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+
+      - name: Install and drive onboarding
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 30
+          target: google_apis
+          arch: x86_64
+          profile: pixel_5
+          disable-animations: false
+          script: |
+            set -x
+            adb wait-for-device
+            adb install -r build/app/outputs/apk/release/app-release.apk
+            adb shell am start -n com.roidnet.ekpssprep/.MainActivity
+            sleep 20
+            adb exec-out screencap -p > shot1.png
+            adb shell input tap 540 2100
+            sleep 5
+            adb exec-out screencap -p > shot2.png
+            adb shell input tap 540 2100
+            sleep 5
+            adb exec-out screencap -p > shot3.png
+            adb shell input tap 540 2100
+            sleep 8
+            adb exec-out screencap -p > shot4.png
+            adb shell dumpsys activity activities | grep -i mResumedActivity > resumed.txt || true
+            adb logcat -d > logcat.txt || true
+            ls -l *.png
+
+      - name: Upload evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: onboarding-smoke
+          path: |
+            shot*.png
+            resumed.txt
+            logcat.txt
+          if-no-files-found: ignore
