@@ -238,6 +238,10 @@ class _PaywallPageState extends State<PaywallPage> {
                     highlighted: _packages[i].packageType == PackageType.annual,
                     badge: t('bestValue'),
                     compareAt: _compareAt(_packages[i]),
+                    renewal:
+                        _packages[i].packageType != PackageType.lifetime
+                            ? t('pwRenewal')
+                            : null,
                     onTap: _busy ? null : () => _buy(_packages[i]),
                   ),
                 ),
@@ -245,15 +249,6 @@ class _PaywallPageState extends State<PaywallPage> {
             TextButton(
               onPressed: _busy ? null : _restore,
               child: Text(t('restore')),
-            ),
-            const SizedBox(height: 8),
-            Padding(
-              padding: const EdgeInsets.only(bottom: 8),
-              child: Text(
-                t('pwRenewal'),
-                textAlign: TextAlign.center,
-                style: Theme.of(context).textTheme.bodySmall,
-              ),
             ),
             Wrap(
               alignment: WrapAlignment.center,
@@ -295,6 +290,7 @@ class _PackageTile extends StatelessWidget {
     required this.highlighted,
     required this.badge,
     this.compareAt,
+    this.renewal,
     this.onTap,
   });
 
@@ -303,6 +299,7 @@ class _PackageTile extends StatelessWidget {
   final bool highlighted;
   final String badge;
   final String? compareAt;
+  final String? renewal;
   final VoidCallback? onTap;
 
   @override
@@ -339,6 +336,16 @@ class _PackageTile extends StatelessWidget {
                         badge,
                         style: Theme.of(context).textTheme.labelSmall
                             ?.copyWith(color: scheme.primary),
+                      ),
+                    // Only a subscription carries a renewal sentence; the
+                    // lifetime tile passes null here.
+                    if (renewal != null)
+                      Padding(
+                        padding: const EdgeInsets.only(top: 4),
+                        child: Text(
+                          renewal!,
+                          style: Theme.of(context).textTheme.bodySmall,
+                        ),
                       ),
                   ],
                 ),
