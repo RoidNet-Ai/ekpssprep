@@ -133,6 +133,12 @@ const Map<String, String> enStrings = {
   'obStart': 'Start',
   'upgradeTitle': 'EKPSS Prep Pro',
   'upgradeSubtitle': 'Unlock every question and the mock exams',
+  'pwPlansUnavailable': 'Plans are unavailable right now. Check your connection and try again.',
+  'pwRetry': 'Try again',
+  'pwRenewal': 'Payment is charged to your Google Play account when you '
+      'confirm. The subscription renews automatically unless you cancel at '
+      'least 24 hours before the end of the current period. Manage or cancel '
+      'it any time in Google Play.',
   'weekly': 'Weekly',
   'monthly': 'Monthly',
   'yearly': 'Yearly',
@@ -310,6 +316,12 @@ const Map<String, String> trStrings = {
   'obStart': 'Başla',
   'upgradeTitle': 'EKPSS Hazırlık Pro',
   'upgradeSubtitle': 'Tüm soruların ve denemelerin kilidini açın',
+  'pwPlansUnavailable': 'Planlar şu anda kullanılamıyor. Bağlantını kontrol edip tekrar dene.',
+  'pwRetry': 'Tekrar dene',
+  'pwRenewal': 'Ödeme, onayladığınızda Google Play hesabınızdan alınır. '
+      'Abonelik, dönem bitmeden en az 24 saat önce iptal etmezseniz otomatik '
+      'yenilenir. Google Play üzerinden istediğiniz zaman yönetebilir veya '
+      'iptal edebilirsiniz.',
   'weekly': 'Haftalık',
   'monthly': 'Aylık',
   'yearly': 'Yıllık',
@@ -487,6 +499,11 @@ const Map<String, String> arStrings = {
   'obStart': 'ابدأ',
   'upgradeTitle': 'EKPSS Pro',
   'upgradeSubtitle': 'افتح كل الأسئلة والاختبارات التجريبية',
+  'pwPlansUnavailable': 'الخطط غير متاحة حالياً. تحقق من الاتصال وحاول مرة أخرى.',
+  'pwRetry': 'حاول مرة أخرى',
+  'pwRenewal': 'تُخصم قيمة الاشتراك من حساب Google Play عند التأكيد. يتجدد '
+      'الاشتراك تلقائياً ما لم تُلغِه قبل 24 ساعة على الأقل من نهاية الفترة '
+      'الحالية. يمكنك إدارته أو إلغاؤه في أي وقت من Google Play.',
   'weekly': 'أسبوعي',
   'monthly': 'شهري',
   'yearly': 'سنوي',

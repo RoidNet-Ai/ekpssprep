@@ -56,6 +56,19 @@ class _PaywallPageState extends State<PaywallPage> {
     }
   }
 
+  /// Runs the store call again from the empty state, so a failed or slow
+  /// offerings response is never a dead end.
+  void _reload() {
+    setState(() => _loading = true);
+    PurchaseService.offerings().then((o) {
+      if (!mounted) return;
+      setState(() {
+        _offerings = o;
+        _loading = false;
+      });
+    });
+  }
+
   List<Package> get _packages {
     final current = widget.source == PaywallSource.welcome
         ? _offerings?.all['welcome']
@@ -199,9 +212,19 @@ class _PaywallPageState extends State<PaywallPage> {
               Card(
                 child: Padding(
                   padding: const EdgeInsets.all(16),
-                  child: Text(
-                    t('upgradeSubtitle'),
-                    textAlign: TextAlign.center,
+                  child: Column(
+                    children: [
+                      Text(
+                        t('pwPlansUnavailable'),
+                        textAlign: TextAlign.center,
+                      ),
+                      const SizedBox(height: 4),
+                      TextButton.icon(
+                        onPressed: _reload,
+                        icon: const Icon(Icons.refresh_rounded, size: 18),
+                        label: Text(t('pwRetry')),
+                      ),
+                    ],
                   ),
                 ),
               )
