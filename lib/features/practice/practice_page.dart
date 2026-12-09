@@ -51,13 +51,13 @@ class _PracticePageState extends ConsumerState<PracticePage> {
     }
     super.dispose();
   }
-  Set<String> _adUnlocked = {};
+  Map<String, int> _unlocks = const {};
 
   @override
   void initState() {
     super.initState();
-    adUnlockedIds().then((ids) {
-      if (mounted) setState(() => _adUnlocked = ids);
+    allSectionUnlocks().then((u) {
+      if (mounted) setState(() => _unlocks = u);
     });
   }
 
@@ -91,15 +91,15 @@ class _PracticePageState extends ConsumerState<PracticePage> {
     }
     // Strictly opt-in rewarded ad; unlock only on the SDK reward callback.
     final shown = await AdService.showRewarded(onEarned: () {
-      adUnlockQuestion(q.id);
+      grantSectionUnlocks(q.mod);
     });
     if (!mounted) return;
     if (!shown) {
       context.push('/paywall', extra: 'locked');
       return;
     }
-    final ids = await adUnlockedIds();
-    if (mounted) setState(() => _adUnlocked = ids);
+    final u = await allSectionUnlocks();
+    if (mounted) setState(() => _unlocks = u);
   }
 
   List<Widget> _overview(BuildContext context, int missedCount) {
@@ -363,8 +363,7 @@ class _PracticePageState extends ConsumerState<PracticePage> {
           Builder(
             builder: (context) {
               final q = list[i];
-              final locked =
-                  !pro && !isQuestionFree(q) && !_adUnlocked.contains(q.id);
+              final locked = !pro && !isQuestionFreeWith(q, _unlocks);
               return Card(
                 child: ListTile(
                   leading: CircleAvatar(child: Text('${i + 1}')),

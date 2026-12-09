@@ -18024,29 +18024,59 @@ final Map<String, int> questionModuleSizes = (() {
 
 /// True when [q] is inside the free slice of its module: the first
 /// [IAPConfig.freeCountFor] questions of that module stay free.
-const _adUnlockDayKey = 'ekAdUnlockDay';
-const _adUnlockIdsKey = 'ekAdUnlockIds';
+const _unlockDayKey = 'ekUnlockDay';
+String _unlockKey(String mod) => 'ekUnlock_$mod';
 
-/// Ids unlocked for today by a rewarded ad (strictly opt-in).
-Future<Set<String>> adUnlockedIds() async {
-  final prefs = await SharedPreferences.getInstance();
+String _todayKey() {
   final n = DateTime.now();
-  final today = '${n.year}-${n.month}-${n.day}';
-  if (prefs.getString(_adUnlockDayKey) != today) return {};
-  return (prefs.getStringList(_adUnlockIdsKey) ?? const []).toSet();
+  return '${n.year}-${n.month}-${n.day}';
 }
 
-Future<void> adUnlockQuestion(String id) async {
+/// Extra questions unlocked in [mod] by a rewarded video today. Resets at
+/// local midnight, exactly like dgsprep's BankUnlocks.
+Future<int> sectionUnlocks(String mod) async {
   final prefs = await SharedPreferences.getInstance();
-  final n = DateTime.now();
-  final today = '${n.year}-${n.month}-${n.day}';
-  final ids = prefs.getString(_adUnlockDayKey) == today
-      ? (prefs.getStringList(_adUnlockIdsKey) ?? const []).toSet()
-      : <String>{};
-  ids.add(id);
-  await prefs.setString(_adUnlockDayKey, today);
-  await prefs.setStringList(_adUnlockIdsKey, ids.toList());
+  if (prefs.getString(_unlockDayKey) != _todayKey()) return 0;
+  return prefs.getInt(_unlockKey(mod)) ?? 0;
 }
+
+/// Unlocks for every module, for the list screens.
+Future<Map<String, int>> allSectionUnlocks() async {
+  final prefs = await SharedPreferences.getInstance();
+  if (prefs.getString(_unlockDayKey) != _todayKey()) return {};
+  return {
+    for (final m in qMods) m: prefs.getInt(_unlockKey(m)) ?? 0,
+  };
+}
+
+/// How many questions a rewarded video adds to a module.
+const int kAdUnlockPerVideo = 10;
+
+/// Grants up to [n] extra questions in [mod] for today, capped at what is
+/// left of the module; returns the actual grant.
+Future<int> grantSectionUnlocks(String mod, [int n = kAdUnlockPerVideo]) async {
+  final size = questionModuleSizes[mod] ?? 0;
+  final cap = size - IAPConfig.freeCountFor(size);
+  if (cap <= 0) return 0;
+  final prefs = await SharedPreferences.getInstance();
+  final cur = prefs.getString(_unlockDayKey) == _todayKey()
+      ? (prefs.getInt(_unlockKey(mod)) ?? 0)
+      : 0;
+  final add = n.clamp(0, cap - cur);
+  if (add > 0) {
+    await prefs.setString(_unlockDayKey, _todayKey());
+    await prefs.setInt(_unlockKey(mod), cur + add);
+  }
+  return add;
+}
+
+/// Free questions in [mod] today: the free slice plus any ad unlocks.
+int freeLimitFor(String mod, Map<String, int> unlocks) =>
+    IAPConfig.freeCountFor(questionModuleSizes[mod] ?? 0) + (unlocks[mod] ?? 0);
+
+/// True when [q] is reachable without Pro today.
+bool isQuestionFreeWith(Question q, Map<String, int> unlocks) =>
+    (questionModulePos[q.id] ?? 0) < freeLimitFor(q.mod, unlocks);
 
 bool isQuestionFree(Question q) =>
     (questionModulePos[q.id] ?? 0) <

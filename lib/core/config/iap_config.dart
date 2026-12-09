@@ -29,9 +29,10 @@ class IAPConfig {
   static const String proStatusKey = 'is_pro';
   static const String premiumStatusKey = 'is_premium'; // ads off
 
-  /// Free tier: the first 35% of every question module stays free, the rest
-  /// is Pro. About 400 of the 1,142 questions across the five modules.
-  static const double freeFraction = 0.35;
+  /// Free tier, same model as dgsprep: the first 40% of every question
+  /// module stays free, the rest is Pro. A rewarded video adds 10 more
+  /// questions to one module for the rest of the calendar day.
+  static const double freeFraction = 0.40;
   static int freeCountFor(int moduleSize) =>
       (moduleSize * freeFraction).floor();
 }
