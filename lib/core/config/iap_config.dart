@@ -29,11 +29,19 @@ class IAPConfig {
   static const String proStatusKey = 'is_pro';
   static const String premiumStatusKey = 'is_premium'; // ads off
 
-  /// Free tier, same model as dgsprep: a fixed number of questions per module,
-  /// not a share of it. The first [freeQuestionsPerModule] questions of every
-  /// module stay free, the rest is Pro. A rewarded video adds 10 more questions
+  /// Free tier: 35% of every module, rounded and capped at
+  /// [freeQuestionsPerModule], the share the owner set for every app. The rest
+  /// of a module is Pro. A rewarded video adds 10 more questions
   /// to one module for the rest of the calendar day.
   static const int freeQuestionsPerModule = 100;
-  static int freeCountFor(int moduleSize) =>
-      moduleSize < freeQuestionsPerModule ? moduleSize : freeQuestionsPerModule;
+
+  /// Questions a free user may open in a module of [n] questions: 35% of the
+  /// module, rounded to the nearest question and capped at
+  /// [freeQuestionsPerModule]. Integer arithmetic on purpose: (n * 0.35).round()
+  /// turns 10 into 3, because 0.35 is stored as 0.34999... and 3.5 rounds down.
+  static int freeCountFor(int n) {
+    if (n <= 0) return 0;
+    final c = (n * 35 + 50) ~/ 100;
+    return c < freeQuestionsPerModule ? c : freeQuestionsPerModule;
+  }
 }
