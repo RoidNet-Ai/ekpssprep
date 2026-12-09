@@ -30,10 +30,37 @@ extension Tr on BuildContext {
   String t(String key, [Map<String, String> args = const {}]) {
     final map = allStrings[lang] ?? trStrings;
     var s = map[key] ?? trStrings[key] ?? key;
-    args.forEach((k, v) => s = s.replaceAll('{$k}', v));
+    args.forEach((k, v) {
+      final formMap = lang == 'ar' ? arCountForms[key] : null;
+      final forms = formMap == null ? null : formMap[k];
+      final n = forms == null ? null : int.tryParse(v);
+      if (forms != null && n != null) {
+        final f = n == 1
+            ? forms[0]
+            : n == 2
+                ? forms[1]
+                : (n >= 3 && n <= 10)
+                    ? forms[2]
+                    : forms[3];
+        s = s.replaceAll('{$k}', f.replaceAll('N', '$n'));
+      } else {
+        s = s.replaceAll('{$k}', v);
+      }
+    });
     return s;
   }
 }
+
+/// Arabic count phrases per key+arg: [one, two, few (3-10), many (11+)].
+/// 'N' marks where the number goes. Keeps plural agreement correct.
+const Map<String, Map<String, List<String>>> arCountForms = {
+  'studyDaysLeft': {'n': arDay},
+  'answered': {
+    'n': ['سؤال واحد مجاب عنه', 'سؤالان مجاب عنهما', 'N أسئلة مجاب عنها', 'N سؤالًا مجاب عنها']
+  },
+};
+const List<String> arDay = ['يوم واحد', 'يومان', 'N أيام', 'N يومًا'];
+const List<String> arQuestion = ['سؤال واحد', 'سؤالان', 'N أسئلة', 'N سؤالًا'];
 
 const Map<String, String> enStrings = {
   'appName': 'EKPSS Prep',
@@ -516,7 +543,7 @@ const Map<String, String> arStrings = {
   'timeUp': 'انتهى الوقت',
   'readAloud': 'قراءة بصوت عال',
   'bestScore': 'أفضل نتيجة تجريبية: {n} / {of}',
-  'answered': '{n} سؤال تمت إجابته',
+  'answered': '{n}',
   'correctPct': '{n}% صحيحة',
   'statsEmpty': 'أجب عن أسئلة التدريب لترى نقاط ضعفك',
   'resetStats': 'إعادة تعيين التقدم',
@@ -541,7 +568,7 @@ const Map<String, String> arStrings = {
   'studyReadinessNote': 'هذه دقتك أنت في التدريب مبنية على إجاباتك. لا تتنبأ بنتيجتك في الامتحان الحقيقي.',
   'studyExamDate': 'موعد الامتحان',
   'studyExamDateNone': 'اضغط لاختيار موعد الامتحان',
-  'studyDaysLeft': 'متبقٍ {n} يوم',
+  'studyDaysLeft': 'متبقٍ {n}',
   'studyGoal': 'هدف الأسئلة اليومي',
   'studyGoalSuggest': 'المقترح لموعد امتحانك: {n} في اليوم',
   'studyReminder': 'تذكير يومي',
