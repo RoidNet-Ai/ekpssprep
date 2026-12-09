@@ -261,6 +261,8 @@ const Map<String, String> enStrings = {
   'mockResume': 'Continue',
   'mockDiscard': 'Discard',
   'navStudy': 'Study plan',
+  'freeLimitTitle': 'Free questions end here',
+  'freeLimitRow': '{free} of {total} questions are free, {left} locked.',
 };
 
 const Map<String, String> trStrings = {
@@ -436,6 +438,8 @@ const Map<String, String> trStrings = {
   'mockResume': 'Devam et',
   'mockDiscard': 'Vazgeç',
   'navStudy': 'Çalışma planı',
+  'freeLimitTitle': 'Ücretsiz sorular burada bitiyor',
+  'freeLimitRow': '{total} sorudan {free} tanesi ücretsiz, {left} tanesi kilitli.',
 };
 
 const Map<String, String> arStrings = {
@@ -610,4 +614,6 @@ const Map<String, String> arStrings = {
   'mockResume': 'متابعة',
   'mockDiscard': 'تجاهل',
   'navStudy': 'خطة الدراسة',
+  'freeLimitTitle': 'الأسئلة المجانية تنتهي هنا',
+  'freeLimitRow': '{free} من {total} سؤال مجانًا، و{left} مقفلة.',
 };

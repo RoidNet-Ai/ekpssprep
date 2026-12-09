@@ -102,6 +102,68 @@ class _PracticePageState extends ConsumerState<PracticePage> {
     if (mounted) setState(() => _unlocks = u);
   }
 
+  /// Visible boundary between the free questions and the locked rest. The
+  /// rewarded ad used to be reachable only by tapping a small lock icon on a
+  /// locked question, which nobody discovers; this row states the split and
+  /// offers both ways forward.
+  Widget _freeLimitRow(BuildContext context, List<Question> list) {
+    final t = context.t;
+    final total = list.length;
+    final free = freeLimitFor(_mod, _unlocks);
+    final left = total - free;
+    final scheme = Theme.of(context).colorScheme;
+    return Card(
+      color: scheme.secondaryContainer,
+      child: Padding(
+        padding: const EdgeInsets.fromLTRB(16, 14, 16, 12),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Row(
+              children: [
+                Icon(Icons.lock_outline, size: 18, color: scheme.onSecondaryContainer),
+                const SizedBox(width: 8),
+                Expanded(
+                  child: Text(
+                    t('freeLimitTitle'),
+                    style: TextStyle(
+                      fontWeight: FontWeight.w700,
+                      color: scheme.onSecondaryContainer,
+                    ),
+                  ),
+                ),
+              ],
+            ),
+            const SizedBox(height: 6),
+            Text(
+              t('freeLimitRow', {
+                'free': '$free',
+                'total': '$total',
+                'left': '$left',
+              }),
+              style: TextStyle(fontSize: 13, color: scheme.onSecondaryContainer),
+            ),
+            const SizedBox(height: 10),
+            Row(
+              children: [
+                FilledButton.icon(
+                  onPressed: () => _offerUnlockChoices(list[free]),
+                  icon: const Icon(Icons.play_circle_outline_rounded, size: 20),
+                  label: Text(t('watchAdUnlock')),
+                ),
+                const SizedBox(width: 8),
+                TextButton(
+                  onPressed: () => context.push('/paywall', extra: 'locked'),
+                  child: Text(t('seePro')),
+                ),
+              ],
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+
   List<Widget> _overview(BuildContext context, int missedCount) {
     final t = context.t;
     final raw = ref.watch(prefsProvider).getString('ekStats');
@@ -360,6 +422,13 @@ class _PracticePageState extends ConsumerState<PracticePage> {
         const SizedBox(height: 12),
         if (_mod == 'missed' && list.isEmpty) Text(t('missedEmpty')),
         for (var i = 0; i < (_mod == 'all' ? 0 : list.length); i++)
+          if (!pro &&
+              _mod != 'all' &&
+              _mod != 'missed' &&
+              i == freeLimitFor(_mod, _unlocks) &&
+              list.length > i)
+            _freeLimitRow(context, list)
+          else
           Builder(
             builder: (context) {
               final q = list[i];

@@ -26,8 +26,14 @@ class PurchaseService {
   static bool disabled = false; // tests
   static bool _configured = false;
 
+  /// Test hook: pretend the store is configured, so the free tier is active
+  /// in widget tests and screenshots.
+  @visibleForTesting
+  static bool debugConfigured = false;
+
   /// True when a SDK key is present and purchases can work.
-  static bool get available => !disabled && AppConfig.iapEnabled && _configured;
+  static bool get available =>
+      !disabled && AppConfig.iapEnabled && (_configured || debugConfigured);
 
   static bool get proUnlocked => state.value.pro || !available;
 
