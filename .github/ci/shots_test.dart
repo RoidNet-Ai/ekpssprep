@@ -109,6 +109,15 @@ void main() {
     }
 
     final sp = await SharedPreferences.getInstance();
+    // Fixture: a plausible used device, for screenshots only. Never runs in a real install.
+    await sp.setString('ekStats', jsonEncode({
+      'turkce': [120, 101],
+      'mat': [84, 63],
+      'tarih': [66, 55],
+      'cog': [48, 41],
+      'yurt': [38, 31],
+    }));
+    await sp.setInt('ekMockBest', 78);
     
     await app.main();
     await pumpFor(t, 7000);
