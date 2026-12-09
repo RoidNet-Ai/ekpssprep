@@ -31,9 +31,16 @@ class PurchaseService {
 
   static bool get proUnlocked => state.value.pro || !available;
 
-  static Future<void> init() async {
+  /// Fast, local-only start-up: restores the cached entitlement so the first
+  /// frame already knows whether the user is Pro. Safe to await before runApp.
+  static Future<void> initLocal() async {
     final prefs = await SharedPreferences.getInstance();
     state.value = ProState(pro: prefs.getBool(IAPConfig.proStatusKey) ?? false);
+  }
+
+  /// Slow start-up: configures RevenueCat and refreshes the entitlement over
+  /// the network. Never await this before the first frame.
+  static Future<void> initRemote() async {
     if (disabled || !AppConfig.iapEnabled) return;
     final key = Platform.isIOS ? IAPConfig.rcIosKey : IAPConfig.rcAndroidKey;
     if (key.isEmpty) return;
@@ -53,6 +60,12 @@ class PurchaseService {
     await prefs.setBool(IAPConfig.proStatusKey, pro);
     await prefs.setBool(IAPConfig.premiumStatusKey, pro);
     state.value = ProState(pro: pro);
+  }
+
+  /// Local restore plus the remote refresh, for callers that want both.
+  static Future<void> init() async {
+    await initLocal();
+    await initRemote();
   }
 
   static Future<Offerings?> offerings() async {

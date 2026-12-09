@@ -21,10 +21,23 @@ class _AdLifecycle extends WidgetsBindingObserver {
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
-  await FirebaseService.init();
   final prefs = await SharedPreferences.getInstance();
   final opens = (prefs.getInt('open_count') ?? 0) + 1;
   await prefs.setInt('open_count', opens);
+  // Only the cached entitlement is read before the first frame. Firebase,
+  // RevenueCat and AdMob all talk to the network, so they start afterwards:
+  // the app must paint instantly.
+  await PurchaseService.initLocal();
+  runApp(
+    ProviderScope(
+      overrides: [prefsProvider.overrideWithValue(prefs)],
+      child: const RoidnetApp(),
+    ),
+  );
+  WidgetsBinding.instance.addObserver(_AdLifecycle());
+  unawaited(FirebaseService.init());
+  unawaited(PurchaseService.initRemote());
+  unawaited(AdService.init());
   if (opens == 3) {
     // Smart review prompt: 3rd open, a few seconds after launch.
     Future.delayed(const Duration(seconds: 3), () async {
@@ -32,13 +45,4 @@ Future<void> main() async {
       if (await r.isAvailable()) await r.requestReview();
     });
   }
-  await PurchaseService.init(); // cached entitlement first, then RevenueCat
-  unawaited(AdService.init());
-  WidgetsBinding.instance.addObserver(_AdLifecycle());
-  runApp(
-    ProviderScope(
-      overrides: [prefsProvider.overrideWithValue(prefs)],
-      child: const RoidnetApp(),
-    ),
-  );
 }

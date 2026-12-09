@@ -196,10 +196,9 @@ class SettingsPage extends ConsumerWidget {
                   ),
                   const SizedBox(height: 4),
                   Text(AppConfig.supportEmail),
-                  TextButton.icon(
+                  OutlinedButton.icon(
                     icon: const Icon(Icons.chat_outlined),
-                    label: Text(
-                        '${t('contactWhatsapp')}: ${AppConfig.contactPhone}'),
+                    label: Text(t('contactWhatsapp')),
                     onPressed: () =>
                         _launch(AppConfig.getWhatsappUrl(context.lang)),
                   ),

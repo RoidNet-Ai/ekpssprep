@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
 import '../../core/l10n/strings.dart';
+import '../../core/widgets/banner_ad_widget.dart';
 import '../practice/practice_page.dart';
 import '../mock/mock_page.dart';
 import '../glossary/glossary_page.dart';
@@ -36,7 +37,15 @@ class _HomePageState extends State<HomePage> {
         return true;
       },
       child: Scaffold(
-      body: SafeArea(child: pages[_tab]),
+      body: SafeArea(
+        child: Column(
+          children: [
+            Expanded(child: pages[_tab]),
+            // Adaptive banner, hidden until one loads and never for Pro users.
+            const BannerAdBox(),
+          ],
+        ),
+      ),
       bottomNavigationBar: NavigationBar(
         selectedIndex: _tab,
         onDestinationSelected: (i) => setState(() => _tab = i),

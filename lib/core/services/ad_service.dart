@@ -102,7 +102,10 @@ class AdService {
         await MobileAds.instance.initialize();
         _initialized = true;
         ready.value = true;
-        if (!await isPremium()) _loadInterstitial();
+        if (!await isPremium()) {
+          _loadInterstitial();
+          unawaited(_loadAppOpen());
+        }
       }
     } catch (e) {
       debugPrint('AdService init: $e');
@@ -202,7 +205,11 @@ class AdService {
 
   // ---------------- app open (capped) ----------------
 
-  static Future<void> onAppPaused() async {
+  static Future<void> onAppPaused() => _loadAppOpen();
+
+  /// Loads an app-open ad ahead of time so returning to the app never waits on
+  /// a download. Caps are checked here, before any request goes out.
+  static Future<void> _loadAppOpen() async {
     if (!canRequestAds || !AdConfig.hasAppOpen) return;
     if (await isPremium()) return;
     if (!await _underDayCap(_aoDayKey, _aoCountKey, 3)) return;
