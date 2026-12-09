@@ -1,0 +1,65 @@
+name: Android emulator onboarding test
+
+# Runs the real app on a real Android emulator: the only faithful check of the
+# onboarding flow. integration_test is added here, at CI time, because adding
+# it to pubspec breaks release builds (GeneratedPluginRegistrant).
+on:
+  workflow_dispatch:
+
+jobs:
+  emulator:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          cache: true
+
+      - name: Add integration_test (CI only)
+        run: |
+          python3 - <<'PY'
+          import re
+          p = 'pubspec.yaml'
+          s = open(p).read()
+          if 'integration_test:' not in s:
+              s = s.replace("dev_dependencies:\n  flutter_test:\n    sdk: flutter",
+                            "dev_dependencies:\n  flutter_test:\n    sdk: flutter\n  integration_test:\n    sdk: flutter")
+              open(p, 'w').write(s)
+          PY
+          flutter pub get
+
+      - name: Enable KVM
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+
+      - name: Run onboarding on emulator
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 30
+          target: google_apis
+          arch: x86_64
+          profile: pixel_5
+          disable-animations: false
+          script: |
+            flutter test integration_test/onboarding_flow_test.dart -d emulator-5554 2>&1 | tee /tmp/emu.log
+            adb -s emulator-5554 exec-out screencap -p > /tmp/emu-screen.png || true
+
+      - name: Upload logs and screenshot
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: emulator-onboarding
+          path: |
+            /tmp/emu.log
+            /tmp/emu-screen.png
+          if-no-files-found: ignore
