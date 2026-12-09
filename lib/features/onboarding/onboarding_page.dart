@@ -3,6 +3,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import '../../core/l10n/strings.dart';
+import '../../core/services/purchase_service.dart';
 import '../../core/theme/app_theme.dart';
 import '../../widgets/back_scope.dart';
 
@@ -36,13 +37,27 @@ class _OnboardingPageState extends State<OnboardingPage> {
       return;
     }
     setState(() => _busy = true);
-    final prefs = await SharedPreferences.getInstance();
-    await prefs.setBool('onboarded', true);
-    if (!mounted) return;
-    // Last step is the paywall; after it, home.
-    await context.push('/paywall', extra: 'firstOpen');
-    if (!mounted) return;
-    context.go('/home');
+    try {
+      final prefs = await SharedPreferences.getInstance();
+      await prefs.setBool('onboarded', true);
+      if (!mounted) return;
+      // Last step is the paywall, but only when the store actually has plans
+      // to show: an empty paywall on a fresh install is a dead end, and it
+      // must never block reaching the app.
+      final plans = await PurchaseService.offerings();
+      if (!mounted) return;
+      if (plans != null && plans.current != null) {
+        await context.push('/paywall', extra: 'firstOpen');
+      }
+    } catch (e) {
+      debugPrint('onboarding finish: $e');
+    } finally {
+      // Always end on home, whatever happened above.
+      if (mounted) {
+        setState(() => _busy = false);
+        context.go('/home');
+      }
+    }
   }
 
   @override
