@@ -1,5 +1,6 @@
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:purchases_flutter/purchases_flutter.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import '../../core/l10n/strings.dart';
@@ -40,23 +41,28 @@ class _OnboardingPageState extends State<OnboardingPage> {
     try {
       final prefs = await SharedPreferences.getInstance();
       await prefs.setBool('onboarded', true);
-      if (!mounted) return;
-      // Last step is the paywall, but only when the store actually has plans
-      // to show: an empty paywall on a fresh install is a dead end, and it
-      // must never block reaching the app.
-      final plans = await PurchaseService.offerings();
-      if (!mounted) return;
-      if (plans != null && plans.current != null) {
-        await context.push('/paywall', extra: 'firstOpen');
-      }
     } catch (e) {
-      debugPrint('onboarding finish: $e');
-    } finally {
-      // Always end on home, whatever happened above.
-      if (mounted) {
-        setState(() => _busy = false);
-        context.go('/home');
-      }
+      debugPrint('onboarding flag: $e');
+    }
+    if (!mounted) return;
+    // Leave onboarding for good BEFORE anything else happens. Nothing below
+    // can strand the user here: the paywall is pushed on top of home and its
+    // result is never awaited. That await was the real dead end - closing the
+    // paywall opens the one-time welcome offer with pushReplacement, which
+    // replaces the route whose future we were waiting on, so the future never
+    // completed, the busy flag was never cleared and the Start button stayed
+    // disabled forever.
+    setState(() => _busy = false);
+    context.go('/home');
+    Offerings? plans;
+    try {
+      plans = await PurchaseService.offerings();
+    } catch (e) {
+      debugPrint('onboarding offerings: $e');
+    }
+    if (!mounted) return;
+    if (plans != null && plans.current != null) {
+      context.push('/paywall', extra: 'firstOpen');
     }
   }
 

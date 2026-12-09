@@ -35,15 +35,23 @@ class PaywallPage extends StatefulWidget {
 class _PaywallPageState extends State<PaywallPage> {
   Offerings? _offerings;
   bool _busy = false;
+  /// True while the store call is in flight. The call itself is capped at 5s
+  /// in PurchaseService.offerings(), so this can never spin forever.
+  bool _loading = true;
 
   @override
   void initState() {
     super.initState();
     if (widget.previewOfferings != null) {
       _offerings = widget.previewOfferings;
+      _loading = false;
     } else {
       PurchaseService.offerings().then((o) {
-        if (mounted) setState(() => _offerings = o);
+        if (!mounted) return;
+        setState(() {
+          _offerings = o;
+          _loading = false;
+        });
       });
     }
   }
@@ -116,20 +124,25 @@ class _PaywallPageState extends State<PaywallPage> {
   /// Closing a paywall opens the one-time welcome offer once, only when the
   /// store actually has a welcome offering with packages.
   Future<void> _close() async {
-    if (widget.source != PaywallSource.welcome &&
-        !PurchaseService.proUnlocked) {
-      final prefs = await SharedPreferences.getInstance();
-      final already = prefs.getBool('pw_welcome_shown') ?? false;
-      if (!already) {
-        final w = _offerings?.all['welcome'];
-        if (w != null && w.availablePackages.isNotEmpty) {
-          await prefs.setBool('pw_welcome_shown', true);
-          if (!mounted) return;
-          context.pushReplacement('/paywall', extra: 'welcome');
-          return;
+    try {
+      if (widget.source != PaywallSource.welcome &&
+          !PurchaseService.proUnlocked) {
+        final prefs = await SharedPreferences.getInstance();
+        final already = prefs.getBool('pw_welcome_shown') ?? false;
+        if (!already) {
+          final w = _offerings?.all['welcome'];
+          if (w != null && w.availablePackages.isNotEmpty) {
+            await prefs.setBool('pw_welcome_shown', true);
+            if (!mounted) return;
+            context.pushReplacement('/paywall', extra: 'welcome');
+            return;
+          }
         }
       }
+    } catch (e) {
+      debugPrint('paywall close: $e');
     }
+    // The close button must always work, whatever the offer logic did.
     if (mounted) context.pop();
   }
 
@@ -177,7 +190,12 @@ class _PaywallPageState extends State<PaywallPage> {
             const SizedBox(height: 16),
             const _CompareCard(),
             const SizedBox(height: 24),
-            if (_packages.isEmpty)
+            if (_loading)
+              const Padding(
+                padding: EdgeInsets.symmetric(vertical: 32),
+                child: Center(child: CircularProgressIndicator()),
+              )
+            else if (_packages.isEmpty)
               Card(
                 child: Padding(
                   padding: const EdgeInsets.all(16),
