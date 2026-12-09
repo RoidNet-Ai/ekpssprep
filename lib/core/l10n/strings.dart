@@ -502,7 +502,7 @@ const Map<String, String> arStrings = {
   'explanation': 'لماذا',
   'next': 'التالي',
   'finish': 'إنهاء',
-  'restart': 'حاول مجددا',
+  'restart': 'حاول مجددًا',
   'yourScore': 'نتيجتك',
   'mockStart': 'ابدأ الاختبار التجريبي',
   'mockDesc':
@@ -531,7 +531,7 @@ const Map<String, String> arStrings = {
   'ef3': 'مدة الإجابة 60 دقيقة. وتُضاف 20 أو 30 أو 40 دقيقة بحسب فئة الإعاقة.',
   'ef3s': 'المصدر: خبر ÖSYM عن 2026-EKPSS (osym.gov.tr/ekpss-115-binden-fazla-adayin-katilimiyla-pazar-gunu-81-ilde-yapilacak). معلومات 2026: اقرأ دليل 2027 عندما تنشره ÖSYM (osym.gov.tr)',
   'ef4t': 'كراسات ميسرة',
-  'ef4': 'تُطبع الكراسات بخط 9 أو 16 أو 18 نقطة بحسب فئة الإعاقة. ويحصل بعض المرشحين على قارئ أو مؤشِّر أو الاثنين معا.',
+  'ef4': 'تُطبع الكراسات بخط 9 أو 16 أو 18 نقطة بحسب فئة الإعاقة. ويحصل بعض المرشحين على قارئ أو مؤشِّر أو الاثنين معًا.',
   'ef4s': 'المصدر: خبر ÖSYM عن 2026-EKPSS (osym.gov.tr/ekpss-115-binden-fazla-adayin-katilimiyla-pazar-gunu-81-ilde-yapilacak). معلومات 2026: اقرأ دليل 2027 عندما تنشره ÖSYM (osym.gov.tr)',
   'ef5t': 'مدة صلاحية النتائج',
   'ef5': 'نتائج EKPSS صالحة لأربع سنوات من تاريخ الامتحان.',
