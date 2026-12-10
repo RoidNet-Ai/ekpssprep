@@ -61,7 +61,7 @@ List<Offset> navTargets(WidgetTester t) {
     }
   }
   if (res.length >= 2) return res;
-  final fb = navBar(t);
+  final fb = bottomIcons(t);
   // The pixel fallback is ordered left to right, which in RTL is the reverse of
   // the logical order, so flip it back.
   return _rtlShell(t) ? fb.reversed.toList() : fb;
