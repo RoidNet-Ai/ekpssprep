@@ -282,5 +282,9 @@ void main() {
         await shotScreen('detail');
       }
     }
+    // The walk is done. If the process then fails to exit, this line is the last
+    // thing in the trace and it tells us the hang is in teardown, after the last
+    // screen, and not in the walk itself.
+    trace('TEST body end shots=$n');
   });
 }
