@@ -33,22 +33,6 @@ String pageSig(WidgetTester t) {
   return parts.join('|');
 }
 
-List<Offset> bottomIcons(WidgetTester t) {
-  final size = t.view.physicalSize / t.view.devicePixelRatio;
-  final res = <Offset>[];
-  for (final e in find.byType(Icon).evaluate()) {
-    try {
-      final c = t.getCenter(find.byElementPredicate((x) => x == e));
-      if (c.dy > size.height * 0.86 && c.dy < size.height - 4) res.add(c);
-    } catch (_) {}
-  }
-  res.sort((a, b) => a.dx.compareTo(b.dx));
-  final out = <Offset>[];
-  for (final o in res) {
-    if (out.isEmpty || (o.dx - out.last.dx).abs() > 20) out.add(o);
-  }
-  return out;
-}
 
 // The shell's own tab bar, found by widget type: a card chevron sitting in the
 // same bottom strip is never mistaken for a tab. Falls back to the pixel
@@ -65,18 +49,32 @@ List<Offset> navTargets(WidgetTester t) {
       try { res.add(t.getCenter(find.byElementPredicate((x) => x == e))); } catch (_) {}
     }
   }
-  if (res.length >= 2) return res;
-  final fb = bottomIcons(t);
-  // The pixel fallback is ordered left to right, which in RTL is the reverse of
-  // the logical order, so flip it back.
-  return _rtlShell(t) ? fb.reversed.toList() : fb;
+  // No geometry fallback: the element order is the app's own destination order,
+  // which is logical order and is already correct in Arabic. A bar that cannot be
+  // read here returns empty, and requireNavTargets() is what fails loudly.
+  return res;
 }
 
-bool _rtlShell(WidgetTester t) {
-  final els = find.byType(Scaffold).evaluate().toList();
-  if (els.isEmpty) return false;
-  return Directionality.of(els.first) == TextDirection.rtl;
+// The tab bar, or a loud stop. A finder that cannot resolve is a broken harness,
+// not a screen without tabs, and it must never fall back to geometry: the pixel
+// fallback is what let the leftmost target be read as home in Arabic, in every
+// repo, for weeks.
+List<Offset> requireNavTargets(WidgetTester t, String where) {
+  final found = navTargets(t);
+  if (found.length >= 2) return found;
+  final texts = find
+      .byType(Text)
+      .evaluate()
+      .map((e) => ((e.widget as Text).data ?? '').trim())
+      .where((s) => s.isNotEmpty)
+      .take(10)
+      .join(' | ');
+  throw StateError('$where: the tab bar did not resolve - ${found.length} targets '
+      'from ${find.byType(NavigationBar).evaluate().length} NavigationBar widgets; '
+      'texts on screen: $texts');
 }
+
+
 
 Offset? goButton(WidgetTester t) {
   Offset? best;
@@ -286,7 +284,7 @@ void main() {
     }
 
     var steps = 0;
-    while (steps < 12 && bottomIcons(t).length < 2) {
+    while (steps < 12 && navTargets(t).length < 2) {
       final p = goButton(t);
       if (p == null) break;
       debugPrint('STEP go $steps');
@@ -295,7 +293,7 @@ void main() {
       steps++;
     }
     await shotScreen('main');
-    final tabs = navTargets(t);
+    final tabs = requireNavTargets(t, 'tabs');
     // The tab loop is only meaningful on the home screen. If onboarding never
     // finished, fail here instead of photographing the same screen four times.
     if (tabs.length < 2) {
