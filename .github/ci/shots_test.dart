@@ -192,9 +192,18 @@ void main() {
     }
     // Stage prints: a pass that hangs before the first screen must say where it
     // stopped, otherwise a hang and a slow start look the same from the log.
-    debugPrint('BOOT start lang=$shotLang');
+    // Written to the artifact as well as the log: a process killed by the
+    // alarm loses whatever the test reporter had buffered, and a hang that
+    // leaves no trace is the thing we are trying to end.
+    void trace(String m) {
+      debugPrint(m);
+      try {
+        File('$dirPath/trace.txt').writeAsStringSync('$m\n', mode: FileMode.append);
+      } catch (_) {}
+    }
+    trace('BOOT start lang=$shotLang');
     final sp = await SharedPreferences.getInstance();
-    debugPrint('BOOT prefs ready');
+    trace('BOOT prefs ready');
     await sp.setString('langCode', shotLang);
     // Fixture: a plausible used device, for screenshots only. Never runs in a real install.
     await sp.setString('ekStats', jsonEncode({
@@ -205,11 +214,11 @@ void main() {
       'yurt': [133, 108],
     }));
     await sp.setInt('ekMockBest', 24);
-    debugPrint('BOOT launching app');
+    trace('BOOT launching app');
     await app.main();
-    debugPrint('BOOT app.main returned');
+    trace('BOOT app.main returned');
     await pumpFor(t, 7000);
-    debugPrint('BOOT first pump done');
+    trace('BOOT first pump done');
 
     for (var k = 0; k < 3; k++) {
       final c = closeIcon(t);
