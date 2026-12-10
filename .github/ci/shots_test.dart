@@ -120,6 +120,47 @@ Offset? midRow(WidgetTester t) {
   return best;
 }
 
+// A row of the app's own list, in the app's own words. Used for the tiles whose
+// label is the only stable thing about them across languages.
+Offset? labelTap(WidgetTester t, List<String> labels) {
+  final size = t.view.physicalSize / t.view.devicePixelRatio;
+  for (final e in find.byType(Text).evaluate()) {
+    final w = e.widget as Text;
+    final s = (w.data ?? w.textSpan?.toPlainText() ?? '').trim().toLowerCase();
+    if (s.isEmpty || !labels.any((k) => s == k)) continue;
+    try {
+      final c = t.getCenter(find.byElementPredicate((x) => x == e));
+      if (c.dy < size.height * 0.1 || c.dy > size.height * 0.9) continue;
+      return c;
+    } catch (_) {}
+  }
+  return null;
+}
+
+// The first list row that is not locked. The practice list mixes free questions
+// with rows carrying a lock, and tapping a locked one opens the unlock offer
+// instead of a question, so the walker skips those rows.
+Offset? firstUnlockedRow(WidgetTester t) {
+  final size = t.view.physicalSize / t.view.devicePixelRatio;
+  Offset? best;
+  for (final e in find.byType(ListTile).evaluate()) {
+    final locked = find
+        .descendant(
+          of: find.byElementPredicate((x) => x == e),
+          matching: find.byIcon(Icons.lock_outline),
+        )
+        .evaluate()
+        .isNotEmpty;
+    if (locked) continue;
+    try {
+      final c = t.getCenter(find.byElementPredicate((x) => x == e));
+      if (c.dy < size.height * 0.22 || c.dy > size.height * 0.92) continue;
+      if (best == null || c.dy < best.dy) best = c;
+    } catch (_) {}
+  }
+  return best;
+}
+
 void main() {
   final b = IntegrationTestWidgetsFlutterBinding.ensureInitialized();
   testWidgets('store shots', (t) async {
@@ -315,6 +356,54 @@ void main() {
         await t.tapAt(row);
         await pumpFor(t, 2500);
         await shotScreen('detail');
+      }
+    }
+
+    // A practice question answered, and the study plan. Both are screens the tab
+    // loop never enters, and the answered one is the only place the app shows its
+    // explanation.
+    if (n < 9) {
+      for (var i = 0; i < 3 && navTargets(t).length < 2; i++) {
+        await t.binding.handlePopRoute();
+        await pumpFor(t, 1200);
+      }
+      final nav = navTargets(t);
+      if (nav.length >= 2) {
+        await t.tapAt(nav[1]);
+        await pumpFor(t, 2500);
+        final study = labelTap(t, const [
+          'study plan',
+          '\u00e7al\u0131\u015fma plan\u0131',
+          '\u062e\u0637\u0629 \u0627\u0644\u062f\u0631\u0627\u0633\u0629',
+        ]);
+        if (study == null) {
+          debugPrint('NOTE study: no study-plan tile on the practice list');
+        } else {
+          debugPrint('STEP study');
+          await t.tapAt(study);
+          await pumpFor(t, 2500);
+          await shotScreen('study');
+          await t.binding.handlePopRoute();
+          await pumpFor(t, 1500);
+        }
+        final q = firstUnlockedRow(t);
+        if (q == null) {
+          debugPrint('NOTE answer: no unlocked question row to open');
+        } else {
+          debugPrint('STEP answer');
+          await t.tapAt(q);
+          await pumpFor(t, 3000);
+          final opt = firstUnlockedRow(t);
+          if (opt == null) {
+            debugPrint('NOTE answer: the question page showed no option row');
+          } else {
+            await t.tapAt(opt);
+            await pumpFor(t, 2000);
+            await shotScreen('answer');
+          }
+        }
+      } else {
+        debugPrint('NOTE answer: the shell bar was not on screen to reach Practice');
       }
     }
     // The walk is done. If the process then fails to exit, this line is the last
