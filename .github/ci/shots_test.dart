@@ -97,6 +97,9 @@ void main() {
   final b = IntegrationTestWidgetsFlutterBinding.ensureInitialized();
   testWidgets('store shots', (t) async {
     const dirPath = String.fromEnvironment('SHOT_DIR', defaultValue: '/tmp/shots/x');
+    // The language comes from the app's own setting, not the simulator locale,
+    // so an Arabic pass really renders the Arabic UI.
+    const shotLang = String.fromEnvironment('SHOT_LANG', defaultValue: 'en');
     Directory(dirPath).createSync(recursive: true);
     var n = 0;
     Future<void> shot(String label) async {
@@ -109,6 +112,7 @@ void main() {
     }
 
     final sp = await SharedPreferences.getInstance();
+    await sp.setString('langCode', shotLang);
     // Fixture: a plausible used device, for screenshots only. Never runs in a real install.
     await sp.setString('ekStats', jsonEncode({
       'turkce': [172, 141],
@@ -140,6 +144,11 @@ void main() {
     }
     await shot('main');
     final tabs = bottomIcons(t);
+    // The tab loop is only meaningful on the home screen. If onboarding never
+    // finished, fail here instead of photographing the same screen four times.
+    if (tabs.length < 2) {
+      throw StateError('home screen not reached: ${tabs.length} tabs after onboarding');
+    }
     for (final p in tabs) {
       if (n >= 5) break;
       await t.tapAt(p);
