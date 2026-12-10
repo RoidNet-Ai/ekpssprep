@@ -276,6 +276,7 @@ const Map<String, String> enStrings = {
   'mockDiscard': 'Discard',
   'navStudy': 'Study plan',
   'freeLimitTitle': 'Free questions end here',
+  'adBonusUsed': 'The daily bonus is used up. It comes back after midnight.',
   'freeLimitRow': '{free} of {total} questions are free, {left} locked.',
 };
 
@@ -459,6 +460,7 @@ const Map<String, String> trStrings = {
   'mockDiscard': 'Vazgeç',
   'navStudy': 'Çalışma planı',
   'freeLimitTitle': 'Ücretsiz sorular burada bitiyor',
+  'adBonusUsed': 'Günlük bonus bitti. Gece yarısı yenilenir.',
   'freeLimitRow': '{total} sorudan {free} tanesi ücretsiz, {left} tanesi kilitli.',
 };
 
@@ -640,5 +642,6 @@ const Map<String, String> arStrings = {
   'mockDiscard': 'تجاهل',
   'navStudy': 'خطة الدراسة',
   'freeLimitTitle': 'الأسئلة المجانية تنتهي هنا',
+  'adBonusUsed': 'مكافأة اليوم انتهت. تعود بعد منتصف الليل.',
   'freeLimitRow': '{free} من {total}، و{left}.',
 };

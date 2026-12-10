@@ -18052,20 +18052,51 @@ Future<Map<String, int>> allSectionUnlocks() async {
 /// How many questions a rewarded video adds to a module.
 const int kAdUnlockPerVideo = 10;
 
-/// Grants up to [n] extra questions in [mod] for today, capped at what is
-/// left of the module; returns the actual grant.
+/// Videos one module may reward in one day. Without a ceiling a user could
+/// watch their way through a small module and never need Pro.
+const int kAdGrantsPerModulePerDay = 3;
+
+String _adGrantKey(String mod) => 'ad_grants_$mod';
+
+/// Videos still available today for [mod]. The screen asks this before it
+/// offers an ad, so no ad ever plays for zero questions.
+Future<int> adGrantsLeft(String mod) async {
+  final prefs = await SharedPreferences.getInstance();
+  final used = prefs.getString(_unlockDayKey) == _todayKey()
+      ? (prefs.getInt(_adGrantKey(mod)) ?? 0)
+      : 0;
+  final left = kAdGrantsPerModulePerDay - used;
+  return left > 0 ? left : 0;
+}
+
+/// Paid questions a video can still open in a module with [cap] paid questions
+/// of which [unlocked] are already open today. Zero means an ad buys nothing.
+int adRoomFor(int cap, int unlocked) {
+  final limit = cap > 1 ? cap - 1 : 0;
+  final room = limit - unlocked;
+  return room > 0 ? room : 0;
+}
+
+/// Grants up to [n] extra questions in [mod] for today. One of the module's
+/// paid questions always stays locked, so a module is never fully open without
+/// Pro, and at most [kAdGrantsPerModulePerDay] videos count in one module in
+/// one day.
 Future<int> grantSectionUnlocks(String mod, [int n = kAdUnlockPerVideo]) async {
   final size = questionModuleSizes[mod] ?? 0;
   final cap = size - IAPConfig.freeCountFor(size);
   if (cap <= 0) return 0;
   final prefs = await SharedPreferences.getInstance();
-  final cur = prefs.getString(_unlockDayKey) == _todayKey()
-      ? (prefs.getInt(_unlockKey(mod)) ?? 0)
-      : 0;
-  final add = n.clamp(0, cap - cur);
+  final fresh = prefs.getString(_unlockDayKey) == _todayKey();
+  final cur = fresh ? (prefs.getInt(_unlockKey(mod)) ?? 0) : 0;
+  final used = fresh ? (prefs.getInt(_adGrantKey(mod)) ?? 0) : 0;
+  if (used >= kAdGrantsPerModulePerDay) return 0;
+  final limit = cap > 1 ? cap - 1 : 0;
+  final room = limit - cur;
+  final add = room <= 0 ? 0 : n.clamp(0, room);
   if (add > 0) {
     await prefs.setString(_unlockDayKey, _todayKey());
     await prefs.setInt(_unlockKey(mod), cur + add);
+    await prefs.setInt(_adGrantKey(mod), used + 1);
   }
   return add;
 }

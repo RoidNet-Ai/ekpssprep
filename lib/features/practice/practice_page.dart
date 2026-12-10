@@ -90,6 +90,18 @@ class _PracticePageState extends ConsumerState<PracticePage> {
       return;
     }
     // Strictly opt-in rewarded ad; unlock only on the SDK reward callback.
+    // No ad is shown once the day's bonus is gone or only the last paid
+    // question is left: the user would watch an ad and get nothing.
+    final size = questionModuleSizes[q.mod] ?? 0;
+    final cap = size - IAPConfig.freeCountFor(size);
+    final used = _unlocks[q.mod] ?? 0;
+    if (await adGrantsLeft(q.mod) <= 0 || adRoomFor(cap, used) <= 0) {
+      if (mounted) {
+        ScaffoldMessenger.of(context)
+            .showSnackBar(SnackBar(content: Text(context.t('adBonusUsed'))));
+      }
+      return;
+    }
     final shown = await AdService.showRewarded(onEarned: () {
       grantSectionUnlocks(q.mod);
     });
@@ -167,6 +179,16 @@ class _PracticePageState extends ConsumerState<PracticePage> {
   /// Rewarded video for a whole module, reachable from the subject card on
   /// the Practice tab so it does not need a scroll into the question list.
   Future<void> _watchAdForModule(String m) async {
+    final size = questionModuleSizes[m] ?? 0;
+    final cap = size - IAPConfig.freeCountFor(size);
+    final used = _unlocks[m] ?? 0;
+    if (await adGrantsLeft(m) <= 0 || adRoomFor(cap, used) <= 0) {
+      if (mounted) {
+        ScaffoldMessenger.of(context)
+            .showSnackBar(SnackBar(content: Text(context.t('adBonusUsed'))));
+      }
+      return;
+    }
     final shown = await AdService.showRewarded(onEarned: () {
       grantSectionUnlocks(m);
     });
