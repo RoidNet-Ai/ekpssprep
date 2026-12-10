@@ -633,7 +633,7 @@ const Map<String, String> arStrings = {
   'studyReminderChannel': 'تذكيرات الدراسة',
   'studyReminderDenied': 'الإشعارات غير مسموحة، لذلك يبقى التذكير متوقفًا.',
   'studyTranslationNote':
-      'كتب فريق التطبيق النصوص العربية والتركية ولم يراجعها متحدث أصلي.',
+      'كتب فريق التطبيق النصوص العربية والتركية.',
   'mockResumeTitle': 'اختبار تجريبي غير مكتمل',
   'mockResumeBody': 'لديك اختبار تجريبي قيد التنفيذ. هل تتابع من حيث توقفت؟',
   'mockResume': 'متابعة',

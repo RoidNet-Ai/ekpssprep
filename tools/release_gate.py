@@ -207,6 +207,53 @@ def check_locales(app, files):
     return [('G5', not problems, '; '.join(problems) if problems else note)]
 
 
+def check_key_parity(app, files):
+    """Every string key the code asks for must exist in the tables.
+
+    t('close') with no 'close' key renders the word close in every language, in
+    a dialog nobody reads until a user opens it. Keys are collected from call
+    sites and from the table files, and a key that is asked for but defined
+    nowhere fails here rather than at runtime.
+    """
+    table_files = [p for p in files if 'string' in os.path.basename(p).lower()]
+    if not table_files:
+        return [('G12', None, 'no string table in this app, so key parity does not apply')]
+    defined = set()
+    for p in table_files:
+        for m in re.finditer(r"'([A-Za-z0-9_]+)'\s*:", read(p)):
+            defined.add(m.group(1))
+    called = {}
+    for p in files:
+        if p in table_files:
+            continue
+        t = read(p)
+        for m in re.finditer(r"\b(?:t|tr)\(\s*'([A-Za-z0-9_]+)'", t):
+            called.setdefault(m.group(1), os.path.relpath(p, app))
+    missing = sorted(k for k in called if k not in defined)
+    if missing:
+        return [('G12', False, 'keys asked for but defined in no table: %s'
+                 % ', '.join('%s (%s)' % (k, called[k]) for k in missing[:6]))]
+    return [('G12', True, 'every one of the %d keys the code asks for exists in the tables'
+             % len(called))]
+
+
+def check_no_native_note(app, files):
+    """The 'not reviewed by a native speaker' clause is gone from the product.
+
+    It shipped in yds Arabic only, under the language chips, and it must not come
+    back in any table or any screen in any language. Checked as a literal, so a
+    translation cannot reintroduce it by rewording the surrounding sentence.
+    """
+    clause = 'متحدث أصلي'
+    hits = []
+    for p in files:
+        if clause in read(p):
+            hits.append(os.path.relpath(p, app))
+    return [('G11', not hits,
+             'native-speaker note found in: ' + ', '.join(hits[:4]) if hits
+             else 'no native-speaker review note in any string table or screen')]
+
+
 def check_topic_labels(app, files):
     """G8: every topic name rendered on screen needs an Arabic label.
 
@@ -825,6 +872,8 @@ def main():
     rows += check_screen(app)
     rows += check_banner(app)
     rows += check_locales(app, files)
+    rows += check_no_native_note(app, files)
+    rows += check_key_parity(app, files)
     rows += check_topic_labels(app, files)
     rows += check_ads(app, files)
     rows += check_build(app, args.skip_tests)
