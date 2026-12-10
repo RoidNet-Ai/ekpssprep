@@ -18069,10 +18069,20 @@ Future<int> adGrantsLeft(String mod) async {
   return left > 0 ? left : 0;
 }
 
+/// The most questions a bank's rewarded videos may open in one day: 40% of
+/// the bank's paid questions, and never the whole bank. Videos stop paying out
+/// at whichever limit is lower.
+int rewardedLimitFor(int cap) {
+  if (cap <= 1) return 0;
+  final pct = cap * 40 ~/ 100;
+  final allButOne = cap - 1;
+  return pct < allButOne ? pct : allButOne;
+}
+
 /// Paid questions a video can still open in a module with [cap] paid questions
 /// of which [unlocked] are already open today. Zero means an ad buys nothing.
 int adRoomFor(int cap, int unlocked) {
-  final limit = cap > 1 ? cap - 1 : 0;
+  final limit = rewardedLimitFor(cap);
   final room = limit - unlocked;
   return room > 0 ? room : 0;
 }
@@ -18090,7 +18100,7 @@ Future<int> grantSectionUnlocks(String mod, [int n = kAdUnlockPerVideo]) async {
   final cur = fresh ? (prefs.getInt(_unlockKey(mod)) ?? 0) : 0;
   final used = fresh ? (prefs.getInt(_adGrantKey(mod)) ?? 0) : 0;
   if (used >= kAdGrantsPerModulePerDay) return 0;
-  final limit = cap > 1 ? cap - 1 : 0;
+  final limit = rewardedLimitFor(cap);
   final room = limit - cur;
   final add = room <= 0 ? 0 : n.clamp(0, room);
   if (add > 0) {
