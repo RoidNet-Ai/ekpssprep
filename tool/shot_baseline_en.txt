@@ -1,5 +1,9 @@
-# package: com.roidnet.ekpssprep
 # Coarse 16x16 hashes of the English capture frames.
-# Written by tool/verify_shots.sh on an English run and committed here so a
-# non-English pass can be checked. Empty on purpose until that run happens:
-# the guard fails a non-English pass that has nothing to compare against.
+# package: com.roidnet.ekpssprep
+# Written by tool/verify_shots.sh. Commit it so a non-English pass can be checked.
+2163985d7c73c90a62419af885aac1ce8391d47fe9bfcf891d9177a773b6660b
+6ae3b6b460bd298de3d545c15a3380f057edd3bd7e296b07b25c69cdbd77c3e4
+8d9038841e5cd9aa568dbf3175f915365b30e192b1ccbc878968567aa6d07291
+b3b488e43fc7a3cdc700f62c8d0af0af25b1b580468e87f6a75f0f69187f9349
+d5a94c0280d1d5b13e24a1e7a1c89387b2cd102a2bef99d22596ecf958758d13
+eebd7cb6bfd92479e8ba1adbe578dad32e197bbfb14baa8509d8d117114a219b
