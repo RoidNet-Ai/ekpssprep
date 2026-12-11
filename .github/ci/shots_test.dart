@@ -52,18 +52,67 @@ void _gap(String dirPath, String id, String why, {String reason = 'no-arrival'})
       .writeAsStringSync('- $id#0 not-applicable:$reason\n', mode: FileMode.append);
 }
 
-String screenMarker(WidgetTester t) {
+/// The label drawn under the navigation destination nearest [at], or null.
+///
+/// The bottom bar is the one place the app says what a screen is called. The walker taps
+/// a destination, so it knows which one it means, and reading the text under the tap is
+/// exact where guessing a title is not.
+String? navLabelAt(WidgetTester t, Offset at) {
+  final size = t.view.physicalSize / t.view.devicePixelRatio;
+  String? best;
+  var bestD = double.infinity;
+  for (final e in find.byType(Text).evaluate()) {
+    final w = e.widget as Text;
+    final s = (w.data ?? w.textSpan?.toPlainText() ?? '').trim();
+    if (s.isEmpty || s.length > 24) continue;
+    final ro = e.renderObject;
+    if (ro is! RenderBox || !ro.hasSize) continue;
+    final c = ro.localToGlobal(ro.size.center(Offset.zero));
+    if (c.dy < size.height * 0.85) continue;
+    final d = (c - at).distance;
+    if (d < bestD) {
+      bestD = d;
+      best = s;
+    }
+  }
+  return best;
+}
+
+/// The screen a frame belongs to, as a name two frames can be compared by.
+///
+/// Two rules, one fallback. When the bottom bar is on screen the screen is the label of
+/// the destination the walk tapped. When the shell is not on screen the frame is on a
+/// pushed route, and the title at the top of the page is the name.
+///
+/// Both halves were learned the hard way: the first Text in the tree is the question on a
+/// question page, and the topmost text is the app's own title on every tab.
+String screenMarker(WidgetTester t, {Offset? at}) {
   final top = stackTop(t)?.top ?? '';
   final route = top.replaceFirst(RegExp(r'#[^#]*$'), '');
+  if (at != null) {
+    final label = navLabelAt(t, at);
+    if (label != null && label.isNotEmpty) {
+      return route.isEmpty ? 'tab:$label' : '$route :: tab:$label';
+    }
+  }
+  final size = t.view.physicalSize / t.view.devicePixelRatio;
+  final cutoff = size.height * 0.22;
   final looksNumeric = RegExp(r'^[0-9:.,/ %+-]+$');
-  for (final e in find.byType(Text).evaluate().take(8)) {
+  String title = '';
+  var bestY = double.infinity;
+  for (final e in find.byType(Text).evaluate().take(40)) {
     final w = e.widget as Text;
     final s = (w.data ?? w.textSpan?.toPlainText() ?? '').trim();
     if (s.length < 4 || looksNumeric.hasMatch(s)) continue;
-    final title = s.length > 48 ? s.substring(0, 48) : s;
-    return route.isEmpty ? title : '$route :: $title';
+    final ro = e.renderObject;
+    if (ro is! RenderBox || !ro.hasSize) continue;
+    final y = ro.localToGlobal(Offset.zero).dy;
+    if (y > cutoff || y >= bestY) continue;
+    bestY = y;
+    title = s.length > 48 ? s.substring(0, 48) : s;
   }
-  return route;
+  if (title.isEmpty) return route;
+  return route.isEmpty ? title : '$route :: $title';
 }
 
 
@@ -330,7 +379,7 @@ void main() {
       return false;
     }
 
-    Future<bool> shot(String label) async {
+    Future<bool> shot(String label, {Offset? at, String? expect}) async {
       // A screenshot taken too early can return the previous surface, so an
       // image that repeats an earlier frame is retried before it is dropped.
       for (var attempt = 0; attempt < 3; attempt++) {
@@ -349,7 +398,14 @@ void main() {
         // Which screen this frame is, in the form two frames can be compared by: the
         // guard refuses two ids that record one marker, so this is the screen and not
         // the content that happens to be on it.
-        final mk = screenMarker(t);
+        // Where the step declared what it meant to photograph, the derived name has to
+        // contain it and the set fails loudly, naming both, when it does not.
+        final mk = screenMarker(t, at: at);
+        if (expect != null && expect.isNotEmpty && !mk.contains(expect)) {
+          throw StateError('the step declared it was photographing "$expect" and the frame '
+              'named $label is on "$mk": the marker and the tap disagree, so the name the '
+              'guard compares by would be wrong');
+        }
         File('$dirPath/manifest.txt').writeAsStringSync(
             '$p $label#$n${mk.isEmpty ? '' : ' marker=$mk'}' + '\n',
             mode: FileMode.append);
@@ -368,7 +424,7 @@ void main() {
     // skipped real screens and missed repeats at the same time.
     final seen = <String>{};
     final usedMarkers = <String, String>{};
-    Future<bool> shotScreen(String label) async {
+    Future<bool> shotScreen(String label, {Offset? at, String? expect}) async {
       if (!seen.add(pageSig(t))) {
         debugPrint('NOTE $label: same text signature as an earlier screen');
       }
@@ -376,14 +432,14 @@ void main() {
       // app draws both ids on one surface. Record that instead of photographing it
       // twice - the guard refuses two ids on one marker, and a frame that has to be
       // dropped is better not written at all.
-      final mk = screenMarker(t);
+      final mk = screenMarker(t, at: at);
       final owner = usedMarkers[mk];
       if (mk.isNotEmpty && owner != null && owner != label) {
         _gap(dirPath, label, 'the app draws $label on the same screen as $owner',
             reason: 'one-surface');
         return true;
       }
-      final ok = await shot(label);
+      final ok = await shot(label, at: at, expect: expect);
       if (ok && mk.isNotEmpty) usedMarkers[mk] = label;
       return ok;
     }
@@ -434,7 +490,10 @@ void main() {
       await pumpFor(t, 2500);
       steps++;
     }
-    await shotScreen('main');
+    final tabs0 = navTargets(t);
+    await shotScreen('main',
+        at: tabs0.isEmpty ? null : tabs0.first,
+        expect: tabs0.isEmpty ? null : navLabelAt(t, tabs0.first));
     final tabs = requireNavTargets(t, 'tabs');
     // The tab loop is only meaningful on the home screen. If onboarding never
     // finished, fail here instead of photographing the same screen four times.
@@ -460,7 +519,10 @@ void main() {
         await pumpFor(t, 1500);
         continue;
       }
-      if (await shotScreen('tab${tabNo + 1}')) tabNo++;
+      // The label under the destination the walk just tapped is the screen's own name,
+      // and the frame has to agree with it.
+      final tabLabel = navLabelAt(t, p);
+      if (await shotScreen('tab${tabNo + 1}', at: p, expect: tabLabel)) tabNo++;
     }
     await t.tapAt(home);
     await pumpFor(t, 2000);
