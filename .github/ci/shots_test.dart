@@ -182,14 +182,46 @@ Offset? firstUnlockedRow(WidgetTester t) {
 // view - which is how pad kept a frame of the practice list under the name detail -
 // while a real detail page that repeats the row's words as its title reads as no
 // arrival at all. A detail page is a pushed route, so the navigator is asked.
-bool canPopRoute(WidgetTester t) {
+// Where the navigation stack stands: how many routes are stacked, and which one is
+// on top. Both, because neither alone is arrival. Depth alone misses a replace, which
+// keeps the depth and swaps the screen. canPop alone is wrong at depth two: standing
+// on a pushed screen, every push is canPop-true before and after the tap, so a correct
+// tap read as no navigation and the screen behind it became unphotographable.
+class StackTop {
+  const StackTop(this.depth, this.top);
+  final int depth;
+  final String top;
+  @override
+  String toString() => 'depth $depth, top $top';
+}
+
+// The pages-based navigator's stack, or null when this navigator does not use the
+// pages API. Null is not "no navigation": it means this walker cannot judge arrival
+// here, and the caller records a named gap instead of guessing from a boolean that
+// means something else.
+StackTop? stackTop(WidgetTester t) {
   final f = find.byType(Navigator);
-  if (f.evaluate().isEmpty) return false;
+  if (f.evaluate().isEmpty) return null;
   try {
-    return t.state<NavigatorState>(f.first).canPop();
+    final pages = t.state<NavigatorState>(f.first).widget.pages;
+    if (pages.isEmpty) return null;
+    final last = pages.last;
+    final name = last.name == null ? '' : ':${last.name}';
+    final key = last.key == null ? '' : '#${last.key}';
+    return StackTop(pages.length, '${last.runtimeType}$name$key');
   } catch (_) {
-    return false;
+    return null;
   }
+}
+
+// Which arrival fact fired, or null when neither did. Pure, so the test suite can
+// hold the cases: a push at depth one, a push from depth two, a replace that keeps
+// the depth, and a tap that changed nothing.
+String? arrivalReason(StackTop? before, StackTop? after) {
+  if (before == null || after == null) return null;
+  if (after.depth > before.depth) return 'depth ${before.depth} -> ${after.depth}';
+  if (after.top != before.top) return 'the top of the stack changed to ${after.top}';
+  return null;
 }
 
 void main() {
@@ -387,7 +419,7 @@ void main() {
       final row = firstUnlockedRow(t) ?? midRow(t);
       if (row != null) {
         debugPrint('STEP row');
-        final popBefore = canPopRoute(t);
+        final before = stackTop(t);
         await t.tapAt(row);
         await pumpFor(t, 2500);
         // A step that taps must prove it arrived before it names a frame, and a
@@ -395,14 +427,15 @@ void main() {
         // scrolled down is a genuinely different image and different text from the
         // top of the same list, so no hash rule and no text signature can tell it
         // from a screen the walker navigated to.
-        final arrived = !popBefore && canPopRoute(t);
-        if (!arrived) {
-          debugPrint('GAP detail: the tap pushed no route (canPop before=$popBefore, '
-              'after=${canPopRoute(t)}); no frame is named detail');
+        final why = arrivalReason(before, stackTop(t));
+        if (why == null) {
+          debugPrint('GAP detail: the tap changed nothing on the navigation stack '
+              '(before=$before, after=${stackTop(t)}); no frame is named detail');
           File('$dirPath/manifest.txt').writeAsStringSync(
               '- detail#0 not-applicable:no-arrival\n',
               mode: FileMode.append);
         } else {
+          debugPrint('ARRIVED $why');
           await shotScreen('detail');
         }
       }
