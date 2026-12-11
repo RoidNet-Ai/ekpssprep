@@ -1747,13 +1747,13 @@ const List<Question> questions = [
     qEn: 'Anayasanın değiştirilemeyecek hükümleri arasında aşağıdakilerden hangisi yer alır?',
     qAr: 'Anayasanın değiştirilemeyecek hükümleri arasında aşağıdakilerden hangisi yer alır?',
     choicesEn: [
-      'Milletvekili sayısı',
+      'Milletvekili sayısı ve seçim çevrelerinin sayısı',
       'Seçim dönemi',
       'Devletin şeklinin Cumhuriyet olduğu',
       'Bakanların sayısı',
     ],
     choicesAr: [
-      'Milletvekili sayısı',
+      'Milletvekili sayısı ve seçim çevrelerinin sayısı',
       'Seçim dönemi',
       'Devletin şeklinin Cumhuriyet olduğu',
       'Bakanların sayısı',
@@ -4890,13 +4890,13 @@ const List<Question> questions = [
     qEn: 'Anayasa Mahkemesi\'nin temel görevi nedir?',
     qAr: 'Anayasa Mahkemesi\'nin temel görevi nedir?',
     choicesEn: [
-      'Seçimleri düzenlemek',
+      'Seçimleri düzenlemek ve sonuçlarını ilan etmek',
       'Vergi toplamak',
       'Valileri atamak',
       'Yasaların Anayasa\'ya uygunluğunu denetlemek',
     ],
     choicesAr: [
-      'Seçimleri düzenlemek',
+      'Seçimleri düzenlemek ve sonuçlarını ilan etmek',
       'Vergi toplamak',
       'Valileri atamak',
       'Yasaların Anayasa\'ya uygunluğunu denetlemek',
@@ -6920,7 +6920,7 @@ const List<Question> questions = [
     choicesEn: [
       'Meclis hükûmeti sistemi',
       'Parlamenter sistem',
-      'Yarı başkanlık sistemi',
+      'Yarı başkanlık sistemi, yürütmenin iki başlı olduğu',
       'Cumhurbaşkanlığı hükûmet sistemi',
     ],
     choicesAr: [
@@ -14945,7 +14945,7 @@ const List<Question> questions = [
     choicesEn: [
       'İdari yargı',
       'Askeri yargı (AYİM ve Askeri Yargıtay)',
-      'Adli yargı',
+      'Adli yargı, adliye mahkemelerinin tamamı',
       'Anayasa yargısı',
     ],
     choicesAr: [
@@ -15193,7 +15193,7 @@ const List<Question> questions = [
     choicesEn: [
       'Teknik donanım',
       'Önceden izin alma ve teminat yatırma',
-      'Sorumlu müdür gösterme',
+      'Sorumlu müdür gösterme ve sicil kaydı',
       'Vergi kaydı',
     ],
     choicesAr: [
