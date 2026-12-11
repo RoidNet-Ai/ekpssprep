@@ -67,16 +67,16 @@ const List<Question> questions = [
     qEn: 'Aşağıdaki cümlelerin hangisinde "de" bitişik yazılmalıdır?',
     qAr: 'Aşağıdaki cümlelerin hangisinde "de" bitişik yazılmalıdır?',
     choicesEn: [
-      'Biz de gittik.',
+      'Biz de oraya gittik.',
       'Evde kimse yoktu.',
       'Sen de gel.',
-      'O da geldi.',
+      'O da bizimle geldi.',
     ],
     choicesAr: [
-      'Biz de gittik.',
+      'Biz de oraya gittik.',
       'Evde kimse yoktu.',
       'Sen de gel.',
-      'O da geldi.',
+      'O da bizimle geldi.',
     ],
     correct: 1,
     expEn: '"Evde" sözcüğündeki "-de" bulunma hâli ekidir ve bitişik yazılır. Diğerlerinde "de" bağlaçtır, ayrı yazılır.',
@@ -99,15 +99,15 @@ const List<Question> questions = [
     qEn: '"Gelmişti" sözcüğünün kip ve zamanı aşağıdakilerden hangisidir?',
     qAr: '"Gelmişti" sözcüğünün kip ve zamanı aşağıdakilerden hangisidir?',
     choicesEn: [
-      'Görülen geçmiş zaman',
-      'Gelecek zaman',
-      'Geniş zamanın rivayeti',
+      'Görülen geçmiş zaman kipi, bilinen geçmiş',
+      'Gelecek zaman kipi',
+      'Geniş zamanın rivayeti kipi',
       'Duyulan geçmiş zamanın hikâyesi',
     ],
     choicesAr: [
-      'Görülen geçmiş zaman',
-      'Gelecek zaman',
-      'Geniş zamanın rivayeti',
+      'Görülen geçmiş zaman kipi, bilinen geçmiş',
+      'Gelecek zaman kipi',
+      'Geniş zamanın rivayeti kipi',
       'Duyulan geçmiş zamanın hikâyesi',
     ],
     correct: 3,
@@ -163,15 +163,15 @@ const List<Question> questions = [
     qEn: '"Göz yummak" deyimi aşağıdakilerden hangisini anlatır?',
     qAr: '"Göz yummak" deyimi aşağıdakilerden hangisini anlatır?',
     choicesEn: [
-      'Uykuya dalmak',
-      'Dikkatle bakmak',
-      'Korkudan kaçmak',
+      'Çok derin bir uykuya dalmak',
+      'Dikkatle bakıp izlemek',
+      'Korkudan hemen kaçmak',
       'Bilerek görmezden gelmek',
     ],
     choicesAr: [
-      'Uykuya dalmak',
-      'Dikkatle bakmak',
-      'Korkudan kaçmak',
+      'Çok derin bir uykuya dalmak',
+      'Dikkatle bakıp izlemek',
+      'Korkudan hemen kaçmak',
       'Bilerek görmezden gelmek',
     ],
     correct: 3,
@@ -301,15 +301,15 @@ const List<Question> questions = [
     qEn: '"Sabah erken kalkmak güne enerjiyle başlamamızı sağlar; ayrıca sakin bir kahvaltı için zaman bırakır." Bu parçaya göre erken kalkmanın bir yararı aşağıdakilerden hangisidir?',
     qAr: '"Sabah erken kalkmak güne enerjiyle başlamamızı sağlar; ayrıca sakin bir kahvaltı için zaman bırakır." Bu parçaya göre erken kalkmanın bir yararı aşağıdakilerden hangisidir?',
     choicesEn: [
-      'Derslerin kolaylaşması',
-      'Trafiğin azalması',
-      'Daha az uyumak',
+      'Derslerin daha kolay hale gelmesi',
+      'Trafiğin iyice azalması',
+      'Günde daha az uyumak',
       'Kahvaltı için zaman kalması',
     ],
     choicesAr: [
-      'Derslerin kolaylaşması',
-      'Trafiğin azalması',
-      'Daha az uyumak',
+      'Derslerin daha kolay hale gelmesi',
+      'Trafiğin iyice azalması',
+      'Günde daha az uyumak',
       'Kahvaltı için zaman kalması',
     ],
     correct: 3,
@@ -325,13 +325,13 @@ const List<Question> questions = [
     qAr: '"Bu ürünün fiyatı yüksek olduğu için ancak çok az kişi alabildi." cümlesinde anlatılan durum aşağıdakilerden hangisidir?',
     choicesEn: [
       'Yüksek fiyat nedeniyle az kişinin satın alabilmesi',
-      'Ürünün çok sayıda kişiye satılması',
+      'Ürünün çok sayıda kişi tarafından kolayca satın alınması',
       'Fiyatın zamanla düşmesi',
       'Ürünün kalitesinin düşük olması',
     ],
     choicesAr: [
       'Yüksek fiyat nedeniyle az kişinin satın alabilmesi',
-      'Ürünün çok sayıda kişiye satılması',
+      'Ürünün çok sayıda kişi tarafından kolayca satın alınması',
       'Fiyatın zamanla düşmesi',
       'Ürünün kalitesinin düşük olması',
     ],
@@ -632,14 +632,14 @@ const List<Question> questions = [
     qAr: '"Hattı müdafaa yoktur, sathı müdafaa vardır. O satıh bütün vatandır." sözü hangi savaşla ilgilidir?',
     choicesEn: [
       'Büyük Taarruz',
-      'Birinci İnönü Savaşı',
-      'Dumlupınar Muharebesi',
+      'Birinci İnönü Muharebesi (1921)',
+      'Dumlupınar Muharebesi (1922)',
       'Sakarya Meydan Muharebesi',
     ],
     choicesAr: [
       'Büyük Taarruz',
-      'Birinci İnönü Savaşı',
-      'Dumlupınar Muharebesi',
+      'Birinci İnönü Muharebesi (1921)',
+      'Dumlupınar Muharebesi (1922)',
       'Sakarya Meydan Muharebesi',
     ],
     correct: 3,
@@ -717,15 +717,15 @@ const List<Question> questions = [
     qAr: 'Tevhid-i Tedrisat Kanunu ile aşağıdakilerden hangisi sağlanmıştır?',
     choicesEn: [
       'Bütün okulların Millî Eğitim Bakanlığına bağlanması',
-      'Harflerin değiştirilmesi',
-      'Kadınlara seçme hakkı verilmesi',
-      'Soyadı alınması',
+      'Latin harflerinin kabul edilip okullarda öğretilmesi',
+      'Kadınlara seçme ve seçilme hakkı verilmesi',
+      'Soyadı Kanunu ile soyadı alınması',
     ],
     choicesAr: [
       'Bütün okulların Millî Eğitim Bakanlığına bağlanması',
-      'Harflerin değiştirilmesi',
-      'Kadınlara seçme hakkı verilmesi',
-      'Soyadı alınması',
+      'Latin harflerinin kabul edilip okullarda öğretilmesi',
+      'Kadınlara seçme ve seçilme hakkı verilmesi',
+      'Soyadı Kanunu ile soyadı alınması',
     ],
     correct: 0,
     expEn: '3 Mart 1924\'te çıkan kanunla bütün okullar Maarif Vekâleti\'ne (Millî Eğitim) bağlandı.',
@@ -1195,15 +1195,15 @@ const List<Question> questions = [
     qEn: 'Türkiye\'de görülen büyük depremlerin çoğunun kaynağı olan fay hattı hangisidir?',
     qAr: 'Türkiye\'de görülen büyük depremlerin çoğunun kaynağı olan fay hattı hangisidir?',
     choicesEn: [
-      'Doğu Afrika Fay Hattı',
+      'Doğu Afrika Fay Hattı ve kolları',
       'Alpler Fay Hattı',
-      'Kızıldeniz Fay Hattı',
+      'Kızıldeniz Fay Hattı ve kolları',
       'Kuzey Anadolu Fay Hattı',
     ],
     choicesAr: [
-      'Doğu Afrika Fay Hattı',
+      'Doğu Afrika Fay Hattı ve kolları',
       'Alpler Fay Hattı',
-      'Kızıldeniz Fay Hattı',
+      'Kızıldeniz Fay Hattı ve kolları',
       'Kuzey Anadolu Fay Hattı',
     ],
     correct: 3,
@@ -1652,16 +1652,16 @@ const List<Question> questions = [
     qAr:
         'Anayasanın 2. maddesine göre Türkiye Cumhuriyeti nasıl bir devlettir?',
     choicesEn: [
-      'Teokratik ve merkeziyetçi bir devlet',
+      'Teokratik, merkeziyetçi ve otoriter bir devlet',
       'Demokratik, lâik ve sosyal bir hukuk Devleti',
-      'Federal ve çok uluslu bir devlet',
-      'Askerî ve otoriter bir devlet',
+      'Federal, çok uluslu ve eyaletli yapıda bir devlet',
+      'Askerî, otoriter ve tek partili bir devlet',
     ],
     choicesAr: [
-      'Teokratik ve merkeziyetçi bir devlet',
+      'Teokratik, merkeziyetçi ve otoriter bir devlet',
       'Demokratik, lâik ve sosyal bir hukuk Devleti',
-      'Federal ve çok uluslu bir devlet',
-      'Askerî ve otoriter bir devlet',
+      'Federal, çok uluslu ve eyaletli yapıda bir devlet',
+      'Askerî, otoriter ve tek partili bir devlet',
     ],
     correct: 1,
     expEn: 'Madde 2: Türkiye Cumhuriyeti, demokratik, lâik ve sosyal bir hukuk Devletidir.',
@@ -1936,8 +1936,8 @@ const List<Question> questions = [
     mod: 'turkce',
     qEn: '"Kitapçı" sözcüğündeki "-cı" eki sözcüğe hangi anlamı katar?',
     qAr: '"Kitapçı" sözcüğündeki "-cı" eki sözcüğe hangi anlamı katar?',
-    choicesEn: ['Meslek, iş yapan kişi', 'Küçültme', 'Bulunma', 'Çokluk'],
-    choicesAr: ['Meslek, iş yapan kişi', 'Küçültme', 'Bulunma', 'Çokluk'],
+    choicesEn: ['Meslek, iş yapan kişi', 'Küçültme anlamı taşıma', 'Bulunma durumu bildirme', 'Çokluk anlamı katma'],
+    choicesAr: ['Meslek, iş yapan kişi', 'Küçültme anlamı taşıma', 'Bulunma durumu bildirme', 'Çokluk anlamı katma'],
     correct: 0,
     expEn: '"-cı/-ci/-cu/-cü" eki, yapım eki olarak ad kökünden meslek veya iş yapan kişi anlamı taşıyan sözcük türetir: kitapçı, yani kitap satan kişi.',
     expAr: '"-cı/-ci/-cu/-cü" eki, yapım eki olarak ad kökünden meslek veya iş yapan kişi anlamı taşıyan sözcük türetir: kitapçı, yani kitap satan kişi.',
@@ -4626,23 +4626,23 @@ const List<Question> questions = [
   Question(
     id: 'q377',
     mod: 'turkce',
-    qEn: 'Aşağıdaki sözcüklerin hangisi ayrı yazılır?',
-    qAr: 'Aşağıdaki sözcüklerin hangisi ayrı yazılır?',
+    qEn: 'Aşağıdaki yazımlardan hangisi doğrudur?',
+    qAr: 'Aşağıdaki yazımlardan hangisi doğrudur?',
     choicesEn: [
       'birkaç gün',
-      'bir kaçgün',
-      'birçok değil; bir kaç gün',
+      'bir kaç gün',
+      'birkaçgün',
       'birkac gün',
     ],
     choicesAr: [
       'birkaç gün',
-      'bir kaçgün',
-      'birçok değil; bir kaç gün',
+      'bir kaç gün',
+      'birkaçgün',
       'birkac gün',
     ],
-    correct: 2,
-    expEn: '"Birkaç" bitişik yazılır ancak "bir kaç gün" anlamında sayı olarak kullanılırsa ayrı yazılır; doğru biçim "bir kaç gün"dür.',
-    expAr: '"Birkaç" bitişik yazılır ancak "bir kaç gün" anlamında sayı olarak kullanılırsa ayrı yazılır; doğru biçim "bir kaç gün"dür.',
+    correct: 0,
+    expEn: '"Birkaç" sözcüğü bitişik yazılır, "gün" ise ayrı bir sözcüktür; doğru yazım "birkaç gün"dür. "Bir kaç gün" yanlış bölünmüştür, "birkaçgün" bitişik yazılmıştır, "birkac gün" ise ç yerine c yazıldığı için yanlıştır.',
+    expAr: '"Birkaç" sözcüğü bitişik yazılır, "gün" ise ayrı bir sözcüktür; doğru yazım "birkaç gün"dür. "Bir kaç gün" yanlış bölünmüştür, "birkaçgün" bitişik yazılmıştır, "birkac gün" ise ç yerine c yazıldığı için yanlıştır.',
   ),
   Question(
     id: 'q378',
@@ -4681,8 +4681,8 @@ const List<Question> questions = [
     mod: 'turkce',
     qEn: '"Ağzı sıkı" deyiminin anlamı nedir?',
     qAr: '"Ağzı sıkı" deyiminin anlamı nedir?',
-    choicesEn: ['Sır saklayan', 'Yavaş yiyen', 'Çok konuşan', 'Az gülen'],
-    choicesAr: ['Sır saklayan', 'Yavaş yiyen', 'Çok konuşan', 'Az gülen'],
+    choicesEn: ['Sır saklayan', 'Yavaş yemek yiyen biri', 'Çok fazla konuşan biri', 'Az gülen'],
+    choicesAr: ['Sır saklayan', 'Yavaş yemek yiyen biri', 'Çok fazla konuşan biri', 'Az gülen'],
     correct: 0,
     expEn: '"Ağzı sıkı" sır saklayan, ketum kişi anlamına gelir.',
     expAr: '"Ağzı sıkı" sır saklayan, ketum kişi anlamına gelir.',
@@ -5019,10 +5019,10 @@ const List<Question> questions = [
     qEn: 'Aşağıdaki cümlelerin hangisinde bağlaç olan "de" ayrı yazılması gerekirken bitişik yazılmıştır?',
     qAr: 'في أي جملة مما يلي كُتب حرف العطف "de" متصلاً مع أنه يجب أن يُكتب منفصلاً؟',
     choicesEn: [
-      'Sen de bizimle gel.',
-      'Bende kalan kitapları getirdim.',
+      'Sen de bizimle birlikte hemen gel.',
+      'Bende kalan kitapları yarın getirdim.',
       'Bende yarın misafir var dedi, gel.',
-      'Kardeşim de sınavı kazandı.',
+      'Kardeşim de sınavı kolayca kazandı.',
     ],
     choicesAr: [
       'تعال أنت أيضاً معنا.',
@@ -5205,8 +5205,8 @@ const List<Question> questions = [
     qEn: '"Bazıları erken gelmişti." cümlesindeki "bazıları" sözcüğü hangi tür zamirdir?',
     qAr: 'أي نوع من الضمائر كلمة "bazıları" في جملة "Bazıları erken gelmişti"؟',
     choicesEn: [
-      'Kişi zamiri',
-      'İşaret zamiri',
+      'Kişi zamiri (şahıs zamiri)',
+      'İşaret zamiri (gösterme)',
       'Belgisiz zamir',
       'Soru zamiri',
     ],
@@ -5250,9 +5250,9 @@ const List<Question> questions = [
     qAr: 'أي كلمة استُعملت حرف جر (edat)؟',
     choicesEn: [
       'Seninle sinemaya gideceğim.',
-      'İle mi başladın cümleye?',
-      'İleri giden yoruldu.',
-      'Sarı boya aldım.',
+      'İle mi başladın bu cümleye?',
+      'İleri doğru giden yoruldu.',
+      'Sarı bir boya aldım dükkândan.',
     ],
     choicesAr: [
       'سأذهب معك إلى السينما.',
@@ -5271,9 +5271,9 @@ const List<Question> questions = [
     qAr: 'في أي جملة استُعملت "çünkü" حرف عطف؟',
     choicesEn: [
       'İçeri giremedim çünkü anahtarı unutmuştum.',
-      'Çünkü ne demek, biliyor musun?',
-      'O, çünkü sözcüğünü sever.',
-      'Çünküsüz cümle kuramıyor.',
+      'Çünkü ne demek, gerçekten çok iyi biliyor musun?',
+      'O, çünkü sözcüğünü nedense çok sever.',
+      'Çünküsüz tek cümle bile kuramıyor.',
     ],
     choicesAr: [
       'لم أستطع الدخول لأنني نسيت المفتاح.',
@@ -5376,10 +5376,10 @@ const List<Question> questions = [
     qEn: 'Aşağıdaki cümlelerin hangisinde gereklilik kipi vardır?',
     qAr: 'في أي جملة ورد صيغة الوجوب (-meli)؟',
     choicesEn: [
-      'Yarın erken kalkacağım.',
+      'Yarın sabah çok erken kalkacağım.',
       'Bu ilacı günde iki kez içmelisin.',
-      'Dün akşam maç izledik.',
-      'Belki o da gelir.',
+      'Dün akşam maçı hep birlikte izledik.',
+      'Belki o da bizimle gelir.',
     ],
     choicesAr: [
       'سأستيقظ مبكراً غداً.',
@@ -5398,9 +5398,9 @@ const List<Question> questions = [
     qAr: 'في أي جملة وردت صيغة الشرط (-se)؟',
     choicesEn: [
       'Erken kalkarsan otobüse yetişirsin.',
-      'Her sabah yürüyüş yaparım.',
+      'Her sabah parkta uzun yürüyüş yaparım.',
       'Geçen yıl İzmir\'e taşındık.',
-      'Yarın hava güneşli olacak.',
+      'Yarın hava çok güneşli olacak.',
     ],
     choicesAr: [
       'إن استيقظت مبكراً تلحق بالحافلة.',
@@ -5506,7 +5506,7 @@ const List<Question> questions = [
     qAr: 'في أي جملة ورد فعل انعكاسي (dönüşlü)؟',
     choicesEn: [
       'Çocuk giyinip dışarı çıktı.',
-      'Öğretmen tahtaya yazdı.',
+      'Öğretmen tahtaya ders yazdı.',
       'Kuşlar göç etti.',
       'Misafirler çay içti.',
     ],
@@ -5527,9 +5527,9 @@ const List<Question> questions = [
     qAr: 'في أي جملة ورد فعل مشترك (işteş)؟',
     choicesEn: [
       'Arkadaşlar parkta buluştu.',
-      'Bebek ağladı.',
-      'Rüzgâr esti.',
-      'Güneş doğdu.',
+      'Bebek gece boyunca ağladı.',
+      'Rüzgâr akşama kadar hafifçe esti.',
+      'Güneş ufuktan yavaşça doğdu.',
     ],
     choicesAr: [
       'التقى الأصدقاء في الحديقة.',
@@ -5549,9 +5549,9 @@ const List<Question> questions = [
     qAr: 'في أي جملة ورد مصدر (isim-fiil)؟',
     choicesEn: [
       'Koşmak sağlığa iyi gelir.',
-      'Koşan adam yoruldu.',
-      'Koşup eve vardı.',
-      'Koştu ve kazandı.',
+      'Koşan adam çabucak yoruldu.',
+      'Koşup hemen eve vardı.',
+      'Koştu ve yarışı hemen kazandı.',
     ],
     choicesAr: [
       'الجري مفيد للصحة.',
@@ -5569,7 +5569,7 @@ const List<Question> questions = [
     qEn: 'Aşağıdaki cümlelerin hangisinde sıfat-fiil (ortaç) kullanılmıştır?',
     qAr: 'في أي جملة وردت صفة مشتقة من فعل (sıfat-fiil)؟',
     choicesEn: [
-      'Koşmak istiyorum.',
+      'Koşmak istiyorum bugün',
       'Koşan çocuk düştü.',
       'Koşup geldi.',
       'Koştu, dinlendi.',
@@ -5611,10 +5611,10 @@ const List<Question> questions = [
     qEn: 'Aşağıdaki cümlelerin hangisinde "sıcak" sözcüğü mecaz anlamıyla kullanılmıştır?',
     qAr: 'في أي جملة استُعملت كلمة "sıcak" بمعنى مجازي؟',
     choicesEn: [
-      'Sıcak çorba içtik.',
+      'Sıcak çorbayı hep birlikte içtik.',
       'Sıcak bir gülümsemeyle karşıladı.',
-      'Hava bugün çok sıcak.',
-      'Sıcak sudan elini yaktı.',
+      'Hava bugün gerçekten çok sıcak.',
+      'Sıcak sudan elini hemen yaktı.',
     ],
     choicesAr: [
       'شربنا حساءً ساخناً.',
@@ -5671,10 +5671,10 @@ const List<Question> questions = [
     qEn: '"Ayağını yorganına göre uzatmak" atasözü neyi öğütler?',
     qAr: 'ماذا ينصح مثل "Ayağını yorganına göre uzatmak"؟',
     choicesEn: [
-      'Erken yatmayı',
+      'Her akşam erken yatmayı',
       'Gelire göre harcama yapmayı',
-      'Uzun yürüyüşler yapmayı',
-      'Ağır yorgan kullanmayı',
+      'Her gün uzun yürüyüşler yapmayı',
+      'Kışın ağır yorgan kullanmayı',
     ],
     choicesAr: [
       'النوم مبكراً',
@@ -5692,10 +5692,10 @@ const List<Question> questions = [
     qEn: 'Aşağıdaki cümlelerin hangisinde gereksiz sözcük kullanımından kaynaklanan anlatım bozukluğu vardır?',
     qAr: 'في أي جملة يوجد خلل تعبيري بسبب كلمة زائدة؟',
     choicesEn: [
-      'Toplantıya herkes katıldı.',
+      'Toplantıya bütün ekip zamanında katıldı.',
       'Görüşlerini ve fikirlerini açıkladı.',
-      'Yeni telefon aldı.',
-      'Erken kalkıp yürüdü.',
+      'Kendine yeni telefon aldı.',
+      'Sabah erken kalkıp yürüdü.',
     ],
     choicesAr: [
       'شارك الجميع في الاجتماع.',
@@ -5713,10 +5713,10 @@ const List<Question> questions = [
     qEn: 'Aşağıdaki cümlelerin hangisinde özne-yüklem uyumsuzluğu vardır?',
     qAr: 'في أي جملة يوجد عدم تطابق بين الفاعل والخبر؟',
     choicesEn: [
-      'Kuşlar ağaçlara kondu.',
-      'Siz gelince hepimiz sevindi.',
+      'Kuşlar bahçedeki ağaçlara kondu.',
+      'Siz gelince hepimiz çok sevindik.',
       'Ben ve kardeşim sinemaya gitti.',
-      'Çocuklar bahçede oynuyor.',
+      'Çocuklar bahçede top oynuyordu.',
     ],
     choicesAr: [
       'حطّت الطيور على الأشجار.',
@@ -5735,9 +5735,9 @@ const List<Question> questions = [
     qAr: 'ما الفكرة الرئيسة للفقرة: "المجتمع الذي لا يقرأ مجتمع لا يفكر. الكتاب يوسع أفق الإنسان ويفتح له نوافذ على حيوات أخرى."؟',
     choicesEn: [
       'Kitap okumanın toplumu ve bireyi geliştiren temel bir uğraş olduğu',
-      'Pencerelerin evler için önemi',
-      'Toplumların zamanla değiştiği',
-      'Herkesin aynı kitapları okuması gerektiği',
+      'Pencerelerin evlerin aydınlanması ve havalandırılması açısından önemi',
+      'Toplumların zamanla kendi kendine değiştiği',
+      'Herkesin aynı kitapları sırayla okuması gerektiği',
     ],
     choicesAr: [
       'أن القراءة نشاط أساسي يطور الفرد والمجتمع',
@@ -5755,10 +5755,10 @@ const List<Question> questions = [
     qEn: 'Aşağıdaki cümlelerin hangisinde sebep-sonuç ilişkisi vardır?',
     qAr: 'في أي جملة توجد علاقة سببية؟',
     choicesEn: [
-      'Kitap okuyup not aldı.',
+      'Kitap okuyup kendine uzun uzun notlar aldı.',
       'Yağmur yağdığı için piknik iptal edildi.',
-      'Sabah kalkıp işe gitti.',
-      'Şarkı söylerken dans etti.',
+      'Sabah erken kalkıp işe gitti.',
+      'Şarkı söylerken aynı anda dans etti.',
     ],
     choicesAr: [
       'قرأ كتاباً ودون ملاحظات.',
@@ -5856,9 +5856,9 @@ const List<Question> questions = [
     qAr: 'ما مدى نفاذ معاهدة سيفر بالنسبة للدولة العثمانية؟',
     choicesEn: [
       'Meclis onaylamadığı için hukuken geçerli olmamıştır',
-      'Sadece Ege Bölgesi\'nde uygulanmıştır',
-      'Lozan\'dan sonra yürürlüğe girmiştir',
-      'Hâlâ yürürlüktedir',
+      'Yalnızca Ege kıyılarında kısa bir süre uygulanmıştır',
+      'Lozan Antlaşmasından sonra yürürlüğe girmiştir',
+      'Hâlâ yürürlükte olan bir antlaşmadır',
     ],
     choicesAr: [
       'لم تصبح نافذة قانونياً لأن المجلس لم يصدّق عليها',
@@ -6098,10 +6098,10 @@ const List<Question> questions = [
     qEn: 'Atatürk hangi tarihte ve nerede vefat etmiştir?',
     qAr: 'متى وأين توفي أتاتورك؟',
     choicesEn: [
-      '10 Kasım 1938, Ankara Çankaya Köşkü',
-      '11 Kasım 1938, İstanbul',
+      '10 Kasım 1938 tarihinde, Ankara Çankaya Köşkünde',
+      '11 Kasım 1938 tarihinde, İstanbul şehrinde',
       '10 Kasım 1938, İstanbul Dolmabahçe Sarayı',
-      '10 Aralık 1938, Ankara',
+      '10 Aralık 1938 tarihinde, Ankara şehrinde',
     ],
     choicesAr: [
       '10 تشرين الثاني 1938 في قصر جانكايا بأنقرة',
@@ -6131,9 +6131,9 @@ const List<Question> questions = [
     qAr: 'في أي عام وعلى يد من فُتحت القسطنطينية؟',
     choicesEn: [
       '1453, Fatih Sultan Mehmet',
-      '1517, Yavuz Sultan Selim',
-      '1071, Alparslan',
-      '1299, Osman Gazi',
+      '1517 yılında, Yavuz Sultan Selim',
+      '1071 yılında, Alparslan',
+      '1299 yılında, Osman Gazi',
     ],
     choicesAr: [
       '1453 على يد السلطان محمد الفاتح',
@@ -6151,9 +6151,9 @@ const List<Question> questions = [
     qEn: 'Malazgirt Meydan Muharebesi hangi yılda ve kimler arasında yapılmıştır?',
     qAr: 'في أي عام وبين من وقعت معركة ملاذكرد؟',
     choicesEn: [
-      '1071, Selçuklu ile Haçlılar arasında',
-      '1514, Yavuz ile Safeviler arasında',
-      '1453, Osmanlılar ile Bizans arasında',
+      '1071 yılında, Anadolu Selçukluları ile Haçlı orduları arasında',
+      '1514 yılında, Yavuz ile Safeviler arasında',
+      '1453 yılında, Osmanlılar ile Bizans arasında',
       '1071, Alparslan ile Bizans İmparatoru Romen Diyojen arasında',
     ],
     choicesAr: [
@@ -6257,10 +6257,10 @@ const List<Question> questions = [
         'Kösedağ Savaşı (1243) kimler arasında yapılmış ve sonucu ne olmuştur?',
     qAr: 'بين من وقعت معركة كوساداغ (1243) وما نتيجتها؟',
     choicesEn: [
-      'Anadolu Selçukluları ile Bizans arasında; Bizans yenilmiştir',
-      'Memlükler ile Moğollar arasında; Moğollar yenilmiştir',
+      'Anadolu Selçukluları ile Bizans İmparatorluğu arasında yapılmış; Bizans yenilmiştir',
+      'Memlükler ile Moğollar arasında yapılmış; Moğollar yenilmiştir',
       'Anadolu Selçukluları ile Moğollar arasında; Anadolu Selçukluları yenilmiştir',
-      'Osmanlılar ile Moğollar arasında; Osmanlılar yenilmiştir',
+      'Osmanlılar ile Moğollar arasında yapılmış; Osmanlılar yenilmiştir',
     ],
     choicesAr: [
       'بين سلاجقة الأناضول وبيزنطة؛ هُزمت بيزنطة',
@@ -6311,10 +6311,10 @@ const List<Question> questions = [
     qEn: 'Çaldıran Savaşı (1514) kimler arasında yapılmıştır?',
     qAr: 'بين من وقعت معركة جالديران (1514)؟',
     choicesEn: [
-      'Fatih ile Akkoyunlular arasında',
+      'Fatih Sultan Mehmet ile Akkoyunlular ve Karamanoğulları arasında',
       'Yavuz Sultan Selim ile Safevi hükümdarı Şah İsmail arasında',
-      'II. Bayezid ile Venedik arasında',
-      'Kanuni ile Avusturya arasında',
+      'II. Bayezid ile Venedikliler arasında',
+      'Kanuni Sultan Süleyman ile Avusturya arasında',
     ],
     choicesAr: [
       'بين الفاتح وآق قويونلو',
@@ -6364,10 +6364,10 @@ const List<Question> questions = [
     qEn: 'I. Viyana Kuşatması hangi padişah döneminde yapılmıştır?',
     qAr: 'في عهد أي سلطان جرى حصار فيينا الأول؟',
     choicesEn: [
-      'II. Mehmet (Fatih)',
-      'IV. Murat',
+      'II. Mehmet (Fatih) döneminde',
+      'IV. Murat döneminde',
       'Kanuni Sultan Süleyman',
-      'II. Selim',
+      'II. Selim döneminde',
     ],
     choicesAr: [
       'محمد الثاني (الفاتح)',
@@ -6573,9 +6573,9 @@ const List<Question> questions = [
     qEn: '1982 Anayasası\'na göre değiştirilemeyecek maddeler hangileridir?',
     qAr: 'ما المواد التي لا يجوز تغييرها وفق دستور 1982؟',
     choicesEn: [
-      'Yalnızca birinci madde',
-      'Temel haklarla ilgili tüm maddeler',
-      'İlk on madde',
+      'Yalnızca birinci madde değiştirilemez, diğer maddelerin tamamı serbestçe değiştirilebilir',
+      'Temel haklarla ilgili tüm maddeler ve ilk üç madde',
+      'İlk on maddenin tamamı',
       'İlk üç madde (devletin şekli, nitelikleri, bayrağı, dili, başkenti, millî marşı)',
     ],
     choicesAr: [
@@ -6745,10 +6745,10 @@ const List<Question> questions = [
     qEn: 'Yargı yetkisi kime aittir ve kimin adına kullanılır?',
     qAr: 'لمن تعود السلطة القضائية وباسم من تُمارس؟',
     choicesEn: [
-      'TBMM\'ye; Millet adına',
-      'Cumhurbaşkanına; Devlet adına',
+      'TBMM meclisine; Millet adına ve Millet iradesi adına',
+      'Cumhurbaşkanına; Devlet adına kullanılır',
       'Bağımsız ve tarafsız mahkemelere; Türk Milleti adına',
-      'Adalet Bakanlığına; Hükûmet adına',
+      'Adalet Bakanlığına; Hükûmet adına kullanılır',
     ],
     choicesAr: [
       'للمجلس الوطني باسم الأمة',
@@ -6767,9 +6767,9 @@ const List<Question> questions = [
     qAr: 'ما العلاقة بين المرسوم الرئاسي والقانون؟',
     choicesEn: [
       'Kanunla düzenlenen konularda kararname çıkarılamaz',
-      'Kararname ile temel haklar düzenlenebilir',
-      'Kararname kanundan üstündür',
-      'Kararname için TBMM onayı şarttır',
+      'Kararname ile temel haklar ve özgürlükler düzenlenebilir',
+      'Kararname kanundan üstündür ve onu değiştirir',
+      'Kararname için TBMM onayı şarttır ve zorunludur',
     ],
     choicesAr: [
       'لا يجوز إصدار مرسوم في موضوع نظّمه القانون',
@@ -7190,10 +7190,10 @@ const List<Question> questions = [
     qEn: 'Türkiye\'nin en büyük tatlı su gölü hangisidir ve hangi bölgededir?',
     qAr: 'ما أكبر بحيرة مياه عذبة في تركيا وفي أي منطقة تقع؟',
     choicesEn: [
-      'Eğirdir Gölü; Ege Bölgesi',
+      'Eğirdir Gölü; Ege Bölgesinin kuzeybatı kesiminde',
       'Beyşehir Gölü; Akdeniz Bölgesi (Göller Yöresi)',
-      'Van Gölü; Doğu Anadolu Bölgesi',
-      'Tuz Gölü; İç Anadolu Bölgesi',
+      'Van Gölü; Doğu Anadolu Bölgesi (sodalı)',
+      'Tuz Gölü; İç Anadolu Bölgesi (tuzlu)',
     ],
     choicesAr: [
       'بحيرة إيردير؛ إيجة',
@@ -7307,10 +7307,10 @@ const List<Question> questions = [
     qEn: 'Türkiye\'nin üç tarafını çevreleyen denizler hangileridir?',
     qAr: 'ما البحار الثلاثة التي تحيط بتركيا؟',
     choicesEn: [
-      'Karadeniz, Marmara, Hazar',
-      'Akdeniz, Ege, Hazar',
+      'Karadeniz, Marmara ve Hazar Denizi',
+      'Akdeniz, Ege ve Hazar Denizi',
       'Karadeniz, Ege Denizi, Akdeniz',
-      'Marmara, Karadeniz, Adriyatik',
+      'Marmara, Karadeniz ve Adriyatik Denizi',
     ],
     choicesAr: [
       'الأسود ومرمرة وقزوين',
@@ -7546,10 +7546,10 @@ const List<Question> questions = [
     qEn: 'Türkiye\'de pamuk üretiminin yoğunlaştığı bölgeler hangileridir?',
     qAr: 'في أي منطقتين يتمركز إنتاج القطن في تركيا؟',
     choicesEn: [
-      'Karadeniz ve Marmara',
-      'Marmara ve İç Anadolu',
+      'Karadeniz ve Marmara kıyılarındaki verimli ovalar',
+      'Marmara ve İç Anadolu ovaları',
       'Ege ve Güneydoğu Anadolu (Çukurova dahil Akdeniz)',
-      'Doğu Anadolu ve İç Anadolu',
+      'Doğu Anadolu ve İç Anadolu yaylaları',
     ],
     choicesAr: [
       'البحر الأسود ومرمرة',
@@ -7567,9 +7567,9 @@ const List<Question> questions = [
     qEn: 'Fındık üretiminde dünyada ilk sırada olan ülke ve Türkiye\'de üretimin yoğunlaştığı bölge hangisidir?',
     qAr: 'ما الدولة الأولى عالمياً في إنتاج البندق، وفي أي منطقة يتمركز إنتاجها في تركيا؟',
     choicesEn: [
-      'İtalya; Ege Bölgesi',
+      'İtalya; Ege Bölgesinin kıyıları',
       'Türkiye; Marmara Bölgesi',
-      'İspanya; Akdeniz Bölgesi',
+      'İspanya; Akdeniz Bölgesi kıyıları',
       'Türkiye; Karadeniz Bölgesi',
     ],
     choicesAr: [
@@ -7631,10 +7631,10 @@ const List<Question> questions = [
     qEn: 'Kapadokya\'daki peri bacaları hangi ilimizdedir ve nasıl oluşmuştur?',
     qAr: 'في أي ولاية توجد مداخن الجنيات (بيري باجلاري) وكيف تشكلت؟',
     choicesEn: [
-      'Antalya; kireçtaşlarının erimesiyle',
-      'Trabzon; akarsu biriktirmesiyle',
+      'Antalya; kireçtaşlarının uzun sürede erimesi ve çökmesiyle',
+      'Trabzon; akarsu biriktirmesi ve aşındırmasıyla',
       'Nevşehir; volkanik tüflerin rüzgâr ve yağmurla aşınmasıyla',
-      'Konya; buzul aşındırmasıyla',
+      'Konya; buzul aşındırması ve biriktirmesiyle',
     ],
     choicesAr: [
       'أنطاليا؛ بإذابة الصخور الكلسية',
@@ -7840,9 +7840,9 @@ const List<Question> questions = [
     qEn: 'Aşağıdaki cümlelerin hangisinde \'de\' bağlacının yazımı yanlıştır?',
     qAr: 'في أي جملة كُتبت أداة العطف \'de\' بشكل خاطئ؟',
     choicesEn: [
-      'Sende kalem var mı?',
-      'Bende yok, onda var.',
-      'O da geldi mi?',
+      'Sende yedek kalem var mı?',
+      'Bende hiç yok, onda var.',
+      'O da bizimle geldi mi?',
       'Kitabıda masaya koydu.',
     ],
     choicesAr: [
@@ -7958,10 +7958,10 @@ const List<Question> questions = [
     qEn: 'Aşağıdaki cümlelerin hangisinde özne bulunmaz?',
     qAr: 'أي جملة لا فاعل فيها؟',
     choicesEn: [
-      'Çocuk oyun oynuyor.',
-      'Kuşlar uçuyor.',
+      'Çocuk bahçede arkadaşlarıyla oyun oynuyor.',
+      'Kuşlar gökyüzünde uçuyor.',
       'Sabahtan beri yağmur yağıyor.',
-      'Öğrenciler sınava girdi.',
+      'Öğrenciler zor bir sınava girdi.',
     ],
     choicesAr: [
       'يلعب الطفل.',
@@ -7980,9 +7980,9 @@ const List<Question> questions = [
     qAr: 'في أي جملة جاءت \'ne\' رابطاً لا ضمير استفهام؟',
     choicesEn: [
       'Ne o ne ben gidebildik.',
-      'Ne yapıyorsun?',
-      'Ne aldın?',
-      'Ne söyledi?',
+      'Ne yapıyorsun bu akşam burada?',
+      'Ne aldın dükkândan?',
+      'Ne söyledi sana?',
     ],
     choicesAr: [
       'لا هو استطاع الذهاب ولا أنا.',
@@ -8060,8 +8060,8 @@ const List<Question> questions = [
     qAr: 'في أي جملة تفيد \'için\' السبب؟',
     choicesEn: [
       'Senin için çiçek aldım.',
-      'Sınav için çalışıyor.',
-      'Sağlık için spor yaparım.',
+      'Sınav için her gün çalışıyor.',
+      'Sağlık için her sabah spor yaparım.',
       'Yağmur için maç ertelendi.',
     ],
     choicesAr: [
@@ -8079,7 +8079,7 @@ const List<Question> questions = [
     mod: 'turkce',
     qEn: 'Aşağıdaki sözcüklerin hangisi belirtili isim tamlamasıdır?',
     qAr: 'أي تركيب تالٍ إضافة محددة (belirtili isim tamlaması)؟',
-    choicesEn: ['tahta kaşık', 'demir kapı', 'kağıt helva', 'okulun bahçesi'],
+    choicesEn: ['tahta bir kaşık', 'demir bir kapı', 'kağıt bir helva', 'okulun bahçesi'],
     choicesAr: [
       'المعلقة الخشبية',
       'الباب الحديدي',
@@ -8107,10 +8107,10 @@ const List<Question> questions = [
     qEn: 'Aşağıdakilerin hangisinde iki nokta (:) doğru kullanılmıştır?',
     qAr: 'أي جملة استُخدمت فيها النقطتان (:) صحيحاً؟',
     choicesEn: [
-      'Ben: gittim.',
-      'Elma: armut aldım.',
+      'Ben: dün gittim.',
+      'Elma: armut aldım dükkândan.',
       'Dedi ki: \'Geliyorum.\'',
-      'Saat: üçte geldim.',
+      'Saat: üçte buraya geldim.',
     ],
     choicesAr: [
       'أنا: ذهبت.',
@@ -8160,7 +8160,7 @@ const List<Question> questions = [
     mod: 'turkce',
     qEn: 'Aşağıdaki cümlelerin hangisinde dilek-şart kipi bir isteği bildirmektedir?',
     qAr: 'في أي جملة تفيد صيغة الشرط-التمني أمنية؟',
-    choicesEn: ['Keşke gelse.', 'Gelecek.', 'Geliyor.', 'Geldi.'],
+    choicesEn: ['Keşke gelse.', 'Gelecek.', 'Şimdi okula geliyor.', 'Dün okula geldi.'],
     choicesAr: ['ليته يأتي.', 'سيأتي.', 'يأتي.', 'جاء.'],
     correct: 0,
     expEn: '\'Keşke gelse\' cümlesinde \'-se\' eki gerçekleşmesi istenen bir dileği bildirir.',
@@ -8205,9 +8205,9 @@ const List<Question> questions = [
     qAr: 'أي زوج فيه كلمتان مترادفتا اللفظ مختلفتا المعنى؟',
     choicesEn: [
       'büyük - küçük',
-      'yavaş - hızlı',
+      'yavaş - hızlı (anlamca karşıt)',
       'gül (çiçek) - gül (gülmek)',
-      'görmek - bakmak',
+      'görmek - bakmak (yakın anlamlı)',
     ],
     choicesAr: ['كبير - صغير', 'بطيء - سريع', 'وردة - ابتسم', 'يرى - ينظر'],
     correct: 2,
@@ -8222,9 +8222,9 @@ const List<Question> questions = [
     qAr: 'أي جملة فيها خلل تعبيري؟',
     choicesEn: [
       'Bunun sebebi nedeniyle geç kaldı.',
-      'Kitabı iade etti.',
-      'Erken uyandı.',
-      'Toplantıya katıldı.',
+      'Kitabı kütüphaneye zamanında iade etti.',
+      'Sabah çok erken uyandı.',
+      'Toplantıya zamanında katıldı.',
     ],
     choicesAr: [
       'تأخر بسبب علة ذلك.',
@@ -8242,10 +8242,10 @@ const List<Question> questions = [
     qEn: 'Aşağıdakilerin hangisinde \'yalnız\' sözcüğü bağlaç görevindedir?',
     qAr: 'أي جملة فيها \'yalnız\' رابطاً؟',
     choicesEn: [
-      'Yalnız bir çocuk.',
+      'Yalnız kalmış bir çocuk.',
       'Yalnız şunu söyleyeyim: haklısın.',
-      'Odada yalnız kaldı.',
-      'Yalnız yaşayan bir adam.',
+      'Bütün gece odada tek başına yalnız kaldı.',
+      'Yalnız yaşayan yaşlı bir adam.',
     ],
     choicesAr: [
       'طفل وحيد.',
@@ -8365,7 +8365,7 @@ const List<Question> questions = [
     mod: 'turkce',
     qEn: 'Aşağıdakilerin hangisinde zamir tamlaması vardır?',
     qAr: 'أي تركيب تالٍ إضافة ضميرية؟',
-    choicesEn: ['senin için', 'onunla', 'benim arabam', 'bize doğru'],
+    choicesEn: ['senin için burada', 'onunla', 'benim arabam', 'bize doğru yürüdü'],
     choicesAr: ['من أجلك', 'معه', 'سيارتي', 'باتجاهنا'],
     correct: 2,
     expEn: '\'Benim arabam\' zamir tamlamasıdır; diğerlerinde zamir bir edatla birlikte kullanılmıştır.',
@@ -8376,7 +8376,7 @@ const List<Question> questions = [
     mod: 'turkce',
     qEn: 'Aşağıdaki cümlelerin hangisinde gereklilik kipi (-meli) kullanılmıştır?',
     qAr: 'في أي جملة صيغة الوجوب (-meli)؟',
-    choicesEn: ['Erken yatmalısın.', 'Yatabilirsin.', 'Yattın.', 'Yatıyorsun.'],
+    choicesEn: ['Erken yatmalısın.', 'Bugün erken yatabilirsin.', 'Dün erken yattın.', 'Şimdi erken yatıyorsun.'],
     choicesAr: ['عليك أن تنام مبكراً.', 'يمكنك أن تنام.', 'نمت.', 'أنت نائم.'],
     correct: 0,
     expEn: '\'-meli\' eki gereklilik kipidir; \'yatmalısın\' gerekli bir işi bildirir.',
@@ -8703,8 +8703,8 @@ const List<Question> questions = [
     qEn: 'Ankara Savaşı (1402) kimler arasında yapılmıştır?',
     qAr: 'بين من وقعت معركة أنقرة عام 1402؟',
     choicesEn: [
-      'Kanuni ile Macarlar arasında',
-      'Yavuz ile Memlükler arasında',
+      'Kanuni Sultan Süleyman ile Macarlar arasında',
+      'Yavuz Sultan Selim ile Memlükler arasında',
       'Fatih ile Bizans arasında',
       'Yıldırım Bayezid ile Timur arasında',
     ],
@@ -8724,10 +8724,10 @@ const List<Question> questions = [
     qEn: 'Çaldıran Savaşı (1514) hangi padişah döneminde ve kime karşı yapılmıştır?',
     qAr: 'في عهد أي سلطان وضد من وقعت معركة جالديران عام 1514؟',
     choicesEn: [
-      'Fatih döneminde Akkoyunlular\'a karşı',
-      'Kanuni döneminde Safeviler\'e karşı',
+      'Fatih Sultan Mehmet döneminde Akkoyunlulara karşı',
+      'Kanuni Sultan Süleyman döneminde Safevilere karşı',
       'Yavuz Sultan Selim döneminde Safeviler\'e karşı',
-      'Yavuz döneminde Memlükler\'e karşı',
+      'Yavuz Sultan Selim döneminde Memlüklere karşı',
     ],
     choicesAr: [
       'في عهد الفاتح ضد آق قويونلو',
@@ -8884,10 +8884,10 @@ const List<Question> questions = [
     qEn: 'Amasya Genelgesi\'nde vurgulanan temel düşünce hangisidir?',
     qAr: 'ما الفكرة الأساسية التي أكدتها منشور أماسيا؟',
     choicesEn: [
-      'Padişaha bağlılığın sürdürülmesi',
+      'Padişaha bağlılığın sürdürülmesi ve İstanbul hükümetiyle anlaşılması gerektiği',
       'Vatanın bütünlüğünün tehlikede olduğu ve milletin azmiyle kurtarılacağı',
-      'Manda ve himayenin kabul edilmesi',
-      'İstanbul hükümetine destek verilmesi',
+      'Manda ve himayenin kabul edilmesi gerektiği',
+      'İstanbul hükümetine destek verilmesi gerektiği',
     ],
     choicesAr: [
       'الاستمرار بالولاء للسلطان',
@@ -9016,10 +9016,10 @@ const List<Question> questions = [
     qEn: '30 Ağustos 1922\'de kazanılan savaş hangisidir?',
     qAr: 'ما المعركة التي كُسبت في 30 آب 1922؟',
     choicesEn: [
-      'I. İnönü Savaşı',
-      'Sakarya Meydan Muharebesi',
+      'Birinci İnönü Savaşı (Ocak 1921)',
+      'Sakarya Meydan Muharebesi (1921)',
       'Başkomutanlık Meydan Muharebesi',
-      'II. İnönü Savaşı',
+      'İkinci İnönü Savaşı (1921)',
     ],
     choicesAr: [
       'معركة إينونو الأولى',
@@ -9058,10 +9058,10 @@ const List<Question> questions = [
     qEn: 'TBMM hükümetinin imzaladığı ilk antlaşma hangisidir?',
     qAr: 'ما أول معاهدة وقّعتها حكومة البرلمان التركي الكبير؟',
     choicesEn: [
-      'Kars Antlaşması',
-      'Moskova Antlaşması',
+      'Kars Antlaşması (13 Ekim 1921 tarihli)',
+      'Moskova Antlaşması (Mart 1921)',
       'Gümrü Antlaşması (3 Aralık 1920)',
-      'Lozan Antlaşması',
+      'Lozan Antlaşması (1923)',
     ],
     choicesAr: [
       'معاهدة قارص',
@@ -9112,9 +9112,9 @@ const List<Question> questions = [
     qAr: 'ما أقدم الآثار المكتوبة المعروفة في التاريخ التركي؟',
     choicesEn: [
       'Orhun Yazıtları (Göktürk Kitabeleri)',
-      'Kutadgu Bilig',
-      'Dede Korkut Hikâyeleri',
-      'Divanü Lügati\'t-Türk',
+      'Kutadgu Bilig (Yusuf Has Hacip, 1069)',
+      'Dede Korkut Hikâyeleri (destan)',
+      'Divanü Lügati\'t-Türk (Kaşgarlı Mahmut)',
     ],
     choicesAr: [
       'كتابات أورخون (نقوش الكوك ترك)',
@@ -9331,8 +9331,8 @@ const List<Question> questions = [
     choicesEn: [
       'Yürütmenin taşra teşkilatı',
       'Temel haklar, kişi hakları ve ödevleri',
-      'Bakanlıkların kurulması',
-      'Kamu personelinin özlük işleri',
+      'Bakanlıkların kurulması ve kaldırılması',
+      'Kamu personelinin özlük işleri ve atamaları',
     ],
     choicesAr: [
       'تنظيم الإدارة في الأقاليم',
@@ -9564,8 +9564,8 @@ const List<Question> questions = [
     qEn: 'Anayasa\'nın değiştirilemez ve değiştirilmesi teklif edilemez maddeleri hangileridir?',
     qAr: 'ما مواد الدستور التي لا يجوز تغييرها ولا اقتراح تغييرها؟',
     choicesEn: [
-      'Yalnızca 1. madde',
-      'Başlangıç kısmı',
+      'Yalnızca 1. madde değiştirilemez',
+      'Başlangıç kısmı ve ilkeler',
       'İlk üç madde (1, 2 ve 3)',
       'İlk beş madde',
     ],
@@ -9649,9 +9649,9 @@ const List<Question> questions = [
     qAr: 'ما القاعدة الدستورية المتعلقة بالتعليم الابتدائي والمتوسط؟',
     choicesEn: [
       'İlköğretim bütün vatandaşlar için zorunludur ve devlet okullarında parasızdır',
-      'İlköğretim yalnızca Türk vatandaşlarına açıktır',
-      'Eğitim yalnızca özel okullarda paralıdır',
-      'Orta öğretim zorunlu değildir',
+      'İlköğretim yalnızca Türk vatandaşlarına açıktır ve devlet okullarında parasızdır',
+      'Eğitim yalnızca özel okullarda paralıdır ve zorunlu değildir',
+      'Orta öğretim zorunlu değildir ve paralıdır',
     ],
     choicesAr: [
       'التعليم الابتدائي إلزامي لجميع المواطنين ومجاني في مدارس الدولة',
@@ -9816,10 +9816,10 @@ const List<Question> questions = [
     qEn: 'Siyasi partilerin kapatılması davasını kim açar?',
     qAr: 'من يرفع دعوى حل الأحزاب السياسية؟',
     choicesEn: [
-      'Cumhurbaşkanı',
-      'TBMM Başkanı',
+      'Cumhurbaşkanı ve Bakanlar Kurulu birlikte',
+      'TBMM Başkanı ve divan üyeleri',
       'Yargıtay Cumhuriyet Başsavcılığı',
-      'Danıştay Başsavcısı',
+      'Danıştay Başsavcısı ve Yargıtay üyeleri',
     ],
     choicesAr: [
       'رئيس الجمهورية',
@@ -9880,8 +9880,8 @@ const List<Question> questions = [
     qAr: 'ما وسيلة الرقابة البرلمانية التي أُلغيت بعد 2017؟',
     choicesEn: [
       'Yazılı soru',
-      'Meclis araştırması',
-      'Genel görüşme',
+      'Meclis araştırması ve soruşturması',
+      'Genel görüşme ve araştırma',
       'Gensoru ve güvenoyu',
     ],
     choicesAr: [
@@ -10016,9 +10016,9 @@ const List<Question> questions = [
     qEn: 'II. Viyana Kuşatması (1683) sonrası imzalanan ve Osmanlı\'nın Orta Avrupa\'da toprak kaybettiği ilk antlaşma hangisidir?',
     qAr: 'ما المعاهدة الأولى التي فقدت بها الدولة العثمانية أراضي في وسط أوروبا بعد حصار فيينا الثاني (1683)؟',
     choicesEn: [
-      'Yaş Antlaşması',
-      'Ziştovi Antlaşması',
-      'Edirne Antlaşması',
+      'Yaş Antlaşması (1792 tarihli)',
+      'Ziştovi Antlaşması (1791)',
+      'Edirne Antlaşması (1829)',
       'Karlofça Antlaşması (1699)',
     ],
     choicesAr: [
@@ -10292,10 +10292,10 @@ const List<Question> questions = [
     qEn: 'Fransa ile imzalanan ve güney cephesini kapatan antlaşma hangisidir?',
     qAr: 'ما المعاهدة الموقعة مع فرنسا التي أغلقت الجبهة الجنوبية؟',
     choicesEn: [
-      'Mudanya Ateşkesi',
+      'Mudanya Ateşkes Antlaşması (1922)',
       'Ankara Antlaşması (20 Ekim 1921)',
-      'Lozan Antlaşması',
-      'Gümrü Antlaşması',
+      'Lozan Antlaşması (1923)',
+      'Gümrü Antlaşması (1920)',
     ],
     choicesAr: [
       'هدنة مودانيا',
@@ -10355,10 +10355,10 @@ const List<Question> questions = [
     qEn: 'Tekalif-i Milliye emirlerinin çıkarılma nedeni nedir?',
     qAr: 'ما سبب إصدار أوامر التكاليف الوطنية؟',
     choicesEn: [
-      'Fabrikaları kamulaştırmak',
+      'Fabrikaları kamulaştırıp devlete bağlamak ve üretimi artırmak',
       'Sakarya Savaşı öncesi ordunun ihtiyaçlarını karşılamak',
-      'Yeni vergi toplamak',
-      'Dış borç ödemek',
+      'Yeni vergiler toplayıp hazineyi güçlendirmek',
+      'Dış borçları ödemek',
     ],
     choicesAr: [
       'تأميم المصانع',
@@ -10431,9 +10431,9 @@ const List<Question> questions = [
     qAr: 'ما مكسب هدنة مودانيا (11 أكتوبر 1922)؟',
     choicesEn: [
       'Doğu Trakya ve İstanbul savaşmadan alındı',
-      'Boğazlar Türk kontrolüne girdi',
-      'Hatay Türkiye\'ye katıldı',
-      'Musul geri alındı',
+      'Boğazlar tamamen Türk kontrolüne geçti ve açıldı',
+      'Hatay Türkiye topraklarına katıldı',
+      'Musul ve Kerkük geri alındı',
     ],
     choicesAr: [
       'استُعيدت تراقيا الشرقية وإسطنبول دون قتال',
@@ -10473,8 +10473,8 @@ const List<Question> questions = [
     qAr: 'على أساس أي قانون أُنشئت محاكم الاستقلال؟',
     choicesEn: [
       'Hıyanet-i Vataniye Kanunu',
-      'Tekalif-i Milliye Kanunu',
-      'Takrir-i Sükun Kanunu',
+      'Tekalif-i Milliye Emirleri Kanunu',
+      'Takrir-i Sükun Kanunu (1925)',
       'Başkomutanlık Kanunu',
     ],
     choicesAr: [
@@ -10556,9 +10556,9 @@ const List<Question> questions = [
     qEn: 'Takrir-i Sükun Kanunu\'nun (4 Mart 1925) çıkarılma nedeni nedir?',
     qAr: 'ما سبب إصدار قانون تقرير السكينة (4 مارس 1925)؟',
     choicesEn: [
-      'Ekonomik krizi önlemek',
-      'Muhalefeti yasaklamak',
-      'Basını tamamen kapatmak',
+      'Ekonomik krizi önlemek ve üretimi artırmak',
+      'Muhalefeti tamamen yasaklamak',
+      'Basını tamamen kapatmak ve susturmak',
       'Şeyh Sait İsyanı sonrası asayişi sağlamak',
     ],
     choicesAr: [
@@ -10914,9 +10914,9 @@ const List<Question> questions = [
     qAr: 'ما الجيش الذي قمع حادثة 31 مارس (1909)؟',
     choicesEn: [
       'Hareket Ordusu (Selanik\'ten)',
-      'Balkan Ordusu',
-      'Hassa Ordusu',
-      'Yıldırım Ordusu',
+      'Balkan Ordusu birlikleri ve kolorduları',
+      'Hassa Ordusu birlikleri',
+      'Yıldırım Ordusu birlikleri',
     ],
     choicesAr: [
       'جيش الحركة (من سالونيك)',
@@ -10977,10 +10977,10 @@ const List<Question> questions = [
     qEn: 'Wilson İlkeleri\'nin (1918) Milli Mücadele\'ye etkisi nedir?',
     qAr: 'ما تأثير مبادئ ويلسون (1918) على الكفاح الوطني؟',
     choicesEn: [
-      'TBMM\'yi tanıdı',
-      'İzmir\'in işgalini engelledi',
+      'TBMM hükümetini resmen tanıdı ve manda yönetimini tamamen kaldırdı',
+      'İzmir işgalini tamamen engelledi',
       '\'Kendi kaderini tayin\' ilkesi umut verdi ancak uygulanmadı',
-      'Kapitülasyonları kaldırdı',
+      'Kapitülasyonları tek taraflı kaldırdı',
     ],
     choicesAr: [
       'اعترف بالبرلمان التركي الكبير',
@@ -10999,9 +10999,9 @@ const List<Question> questions = [
     qAr: 'ما هدف جمعية البونتوس، إحدى الجمعيات الضارة في فترة الكفاح الوطني؟',
     choicesEn: [
       'Trabzon\'da Rum devleti kurmak',
-      'İngiliz mandası kurmak',
-      'Ermenistan kurmak',
-      'Kürdistan kurmak',
+      'İngiliz mandası altında devlet kurmak',
+      'Bağımsız Ermenistan kurmak',
+      'Bağımsız Kürdistan kurmak',
     ],
     choicesAr: [
       'إنشاء دولة رومية في طرابزون',
@@ -11183,8 +11183,8 @@ const List<Question> questions = [
     choicesEn: [
       'Akdeniz Bölgesi',
       'Doğu Anadolu Bölgesi',
-      'Karadeniz Bölgesi',
-      'İç Anadolu Bölgesi',
+      'Karadeniz Bölgesinin kıyı kesimi',
+      'İç Anadolu Bölgesinin bozkırları',
     ],
     choicesAr: [
       'منطقة البحر المتوسط',
@@ -11329,10 +11329,10 @@ const List<Question> questions = [
     qEn: 'Karasal iklimin hâkim olduğu bölgeler hangileridir?',
     qAr: 'ما المناطق التي يسودها المناخ القاري؟',
     choicesEn: [
-      'Marmara ve Karadeniz',
-      'Ege ve Akdeniz',
+      'Marmara ve Karadeniz kıyıları',
+      'Ege ve Akdeniz kıyıları',
       'İç Anadolu ve Doğu Anadolu',
-      'Sadece Marmara',
+      'Sadece Marmara kıyıları',
     ],
     choicesAr: [
       'مرمرة والبحر الأسود',
@@ -11509,8 +11509,8 @@ const List<Question> questions = [
     choicesEn: [
       'Antalya Kaş',
       'Hatay Yayladağı',
-      'Mersin Anamur',
-      'Adana Karataş',
+      'Mersin ili Anamur ilçesi',
+      'Adana ili Karataş ilçesi',
     ],
     choicesAr: [
       'كاش في أنطاليا',
@@ -11555,9 +11555,9 @@ const List<Question> questions = [
     qEn: 'Türkiye hangi iklim kuşağında yer alır?',
     qAr: 'في أي نطاق مناخي تقع تركيا؟',
     choicesEn: [
-      'Ekvatoral kuşak',
-      'Kutup kuşağı',
-      'Tropikal kuşak',
+      'Ekvatoral iklim kuşağının kuzeyi',
+      'Kutup iklim kuşağı',
+      'Tropikal iklim kuşağı',
       'Orta kuşak ılıman iklim kuşağı',
     ],
     choicesAr: [
@@ -11694,9 +11694,9 @@ const List<Question> questions = [
     qAr: 'ما الأنهار التي تصب في البحر الأسود؟',
     choicesEn: [
       'Kızılırmak, Yeşilırmak, Sakarya',
-      'Gediz, Büyük Menderes',
-      'Asi, Göksu',
-      'Seyhan, Ceyhan',
+      'Gediz ve Büyük Menderes nehirleri',
+      'Asi ve Göksu nehirleri',
+      'Seyhan ve Ceyhan nehirleri',
     ],
     choicesAr: [
       'قزل إرماق ويشيل إرماق وسقاريا',
@@ -11790,8 +11790,8 @@ const List<Question> questions = [
     qAr: 'في أي محافظة يقع جبل أرجياس وما خاصيته؟',
     choicesEn: [
       'Bursa; kıvrım dağı',
-      'Erzurum; buzul dağı',
-      'Ağrı; aktif volkan',
+      'Erzurum; buzul dağı olarak bilinir',
+      'Ağrı; aktif volkan olarak bilinir',
       'Kayseri; sönmüş volkan',
     ],
     choicesAr: [
@@ -11896,8 +11896,8 @@ const List<Question> questions = [
     choicesEn: [
       'İç Anadolu Bölgesi',
       'Marmara Bölgesi',
-      'Karadeniz Bölgesi',
-      'Akdeniz Bölgesi',
+      'Karadeniz Bölgesinin yamaçları',
+      'Akdeniz Bölgesinin yamaçları',
     ],
     choicesAr: [
       'منطقة وسط الأناضول',
@@ -11989,9 +11989,9 @@ const List<Question> questions = [
     qEn: 'Türkiye\'nin fındık üretiminde dünya birincisi olmasını sağlayan bölge hangisidir?',
     qAr: 'ما المنطقة التي جعلت تركيا الأولى عالميًا في إنتاج البندق؟',
     choicesEn: [
-      'Marmara Bölgesi',
-      'Akdeniz Bölgesi',
-      'Ege Bölgesi',
+      'Marmara Bölgesinin kuzey kıyı kesimi',
+      'Akdeniz Bölgesinin kıyı kesimi',
+      'Ege Bölgesinin kıyı kesimi',
       'Karadeniz Bölgesi (Ordu-Giresun)',
     ],
     choicesAr: [
@@ -12182,9 +12182,9 @@ const List<Question> questions = [
     qEn: 'Büyük ünlü uyumu nedir?',
     qAr: 'ما الانسجام الصوتي الكبير؟',
     choicesEn: [
-      'Ünsüzlerin benzeşmesi',
-      'Hecelerin eşit olması',
-      'Eklerin hep aynı olması',
+      'Ünsüzlerin sözcük içinde sertleşerek birbirine benzeşmesi',
+      'Bütün hecelerin eşit uzunlukta olması',
+      'Eklerin her sözcükte hep aynı olması',
       'Sözcükteki ünlülerin kalınlık-incelik bakımından uyması',
     ],
     choicesAr: [
@@ -12298,7 +12298,7 @@ const List<Question> questions = [
     mod: 'turkce',
     qEn: '\'Su + y + u\' örneğindeki \'y\' harfinin görevi nedir?',
     qAr: 'ما وظيفة حرف \'y\' في \'su + y + u\'؟',
-    choicesEn: ['Yapım eki', 'Çekim eki', 'Kaynaştırma harfi', 'Asıl ünsüz'],
+    choicesEn: ['Yapım eki görevinde', 'Çekim eki görevinde', 'Kaynaştırma harfi', 'Asıl ünsüz harfi'],
     choicesAr: ['لاحقة اشتقاق', 'لاحقة تصريف', 'حرف وصل', 'صامت أصلي'],
     correct: 2,
     expEn: 'Kaynaştırma harfleri (y, ş, s, n) iki ünlünün yan yana gelmesini önler.',
@@ -12326,7 +12326,7 @@ const List<Question> questions = [
     qEn: '\'Affetmek\' kelimesindeki ses olayı nedir?',
     qAr: 'ما الظاهرة الصوتية في \'affetmek\'؟',
     choicesEn: [
-      'Ünlü düşmesi',
+      'Ünlü düşmesi olayı',
       'Ünsüz yumuşaması',
       'Ünsüz ikizleşmesi',
       'Ünsüz benzeşmesi',
@@ -12342,10 +12342,10 @@ const List<Question> questions = [
     qEn: 'Yapılarına göre sözcükler kaça ayrılır?',
     qAr: 'إلى كم قسم تُقسم الكلمات حسب بنيتها؟',
     choicesEn: [
-      'İkiye: basit, türemiş',
+      'İkiye: yalnızca basit ve türemiş',
       'Üçe: basit, türemiş, birleşik',
-      'Beşe',
-      'Dörde',
+      'Beşe ayrılır',
+      'Dörde ayrılır',
     ],
     choicesAr: [
       'قسمين: بسيطة ومشتقة',
@@ -12417,7 +12417,7 @@ const List<Question> questions = [
     mod: 'turkce',
     qEn: 'Zamirler kaça ayrılır?',
     qAr: 'إلى كم قسم تُقسم الضمائر؟',
-    choicesEn: ['Dörde: kişi, işaret, belgisiz, soru', 'İkiye', 'Üçe', 'Beşe'],
+    choicesEn: ['Dörde: kişi, işaret, belgisiz, soru', 'İkiye: yalnızca kişi ve işaret zamirleri', 'Üçe: kişi, işaret ve soru', 'Beşe: kişi, işaret, soru, belgisiz, dönüşlü'],
     choicesAr: ['أربعة: شخصية وإشارة ومبهم وسؤال', 'قسمين', 'ثلاثة', 'خمسة'],
     correct: 0,
     expEn: 'Zamirler: kişi, işaret, belgisiz ve soru zamirleri.',
@@ -12440,7 +12440,7 @@ const List<Question> questions = [
     qEn: 'Sıfatlar (ön adlar) kaça ayrılır?',
     qAr: 'إلى كم قسم تُقسم الصفات؟',
     choicesEn: [
-      'Üçe',
+      'Üçe: niteleme, belirtme ve soru sıfatları',
       'İkiye: niteleme ve belirtme sıfatları',
       'Beşe',
       'Dörde',
@@ -12458,7 +12458,7 @@ const List<Question> questions = [
     choicesEn: [
       'Niteleme sıfatı',
       'Soru sıfatı',
-      'İşaret sıfatı',
+      'İşaret sıfatı (gösterme sıfatı)',
       'Belgisiz sıfat',
     ],
     choicesAr: ['صفة واصفة', 'صفة سؤال', 'صفة إشارة', 'صفة مبهمة'],
@@ -12473,9 +12473,9 @@ const List<Question> questions = [
     qAr: 'ما أنواع الأحوال (الظروف)؟',
     choicesEn: [
       'Durum, zaman, yer-yön, soru, miktar',
-      'Yalnızca zaman',
-      'Kişi ve işaret',
-      'Soyut ve somut',
+      'Yalnızca zaman, yer-yön ve miktar zarfları',
+      'Kişi ve işaret zamirleri',
+      'Soyut ve somut adlar',
     ],
     choicesAr: [
       'الحال والزمان والمكان والسؤال والكمية',
@@ -12535,7 +12535,7 @@ const List<Question> questions = [
     mod: 'turkce',
     qEn: 'İsim-fiil (mastar) ekleri hangileridir?',
     qAr: 'ما لواحق اسم الفعل (المصدر)؟',
-    choicesEn: ['-ken, -alı', '-an, -ası', '-mek, -me, -iş', '-ıp, -arak'],
+    choicesEn: ['-ken, -alı ekleri', '-an, -ası ekleri', '-mek, -me, -iş', '-ıp, -arak'],
     choicesAr: ['-ken، -alı', '-an، -ası', '-mek، -me، -iş', '-ıp، -arak'],
     correct: 2,
     expEn: 'İsim-fiil ekleri: -mek, -me, -iş.',
@@ -12569,9 +12569,9 @@ const List<Question> questions = [
     qEn: 'Haber kipleri hangileridir?',
     qAr: 'ما أزمنة الخبر؟',
     choicesEn: [
-      'Yalnızca geçmiş ve gelecek',
-      'İstek, şart, emir',
-      'Gereklilik ve emir',
+      'Yalnızca görülen geçmiş zaman, gelecek zaman ve şimdiki zaman',
+      'İstek, şart ve emir kipleri',
+      'Gereklilik ve emir kipleri',
       'Şimdiki, geniş, görülen geçmiş, öğrenilen geçmiş, gelecek',
     ],
     choicesAr: [
@@ -12591,9 +12591,9 @@ const List<Question> questions = [
     qAr: 'ما أزمنة الرغبة؟',
     choicesEn: [
       'İstek, gereklilik, şart, emir',
-      'Yalnızca emir',
-      'Şimdiki, geniş',
-      'Geçmiş, gelecek',
+      'Yalnızca emir kipiyle kurulur',
+      'Şimdiki ve geniş zaman',
+      'Geçmiş ve gelecek zaman',
     ],
     choicesAr: [
       'الرجاء والوجوب والشرط والأمر',
@@ -12712,9 +12712,9 @@ const List<Question> questions = [
     qEn: '\'-de\' hâl eki ile bağlaç \'de\'nin yazımı nasıldır?',
     qAr: 'كيف تُكتب لاحقة الحال \'-de\' والرابط \'de\'؟',
     choicesEn: [
-      'İkisi de ayrı',
-      'Hâl eki ayrı, bağlaç bitişik',
-      'İkisi de bitişik',
+      'İkisi de her durumda ayrı yazılır ve okunur',
+      'Hâl eki ayrı, bağlaç bitişik yazılır',
+      'İkisi de her zaman bitişik',
       'Hâl eki bitişik, bağlaç ayrı yazılır',
     ],
     choicesAr: [
@@ -12820,8 +12820,8 @@ const List<Question> questions = [
         'أي علاقة معنوية تمثلها معاني كلمة \'yüz\': السباحة والرقم 100 والوجه؟',
     choicesEn: [
       'Sesteşlik (eş seslilik)',
-      'Eş anlamlılık',
-      'Mecaz anlam',
+      'Eş anlamlılık (anlamdaşlık)',
+      'Mecaz anlam (deyim aktarması)',
       'Karşıt anlamlılık',
     ],
     choicesAr: ['الاشتراك اللفظي', 'الترادف', 'المعنى المجازي', 'التضاد'],
@@ -12867,10 +12867,10 @@ const List<Question> questions = [
     qEn: 'Anlatım biçimleri hangileridir?',
     qAr: 'ما أساليب التعبير؟',
     choicesEn: [
-      'Yalnızca öyküleme',
+      'Yalnızca öyküleme, betimleme ve açıklama',
       'Öyküleme, betimleme, açıklama, tartışma',
-      'Soyut ve somut',
-      'Niteleme ve belirtme',
+      'Soyut ve somut anlatım',
+      'Niteleme ve belirtme sıfatları',
     ],
     choicesAr: [
       'السرد فقط',
@@ -12899,9 +12899,9 @@ const List<Question> questions = [
     qEn: 'Düşünceyi geliştirme yollarından \'tanık gösterme\' nedir?',
     qAr: 'ما \'الاستشهاد\' من طرق تطوير الفكرة؟',
     choicesEn: [
-      'Karşılaştırmak',
-      'Sayılarla açıklamak',
-      'Örnek vermek',
+      'Konuyu başka bir konuyla karşılaştırarak anlatmak',
+      'Konuyu sayılarla açıklamak',
+      'Konuya örnek vermek',
       'Konuyla ilgili ünlü birinin sözüne yer vermek',
     ],
     choicesAr: [
@@ -12941,10 +12941,10 @@ const List<Question> questions = [
     qEn: 'Neden-sonuç cümlesine örnek hangisidir?',
     qAr: 'أي الجمل التالية جملة سبب-نتيجة؟',
     choicesEn: [
-      'Yağmur yağıyor ve maç sürüyor.',
+      'Yağmur yağıyor ve maç hâlâ sürüyor.',
       'Yağmur yağdığı için maç ertelendi.',
-      'Maç çok heyecanlıydı.',
-      'Maç ne zaman bitecek?',
+      'Maç gerçekten çok heyecanlıydı.',
+      'Maç acaba ne zaman bitecek?',
     ],
     choicesAr: [
       'المطر يهطل والمباراة مستمرة.',
@@ -13543,10 +13543,10 @@ const List<Question> questions = [
     qEn: 'İki nokta (:) hangi durumda kullanılır?',
     qAr: 'متى تُستخدم النقطتان (:)؟',
     choicesEn: [
-      'Cümle sonunda',
-      'Soru cümlelerinde',
+      'Her cümlenin en sonunda mutlaka kullanılır',
+      'Yalnızca soru cümlelerinde',
       'Açıklama yapmadan veya örnek vermeden önce',
-      'Özel adlardan önce',
+      'Özel adlardan hemen önce',
     ],
     choicesAr: [
       'في نهاية الجملة',
@@ -13564,10 +13564,10 @@ const List<Question> questions = [
     qEn: 'Virgül (,) hangi durumda kullanılır?',
     qAr: 'متى تُستخدم الفاصلة (,)؟',
     choicesEn: [
-      'Cümle sonunda',
-      'Kısaltmalarda',
+      'Her cümlenin en sonunda mutlaka kullanılır',
+      'Kısaltmaların içinde',
       'Sıralı sözcük ve sözcük grupları arasında',
-      'Soru cümlelerinde',
+      'Yalnızca soru cümlelerinde',
     ],
     choicesAr: [
       'في نهاية الجملة',
@@ -13638,9 +13638,9 @@ const List<Question> questions = [
     qEn: 'Kurum ve kuruluş adlarının yazımı nasıldır?',
     qAr: 'كيف تُكتب أسماء المؤسسات والمنظمات؟',
     choicesEn: [
-      'Yalnızca ilk harf büyük',
-      'Tırnak içinde yazılır',
-      'Küçük harfle başlar',
+      'Yalnızca ilk harfi büyük yazılır',
+      'Her zaman tırnak içinde yazılır',
+      'Her kelimesi küçük harfle başlar',
       'Her kelimesi büyük harfle başlar',
     ],
     choicesAr: [
@@ -13909,10 +13909,10 @@ const List<Question> questions = [
     qEn: 'Aşağıdakilerden hangisi isim cümlesidir?',
     qAr: 'أي الجمل التالية اسمية؟',
     choicesEn: [
-      'Çocuk koşuyor.',
-      'Kitabı okudu.',
+      'Çocuk bahçede koşuyor.',
+      'Kitabı dün okudu.',
       'Hava bugün çok güzel.',
-      'Kapı açıldı.',
+      'Kapı birden açıldı.',
     ],
     choicesAr: [
       'الطفل يركض.',
@@ -13980,9 +13980,9 @@ const List<Question> questions = [
     qAr: 'ما لاحقة \'ev-im\' في عبارة \'بيتي\'؟',
     choicesEn: [
       'İyelik eki (1. tekil kişi)',
-      'Ayrılma hâli',
-      'Yönelme hâli',
-      'Çoğul eki',
+      'Ayrılma hâli eki (-den / -dan)',
+      'Yönelme hâli eki (-e / -a)',
+      'Çoğul eki (-ler / -lar)',
     ],
     choicesAr: [
       'لاحقة الملكية (المتكلم المفرد)',
@@ -14200,8 +14200,8 @@ const List<Question> questions = [
     qEn: '\'Biri kapıyı çaldı.\' cümlesinde \'biri\' sözcüğünün türü nedir?',
     qAr: 'ما نوع كلمة \'biri\' في جملة \'طرق أحدٌ الباب\'؟',
     choicesEn: [
-      'İşaret zamiri',
-      'Kişi zamiri',
+      'İşaret zamiri (gösterme)',
+      'Kişi zamiri (şahıs)',
       'Soru zamiri',
       'Belgisiz zamir',
     ],
@@ -14248,9 +14248,9 @@ const List<Question> questions = [
     qEn: '\'Birkaç öğrenci\' ifadesinde \'birkaç\' sözcüğünün türü nedir?',
     qAr: 'ما نوع كلمة \'birkaç\' في عبارة \'عدة طلاب\'؟',
     choicesEn: [
-      'İşaret sıfatı',
+      'İşaret sıfatı (gösterme)',
       'Soru sıfatı',
-      'Sayı sıfatı',
+      'Sayı sıfatı (asıl sayı)',
       'Belgisiz sıfat',
     ],
     choicesAr: ['صفة إشارة', 'صفة سؤال', 'صفة عدد', 'صفة مبهمة'],
@@ -14264,10 +14264,10 @@ const List<Question> questions = [
     qEn: 'Anadolu\'da yazılı devirler hangi gelişmeyle başlamıştır?',
     qAr: 'بأي تطور بدأت العصور المكتوبة في الأناضول؟',
     choicesEn: [
-      'Roma hakimiyeti',
+      'Roma İmparatorluğu hakimiyetinin Anadolu\'da tam kurulması',
       'Asur ticaret kolonilerinin kurulması (Kültepe tabletleri)',
-      'Hititlerin Anadolu\'ya gelişi',
-      'Friglerin yazıyı bulması',
+      'Hititlerin Anadolu topraklarına gelişi',
+      'Friglerin yazıyı bulup kullanması',
     ],
     choicesAr: [
       'الهيمنة الرومانية',
@@ -14296,9 +14296,9 @@ const List<Question> questions = [
     qEn: 'Hititler ile Mısırlılar arasında yapılan ve tarihin bilinen ilk yazılı antlaşması hangisidir?',
     qAr: 'ما أول معاهدة مكتوبة معروفة في التاريخ بين الحيثيين والمصريين؟',
     choicesEn: [
-      'Lozan Antlaşması',
-      'Balta Limanı',
-      'Ayasofya Antlaşması',
+      'Lozan Antlaşması (1923 tarihli)',
+      'Balta Limanı Ticaret Antlaşması',
+      'Ayasofya Antlaşması (537)',
       'Kadeş Antlaşması (MÖ 1280)',
     ],
     choicesAr: [
@@ -15235,9 +15235,9 @@ const List<Question> questions = [
     qAr: 'ما الأساس في الاستملاك؟',
     choicesEn: [
       'Kamu yararı ve gerçek karşılığın peşin ödenmesi',
-      'Malikin rızası',
-      'Halk oylaması',
-      'Bakanlık onayı',
+      'Yalnızca taşınmaz sahibinin yazılı rızası olması',
+      'Yörede yapılan halk oylaması',
+      'İlgili bakanlığın onayı',
     ],
     choicesAr: [
       'المصلحة العامة ودفع القيمة الحقيقية مقدمًا',
@@ -15539,8 +15539,8 @@ const List<Question> questions = [
     qEn: 'Türkiye\'de kar örtüsünün yerde kalma süresinin en uzun olduğu bölge hangisidir?',
     qAr: 'في أي منطقة تبقى الثلوج على الأرض أطول مدة في تركيا؟',
     choicesEn: [
-      'İç Anadolu Bölgesi',
-      'Marmara Bölgesi',
+      'İç Anadolu Bölgesinin yüksek kesimleri',
+      'Marmara Bölgesinin kuzey kesimleri',
       'Doğu Anadolu Bölgesi',
       'Karadeniz Bölgesi',
     ],
@@ -15560,10 +15560,10 @@ const List<Question> questions = [
     qEn: 'Türkiye\'de güneşlenme süresinin en uzun olduğu bölge hangisidir?',
     qAr: 'في أي منطقة أطول مدة سطوع شمس في تركيا؟',
     choicesEn: [
-      'Doğu Anadolu Bölgesi',
+      'Doğu Anadolu Bölgesinin yüksek kesimleri',
       'Güneydoğu Anadolu Bölgesi',
       'Karadeniz Bölgesi',
-      'Marmara Bölgesi',
+      'Marmara Bölgesinin güney kesimleri',
     ],
     choicesAr: [
       'منطقة شرق الأناضول',
@@ -15593,9 +15593,9 @@ const List<Question> questions = [
     qEn: 'Yükselti arttıkça sıcaklığın düşmesinin nedeni nedir?',
     qAr: 'ما سبب انخفاض الحرارة مع زيادة الارتفاع؟',
     choicesEn: [
-      'Basıncın artması',
-      'Güneşe yakınlaşılması',
-      'Rüzgâr hızının artması',
+      'Yükseldikçe hava basıncının belirgin biçimde artması',
+      'Güneşe biraz daha yakınlaşılması',
+      'Rüzgâr hızının yükseltiyle artması',
       'Atmosferin yerden yansıyan ışınlarla ısınması',
     ],
     choicesAr: [
@@ -15668,10 +15668,10 @@ const List<Question> questions = [
     qEn: 'Türkiye\'de buzulların görüldüğü dağlar hangileridir?',
     qAr: 'في أي جبال توجد الأنهار الجليدية في تركيا؟',
     choicesEn: [
-      'Bozdağ ve Aydın',
+      'Bozdağ, Aydın, Emirdağ ve Sultan dağları',
       'Ağrı, Kaçkar ve Cilo-Sat dağları',
-      'Emirdağ ve Sultan',
-      'Yıldız ve Istranca',
+      'Emirdağ ve Sultan dağları',
+      'Yıldız ve Istranca dağları',
     ],
     choicesAr: [
       'بوزداغ وأيدين',
@@ -15785,9 +15785,9 @@ const List<Question> questions = [
     qEn: 'Koyun yetiştiriciliğinin en yoğun olduğu bölge hangisidir?',
     qAr: 'في أي منطقة يتركز تربية الأغنام أكثر؟',
     choicesEn: [
-      'Karadeniz Bölgesi',
+      'Karadeniz Bölgesinin iç kesimleri',
       'İç Anadolu Bölgesi',
-      'Akdeniz Bölgesi',
+      'Akdeniz Bölgesinin Toros kesimi',
       'Marmara Bölgesi',
     ],
     choicesAr: [
@@ -15907,9 +15907,9 @@ const List<Question> questions = [
     qEn: 'Türkiye\'nin en zengin linyit yatağı hangisidir?',
     qAr: 'ما أغنى حقل لغنيت في تركيا؟',
     choicesEn: [
-      'Beypazarı (Ankara)',
-      'Soma (Manisa)',
-      'Tunçbilek (Kütahya)',
+      'Beypazarı linyit yatağı (Ankara)',
+      'Soma linyit yatağı (Manisa)',
+      'Tunçbilek linyit yatağı (Kütahya)',
       'Afşin-Elbistan (Kahramanmaraş)',
     ],
     choicesAr: [
@@ -15984,8 +15984,8 @@ const List<Question> questions = [
     qAr: 'ما المنطقة الأكثر جذبًا للسياح في تركيا؟',
     choicesEn: [
       'Akdeniz Bölgesi (Antalya)',
-      'Doğu Anadolu Bölgesi',
-      'İç Anadolu Bölgesi',
+      'Doğu Anadolu Bölgesinin kuzeyi',
+      'İç Anadolu Bölgesinin çevresi',
       'Karadeniz Bölgesi',
     ],
     choicesAr: [
@@ -16122,10 +16122,10 @@ const List<Question> questions = [
     qEn: 'Karstik arazide oluşan çanak biçimli çöküntülere ne denir?',
     qAr: 'ما اسم التجاويف على شكل أوانٍ المتكونة في التضاريس الكارستية؟',
     choicesEn: [
-      'Delta ve haliç',
-      'Falez ve koy',
+      'Delta, haliç, falez, koy ve körfez',
+      'Falez, koy ve körfez',
       'Obruk, dolin, uvala ve polye',
-      'Vadi ve kanyon',
+      'Vadi, kanyon ve boğaz',
     ],
     choicesAr: [
       'الدلتا والخليج',
@@ -16220,10 +16220,10 @@ const List<Question> questions = [
     qEn: 'Karadeniz\'de dağların kıyıya paralel uzanmasının ulaşım üzerindeki etkisi nedir?',
     qAr: 'ما تأثير امتداد جبال البحر الأسود موازية للساحل على المواصلات؟',
     choicesEn: [
-      'Doğal limanları artırır',
-      'Kıyıyı girintili yapar',
+      'Kıyıda doğal limanların sayısını belirgin biçimde artırır',
+      'Kıyı çizgisini girintili çıkıntılı yapar',
       'Kıyı ile iç kesimler arasında ulaşımı zorlaştırır',
-      'Demiryolunu kolaylaştırır',
+      'Demiryolu yapımını kolaylaştırır',
     ],
     choicesAr: [
       'يكثر الموانئ الطبيعية',
@@ -16315,10 +16315,10 @@ const List<Question> questions = [
     qEn: 'TBMM Başkanı\'nın görev süresi içinde uyması gereken kural nedir?',
     qAr: 'ما القاعدة التي يجب على رئيس البرلمان التركي الالتزام بها خلال ولايته؟',
     choicesEn: [
-      'Bakanlık yapabilir',
-      'Seçim kampanyası yürütebilir',
+      'Bakanlık görevi yapabilir ve Meclis komisyonlarına katılabilir',
+      'Seçim kampanyası yürütebilir ve miting düzenleyebilir',
       'Partisinin Meclis içi ve dışı faaliyetlerine katılamaz',
-      'Parti genel başkanlığına devam edebilir',
+      'Parti genel başkanlığı görevine devam edebilir',
     ],
     choicesAr: [
       'يمكنه أن يكون وزيرًا',
@@ -16358,9 +16358,9 @@ const List<Question> questions = [
     qAr: 'من يتنافس في الجولة الثانية من انتخابات رئاسة الجمهورية؟',
     choicesEn: [
       'İlk turda en çok oy alan iki aday',
-      'Yalnızca partili adaylar',
+      'Yalnızca siyasi parti üyesi adaylar',
       'TBMM\'nin gösterdiği adaylar',
-      'Tüm adaylar',
+      'İlk turda yarışan tüm adaylar',
     ],
     choicesAr: [
       'المرشحان الحاصلان على أكثر الأصوات في الجولة الأولى',
@@ -16499,10 +16499,10 @@ const List<Question> questions = [
     qEn: 'Görülmekte olan bir dava hakkında TBMM\'de görüşme yapılabilir mi?',
     qAr: 'هل يمكن مناقشة قضية منظورة أمام القضاء في البرلمان التركي الكبير؟',
     choicesEn: [
-      'Yalnızca bakan onayıyla',
-      'Yalnızca ceza davalarında',
+      'Yalnızca ilgili bakanın yazılı onayı alındığında yapılabilir',
+      'Yalnızca ceza davalarında görüşme yapılabilir',
       'Hayır, yasama meclisinde soru sorulamaz ve görüşme yapılamaz',
-      'Evet, her zaman yapılabilir',
+      'Evet, her zaman ve her konuda yapılabilir',
     ],
     choicesAr: [
       'بموافقة الوزير فقط',
@@ -16545,9 +16545,9 @@ const List<Question> questions = [
     qAr: 'هل الإدارة ملزمة بتعويض الأضرار الناشئة عن أعمالها وإجراءاتها؟',
     choicesEn: [
       'Evet, madde 125\'e göre ödemekle yükümlüdür',
-      'Hayır, hiçbir zaman ödemez',
-      'Yalnızca kasıt varsa',
-      'Yalnızca mahkeme izniyle',
+      'Hayır, hiçbir durumda ve hiçbir zaman ödemez',
+      'Yalnızca ağır kasıt varsa öder',
+      'Yalnızca mahkeme izni alınırsa öder',
     ],
     choicesAr: [
       'نعم، ملزمة وفق المادة 125',
@@ -16598,9 +16598,9 @@ const List<Question> questions = [
     qEn: 'Anayasa Mahkemesi kararlarının niteliği nedir?',
     qAr: 'ما طبيعة قرارات المحكمة الدستورية؟',
     choicesEn: [
-      'Yalnızca davacıyı bağlar',
-      'TBMM onayı gerekir',
-      'Tavsiye niteliğindedir',
+      'Yalnızca davacı tarafı bağlar, diğer organları bağlamaz',
+      'Kararın geçerli olması için TBMM onayı gerekir',
+      'Tavsiye niteliğinde bir görüş sayılır',
       'Kesindir; yasama, yürütme ve yargı organlarını bağlar',
     ],
     choicesAr: [
@@ -16619,9 +16619,9 @@ const List<Question> questions = [
     qEn: 'Anayasa Mahkemesi\'nde iptal davası açma hakkı kime aittir?',
     qAr: 'من يملك حق رفع دعوى الإلغاء في المحكمة الدستورية؟',
     choicesEn: [
-      'Yalnızca barolar',
-      'Yalnızca Yargıtay',
-      'Her vatandaş',
+      'Yalnızca barolar, avukatlar, Yargıtay, Danıştay ve Sayıştay tarafından birlikte açılabilir',
+      'Yalnızca Yargıtay ve Danıştay',
+      'Her vatandaş tek başına',
       'Cumhurbaşkanı, en fazla üyeye sahip iki siyasi parti grubu ve üye tamsayısının beşte biri',
     ],
     choicesAr: [
@@ -16703,10 +16703,10 @@ const List<Question> questions = [
     qEn: 'Mahalli idarelerin türleri hangileridir?',
     qAr: 'ما أنواع الإدارات المحلية؟',
     choicesEn: [
-      'Yalnızca belediye',
-      'Kalkınma ajansları',
+      'Yalnızca belediye ve büyükşehir belediyesi',
+      'Kalkınma ajansları ve bölge idareleri',
       'İl özel idaresi, belediye ve köy',
-      'Yalnızca valilik',
+      'Yalnızca valilik ve kaymakamlık',
     ],
     choicesAr: [
       'البلدية فقط',
@@ -16907,10 +16907,10 @@ const List<Question> questions = [
     qEn: 'Cumhurbaşkanlığı kararnamesi çıkarılabilmesinin anayasal sınırı nedir?',
     qAr: 'ما الحد الدستوري لإصدار مراسيم رئاسة الجمهورية؟',
     choicesEn: [
-      'Yalnızca bütçede çıkarılabilir',
-      'TBMM onayı zorunludur',
+      'Yalnızca bütçe konularında ve mali konularda rahatça ve sınırsızca çıkarılabilir',
+      'TBMM onayı zorunludur, aksi hâlde geçersizdir',
       'Temel haklar ve kanunla açıkça düzenlenen konularda CBK çıkarılamaz',
-      'Her konuda çıkarılabilir',
+      'Her konuda sınırsız biçimde çıkarılabilir',
     ],
     choicesAr: [
       'في الموازنة فقط',
@@ -16950,9 +16950,9 @@ const List<Question> questions = [
     qAr: 'كم مدة ولاية الوزراء؟',
     choicesEn: [
       'Cumhurbaşkanının görev süresiyle sınırlıdır (görevden alınabilirler)',
-      'Beş yıl garantilidir',
-      'TBMM güvenoyu iledir',
-      'Ömür boyudur',
+      'Beş yıl boyunca hiçbir koşulda ve hiçbir makamca görevden alınamazlar',
+      'TBMM güvenoyu ile belirlenir',
+      'Ömür boyu devam eder',
     ],
     choicesAr: [
       'محددة بمدة ولاية رئيس الجمهورية (ويمكن إعفاؤهم)',
@@ -17005,8 +17005,8 @@ const List<Question> questions = [
     choicesEn: [
       'Yargıtay\'a gidilebilir',
       'Başka bir mercie başvurulamaz',
-      'AYM\'ye gidilebilir',
-      'Danıştay\'a gidilebilir',
+      'Anayasa Mahkemesine gidilebilir',
+      'Danıştay yoluna başvurulabilir',
     ],
     choicesAr: [
       'يمكن اللجوء لمحكمة التمييز',
@@ -17025,9 +17025,9 @@ const List<Question> questions = [
     qAr: 'على أي أساس تُقدم المساعدة الحكومية للأحزاب السياسية؟',
     choicesEn: [
       'Hakça ve mali güçlerine göre değil, hakça (adil biçimde)',
-      'Yalnızca muhalefete',
-      'Devlet yardımı yasaktır',
-      'Yalnızca iktidar partisine',
+      'Yalnızca muhalefet partilerine ve bağımsız adaylara yapılır',
+      'Devlet yardımı hiçbir biçimde yasaktır',
+      'Yalnızca iktidar partisine ve ortaklarına',
     ],
     choicesAr: [
       'بالعدل (بشكل منصف)',
@@ -17066,9 +17066,9 @@ const List<Question> questions = [
     qEn: 'Türkçedeki her hecede bulunması gereken öge nedir?',
     qAr: 'ما العنصر الواجب وجوده في كل مقطع تركي؟',
     choicesEn: [
-      'Bir ünsüz',
-      'Kaynaştırma harfi',
-      'İki ünsüz',
+      'Bir ünsüz harf',
+      'Bir kaynaştırma harfi',
+      'İki ünsüz harf',
       'Bir ünlü (sesli harf)',
     ],
     choicesAr: ['حرف صامت', 'حرف وصل', 'حرفان صامتان', 'حرف صوتي واحد'],
@@ -17104,10 +17104,10 @@ const List<Question> questions = [
     qEn: 'Küçük ünlü uyumu neye dayanır?',
     qAr: 'على ماذا يقوم الانسجام الصوتي الصغير؟',
     choicesEn: [
-      'Ünsüzlerin sertliğine',
-      'Hecelerin sayısına',
+      'Ünsüzlerin sert veya yumuşak oluşuna',
+      'Sözcükteki hecelerin sayısına',
       'Ünlülerin düz-yuvarlak oluşuna',
-      'Ünlülerin uzunluğuna',
+      'Ünlülerin uzun ya da kısa oluşuna',
     ],
     choicesAr: [
       'شدة الصوامت',
@@ -17179,10 +17179,10 @@ const List<Question> questions = [
     qEn: 'Yapım eklerinin özelliği nedir?',
     qAr: 'ما خاصية لواحق الاشتقاق؟',
     choicesEn: [
-      'Yalnızca zaman bildirir',
-      'Yalnızca çoğul yapar',
+      'Yalnızca zaman ve kip bildirir',
+      'Yalnızca çoğul yapar ve kelimenin anlamını hiç değiştirmez',
       'Kelimenin anlamını değiştirir veya yeni kelime türetir',
-      'Anlamı değiştirmez',
+      'Anlamı hiçbir zaman değiştirmez',
     ],
     choicesAr: [
       'تدل على الزمان فقط',
@@ -17200,9 +17200,9 @@ const List<Question> questions = [
     qEn: 'Çekim eklerinin özelliği nedir?',
     qAr: 'ما خاصية لواحق التصريف؟',
     choicesEn: [
-      'Kelimeyi fiil yapar',
-      'Kelimeyi isim yapar',
-      'Yeni kelime türetir',
+      'Kelimeyi fiil yapar, anlamını değiştirmez',
+      'Kelimeyi isim yapar, anlamını değiştirmez',
+      'Yeni kelime türetir ve anlamını tamamen değiştirir',
       'Kelimenin anlamını değiştirmeden görevini belirler',
     ],
     choicesAr: [
@@ -17249,9 +17249,9 @@ const List<Question> questions = [
     qAr: 'كيف تُرتب لواحق الملكية حسب الأشخاص؟',
     choicesEn: [
       '-(ı)m, -(ı)n, -(s)ı, -(ı)mız, -(ı)nız, -ları',
-      '-ki, -ken, -ıp',
-      '-miş, -di, -r',
-      '-lar, -de, -den, -e',
+      '-ki, -ken, -ıp, -arak, -madan, -maksızın ekleri',
+      '-miş, -di, -r kipleri',
+      '-lar, -de, -den, -e ekleri',
     ],
     choicesAr: [
       '-(ı)m، -(ı)n، -(s)ı، -(ı)mız، -(ı)nız، -ları',
@@ -17268,7 +17268,7 @@ const List<Question> questions = [
     mod: 'turkce',
     qEn: '\'Evin\' kelimesindeki \'-in\' eki hangi görevdedir?',
     qAr: 'ما وظيفة اللاحقة \'-in\' في كلمة \'evin\'؟',
-    choicesEn: ['Tamlayan eki', 'Çoğul eki', 'Yapım eki', 'İyelik eki'],
+    choicesEn: ['Tamlayan eki', 'Çoğul eki (-ler)', 'Yapım eki (türetme)', 'İyelik eki'],
     choicesAr: ['لاحقة المضاف', 'لاحقة جمع', 'لاحقة اشتقاق', 'لاحقة ملكية'],
     correct: 0,
     expEn: '\'Evin kapısı\' tamlamasında \'-in\' tamlayan ekidir.',
@@ -17313,7 +17313,7 @@ const List<Question> questions = [
     mod: 'turkce',
     qEn: '\'Her gün erken kalkmalısın.\' cümlesindeki \'kalkmalısın\' hangi kiptedir?',
     qAr: 'في أي صيغة \'kalkmalısın\' في جملة \'عليك الاستيقاظ مبكرًا كل يوم\'؟',
-    choicesEn: ['Şart kipi', 'Emir kipi', 'İstek kipi', 'Gereklilik kipi'],
+    choicesEn: ['Şart kipi (-se / -sa)', 'Emir kipi (-sin)', 'İstek kipi (-e)', 'Gereklilik kipi'],
     choicesAr: ['صيغة الشرط', 'صيغة الأمر', 'صيغة الرجاء', 'صيغة الوجوب'],
     correct: 3,
     expEn: '\'Kalkmalısın\' gereklilik kipidir; -meli/-malı gereklilik eki almıştır.',
@@ -17582,10 +17582,10 @@ const List<Question> questions = [
     qEn: 'Soru eki \'mi\' büyük ünlü uyumuna göre kaç biçimde yazılır?',
     qAr: 'كم شكلاً تُكتب لاحقة السؤال \'mi\' وفق الانسجام الكبير؟',
     choicesEn: [
-      'Tek biçimde: mi',
-      'Üç biçimde: mi, mı, mu',
+      'Yalnızca tek biçimde yazılır: mi',
+      'Yalnızca üç biçimde: mi, mı, mu',
       'Dört biçimde: mi, mı, mu, mü',
-      'İki biçimde: mi, mı',
+      'Yalnızca iki biçimde: mi, mı',
     ],
     choicesAr: [
       'شكل واحد: mi',
@@ -17604,10 +17604,10 @@ const List<Question> questions = [
     qEn: 'Kısaltmalara gelen ekler nasıl yazılır?',
     qAr: 'كيف تُكتب اللواحق الملحقة بالاختصارات؟',
     choicesEn: [
-      'Bitişik yazılır',
+      'Sözcükle her durumda bitişik yazılır',
       'Kesme işaretiyle ayrılır: TDK\'nin',
-      'Ayrı yazılır',
-      'Kısa çizgiyle yazılır',
+      'Her zaman ayrı yazılır',
+      'Kısa çizgiyle ayrı yazılır',
     ],
     choicesAr: [
       'تُكتب ملتصقة',
@@ -17636,10 +17636,10 @@ const List<Question> questions = [
     qEn: 'Tarih yazımında özel gün bildiren tarihler nasıl yazılır?',
     qAr: 'كيف تُكتب التواريخ الدالة على مناسبات خاصة؟',
     choicesEn: [
-      'Küçük harfle başlar',
+      'Her zaman küçük harfle başlar ve yazılır',
       'Büyük harfle başlar: 29 Ekim 1923',
-      'Sayıyla yazılamaz',
-      'Tırnak içinde yazılır',
+      'Sayıyla hiç yazılamaz',
+      'Her zaman tırnak içinde yazılır',
     ],
     choicesAr: [
       'تبدأ بحرف صغير',
@@ -17657,9 +17657,9 @@ const List<Question> questions = [
     qEn: '\'Birleşmiş Milletler\' ifadesinin yazımı nasıldır?',
     qAr: 'كيف تُكتب عبارة \'الأمم المتحدة\' (Birleşmiş Milletler)؟',
     choicesEn: [
-      'Tırnak içinde yazılır',
-      'Küçük harfle başlar',
-      'Kısaltma olarak yazılır',
+      'Her zaman tırnak içinde yazılır',
+      'Her kelimesi küçük harfle başlar',
+      'Yalnızca kısaltma olarak yazılır',
       'Her kelimesi büyük harfle başlar',
     ],
     choicesAr: [
@@ -17765,8 +17765,8 @@ const List<Question> questions = [
     qEn: 'Yabancı kökenli \'kalem, kitap\' gibi kelimelerde büyük ünlü uyumu aranmaz; bu durumun nedeni nedir?',
     qAr: 'لا يُبحث عن الانسجام الكبير في كلمات دخيلة مثل \'kalem، kitap\'؛ ما السبب؟',
     choicesEn: [
-      'Kısa kelime olmaları',
-      'Uzun kelime olmaları',
+      'Çok kısa kelime olmaları',
+      'Çok uzun kelime olmaları',
       'Tek heceli olmaları',
       'Alıntı kelime olmaları',
     ],
