@@ -134,6 +134,30 @@ Offset? midRow(WidgetTester t) {
   return best;
 }
 
+// The middle row's label as well as its position, because the label is what the
+// arrival check below has to look for afterwards. A tap that opens a detail page
+// takes that row off the screen. A tap that only scrolled the list leaves the row
+// where it was, and the frame that follows is the list wearing a detail's name -
+// which is how this app produced six rows for five surfaces on pad, with the
+// practice list photographed twice under two ids and no detail screen at all.
+({Offset at, String text})? midRowWithText(WidgetTester t) {
+  final size = t.view.physicalSize / t.view.devicePixelRatio;
+  ({Offset at, String text})? best;
+  var bestD = 1e9;
+  for (final e in find.byType(Text).evaluate()) {
+    final w = e.widget as Text;
+    final s = (w.data ?? '').trim();
+    if (s.length < 4) continue;
+    try {
+      final c = t.getCenter(find.byElementPredicate((x) => x == e));
+      if (c.dy < size.height * 0.22 || c.dy > size.height * 0.85) continue;
+      final d = (c.dy - size.height * 0.5).abs();
+      if (d < bestD) { bestD = d; best = (at: c, text: s); }
+    } catch (_) {}
+  }
+  return best;
+}
+
 // A row of the app's own list, in the app's own words. Used for the tiles whose
 // label is the only stable thing about them across languages.
 Offset? labelTap(WidgetTester t, List<String> labels) {
@@ -364,12 +388,35 @@ void main() {
       }
     }
     if (n < 9) {
-      final row = midRow(t);
+      final row = midRowWithText(t);
       if (row != null) {
         debugPrint('STEP row');
-        await t.tapAt(row);
+        final sigBefore = pageSig(t);
+        final navBefore = navTargets(t).length;
+        await t.tapAt(row.at);
         await pumpFor(t, 2500);
-        await shotScreen('detail');
+        // A step that taps must prove it arrived before it names a frame. The
+        // pixels cannot do this: a scrolled list is a genuinely different image
+        // and different text from the top of the same list, so no hash rule and
+        // no text signature can tell it from a screen the walker navigated to.
+        // Only the navigation can say whether the navigation happened.
+        // The check errs towards a gap, never towards a frame: a detail page that
+        // repeats the tapped row's own words as its title reads as "did not
+        // arrive", and the set loses an optional frame rather than gaining one
+        // with a false name.
+        final sigAfter = pageSig(t);
+        final leftShell = navBefore > 0 && navTargets(t).isEmpty;
+        final rowStillThere = sigAfter.contains(row.text);
+        final arrived = leftShell || (!rowStillThere && sigAfter != sigBefore);
+        if (!arrived) {
+          debugPrint('GAP detail: the tap left the shell=$leftShell and the tapped '
+              'row is still on screen=$rowStillThere; no frame is named detail');
+          manifestLines.add('- detail#0 not-applicable:no-arrival');
+          File('$dirPath/manifest.txt')
+              .writeAsStringSync('${manifestLines.join('\n')}\n');
+        } else {
+          await shotScreen('detail');
+        }
       }
     }
 
