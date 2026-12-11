@@ -134,30 +134,6 @@ Offset? midRow(WidgetTester t) {
   return best;
 }
 
-// The middle row's label as well as its position, because the label is what the
-// arrival check below has to look for afterwards. A tap that opens a detail page
-// takes that row off the screen. A tap that only scrolled the list leaves the row
-// where it was, and the frame that follows is the list wearing a detail's name -
-// which is how this app produced six rows for five surfaces on pad, with the
-// practice list photographed twice under two ids and no detail screen at all.
-({Offset at, String text})? midRowWithText(WidgetTester t) {
-  final size = t.view.physicalSize / t.view.devicePixelRatio;
-  ({Offset at, String text})? best;
-  var bestD = 1e9;
-  for (final e in find.byType(Text).evaluate()) {
-    final w = e.widget as Text;
-    final s = (w.data ?? '').trim();
-    if (s.length < 4) continue;
-    try {
-      final c = t.getCenter(find.byElementPredicate((x) => x == e));
-      if (c.dy < size.height * 0.22 || c.dy > size.height * 0.85) continue;
-      final d = (c.dy - size.height * 0.5).abs();
-      if (d < bestD) { bestD = d; best = (at: c, text: s); }
-    } catch (_) {}
-  }
-  return best;
-}
-
 // A row of the app's own list, in the app's own words. Used for the tiles whose
 // label is the only stable thing about them across languages.
 Offset? labelTap(WidgetTester t, List<String> labels) {
@@ -197,6 +173,23 @@ Offset? firstUnlockedRow(WidgetTester t) {
     } catch (_) {}
   }
   return best;
+}
+
+// Whether a route is stacked on top of the shell. This is the only arrival signal
+// a scroll cannot fake. Two other signals were tried here and both were wrong in
+// opposite directions on this app: "the screen changed" is satisfied by a scroll,
+// and "the tapped row is gone" is satisfied when the scroll moves that row out of
+// view - which is how pad kept a frame of the practice list under the name detail -
+// while a real detail page that repeats the row's words as its title reads as no
+// arrival at all. A detail page is a pushed route, so the navigator is asked.
+bool canPopRoute(WidgetTester t) {
+  final f = find.byType(Navigator);
+  if (f.evaluate().isEmpty) return false;
+  try {
+    return t.state<NavigatorState>(f.first).canPop();
+  } catch (_) {
+    return false;
+  }
 }
 
 void main() {
@@ -388,29 +381,24 @@ void main() {
       }
     }
     if (n < 9) {
-      final row = midRowWithText(t);
+      // A real list row first: midRow() takes whatever text sits in the middle of
+      // the screen, which on this app can be a filter chip or a header, and a tap
+      // there opens nothing.
+      final row = firstUnlockedRow(t) ?? midRow(t);
       if (row != null) {
         debugPrint('STEP row');
-        final sigBefore = pageSig(t);
-        final navBefore = navTargets(t).length;
-        await t.tapAt(row.at);
+        final popBefore = canPopRoute(t);
+        await t.tapAt(row);
         await pumpFor(t, 2500);
-        // A step that taps must prove it arrived before it names a frame. The
-        // pixels cannot do this: a scrolled list is a genuinely different image
-        // and different text from the top of the same list, so no hash rule and
-        // no text signature can tell it from a screen the walker navigated to.
-        // Only the navigation can say whether the navigation happened.
-        // The check errs towards a gap, never towards a frame: a detail page that
-        // repeats the tapped row's own words as its title reads as "did not
-        // arrive", and the set loses an optional frame rather than gaining one
-        // with a false name.
-        final sigAfter = pageSig(t);
-        final leftShell = navBefore > 0 && navTargets(t).isEmpty;
-        final rowStillThere = sigAfter.contains(row.text);
-        final arrived = leftShell || (!rowStillThere && sigAfter != sigBefore);
+        // A step that taps must prove it arrived before it names a frame, and a
+        // pushed route is the proof. The pixels cannot do it: the practice list
+        // scrolled down is a genuinely different image and different text from the
+        // top of the same list, so no hash rule and no text signature can tell it
+        // from a screen the walker navigated to.
+        final arrived = !popBefore && canPopRoute(t);
         if (!arrived) {
-          debugPrint('GAP detail: the tap left the shell=$leftShell and the tapped '
-              'row is still on screen=$rowStillThere; no frame is named detail');
+          debugPrint('GAP detail: the tap pushed no route (canPop before=$popBefore, '
+              'after=${canPopRoute(t)}); no frame is named detail');
           File('$dirPath/manifest.txt').writeAsStringSync(
               '- detail#0 not-applicable:no-arrival\n',
               mode: FileMode.append);
