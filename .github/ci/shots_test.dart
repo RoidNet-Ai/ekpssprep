@@ -41,6 +41,17 @@ String pageSig(WidgetTester t) {
 /// screen, so the question text cannot be the marker; the title can. Two tabs share
 /// one route in this app's shell, so the route alone cannot be the marker either.
 /// Both together name the screen and nothing else.
+/// Record a screen the walk cannot photograph, with the reason it cannot.
+///
+/// The reason is a named one, from the guard's closed vocabulary: a gap that says
+/// "no-arrival" and a gap that says "one-surface" send the next reader to different
+/// places, and the guard refuses a reason nobody chose.
+void _gap(String dirPath, String id, String why, {String reason = 'no-arrival'}) {
+  debugPrint('GAP $id: $why; no frame is named $id');
+  File('$dirPath/manifest.txt')
+      .writeAsStringSync('- $id#0 not-applicable:$reason\n', mode: FileMode.append);
+}
+
 String screenMarker(WidgetTester t) {
   final top = stackTop(t)?.top ?? '';
   final route = top.replaceFirst(RegExp(r'#[^#]*$'), '');
