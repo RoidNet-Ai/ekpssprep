@@ -74,7 +74,11 @@ WRITE_TABLE=${WRITE_TABLE:-0}
 # a regression. Optional ones depend on what the screen offers (a call-to-action
 # button, a middle row, an answer step), so they may come and go between runs and
 # are never on their own a reason to refuse a run.
-REQUIRED_IDS=${REQUIRED_IDS:-"main tab scroll"}
+# scroll is not here: the scrolled state is the screen main already is, so it stopped
+# being a surface and became a check inside the walker (the drag must move the offset
+# by more than noise). A set that shipped it was padding, and the marker guard refuses
+# two ids on one screen anyway.
+REQUIRED_IDS=${REQUIRED_IDS:-"main tab"}
 OPTIONAL_IDS=${OPTIONAL_IDS:-"cta detail answer"}
 is_optional() { case " $OPTIONAL_IDS " in *" $1 "*) return 0 ;; esac; return 1; }
 
@@ -194,7 +198,15 @@ fi
 # Only reasons this guard knows are accepted, a screen cannot be both
 # photographed and marked not applicable, and a required screen that is missing
 # has to carry one of these lines or the capture is incomplete.
-NA_REASONS="no-scroll-extent no-arrival"
+# The reasons this guard accepts, and only these: the vocabulary is closed so that
+# every gap in a manifest is one somebody chose. no-scroll-extent - the content fits,
+# so there is no second frame; no-arrival - the tap was made and the stack did not
+# change; paywall - the surface is a plans page we deliberately do not ship, which is
+# not the same as a tap that failed and must not be recorded as one;
+# no-unlocked-lesson - the lesson screen needs progress this capture does not have;
+# one-surface - the app draws this id on the same screen as another id, so there is no
+# second surface to photograph and claiming one would be padding.
+NA_REASONS="no-scroll-extent no-arrival paywall no-unlocked-lesson one-surface"
 NA_IDS=$(awk '$1=="-" {print $2}' "$MANIFEST" | cut -d'#' -f1 | grep . | sort -u)
 if awk '$1=="-"' "$MANIFEST" | grep -qv ' not-applicable:'; then
   die "a manifest line marks a screen not applicable without a reason; it must read: - <id>#0 not-applicable:<why>"
@@ -234,6 +246,53 @@ COUNT=$(echo "$IDS" | grep -c . || true)
 echo "distinct screens in the manifest: $COUNT"
 [ "$COUNT" -ge "$MIN_SCREENS" ] || die "the walker recorded $COUNT distinct screens; at least $MIN_SCREENS are required"
 
+# Distinct hashes are not distinct surfaces. Three questions on one mock-exam page
+# are three images, three hashes and one screen: the hash check passes a set that is
+# padding, and it passed dgsprep's whole set that way. So every photographed line
+# carries the screen's own marker - the route it is under, or the title it shows -
+# and two ids that resolve to one marker are refused, named, here.
+#
+# A line without a marker is refused rather than skipped: a guard that only checks
+# the markers it happens to find would pass every walker that never learned to write
+# one, which is the shape of a gate that cannot fail.
+MARKER_ROWS=$(awk '$1 != "-" && $1 !~ /^#/ && $1 !~ /(^|\/)live\// {
+    id = $2; sub(/#.*/, "", id); if (id == "") next
+    if (id ~ /^tab[0-9]+$/) id = "tab"
+    m = ""
+    for (i = 3; i <= NF; i++) {
+      if ($i ~ /^marker=/) {
+        # A title is more than one word - "Timed mock exam" - so the marker is every
+        # field from marker= to the end of the line, not just the first token. The
+        # rig correct-but-unusual case is what caught this: truncating to one word
+        # made "Home" and "Home scrolled" the same screen.
+        m = substr($i, 8)
+        for (j = i + 1; j <= NF; j++) m = m " " $j
+        break
+      }
+    }
+    if (m == "" || m == "-") print id "\t"; else print id "\t" m
+  }' "$MANIFEST" | sort -u)
+UNMARKED=$(printf '%s\n' "$MARKER_ROWS" | awk -F'\t' 'NF>0 && $1 != "" && $2 == "" {print $1}' | sort -u | tr '\n' ' ')
+if [ -n "${UNMARKED// /}" ]; then
+  die "no screen marker for:$UNMARKED. Every photographed line must read: <path> <id>#<n> marker=<the screen's own title or route>, so the guard can tell two ids on one screen from two screens. The walker writes it at capture time."
+fi
+DUPMARK=$(printf '%s\n' "$MARKER_ROWS" | awk -F'\t' 'NF>1 && $2 != "" {print $2}' | sort | uniq -d)
+if [ -n "$DUPMARK" ]; then
+  # Every duplicated screen is named in one failure, not just the first one found:
+  # a run that stops at the first group sends the walker back once per group, and
+  # dgsprep had two of them in one set.
+  # Not GROUPS: bash keeps the process group ids in that name, and an assignment
+  # to it is silently dropped - the message came out as the gid, 1000.
+  SAMESCREEN=""
+  while IFS= read -r m; do
+    [ -n "$m" ] || continue
+    ids=$(printf '%s\n' "$MARKER_ROWS" | awk -F'\t' -v m="$m" '$2 == m {print $1}' | sort -u | tr '\n' ' ')
+    SAMESCREEN="$SAMESCREEN${SAMESCREEN:+; }${ids% } on \"$m\""
+  done <<< "$DUPMARK"
+  die "screen ids that are one screen: $SAMESCREEN. Several ids on one screen is padding, not a set: the pixels differ only because the screen's own content does. Photograph a different surface, or record one as \"- <id>#0 not-applicable:<reason>\" and leave it out."
+fi
+echo "screen markers: $(printf '%s\n' "$MARKER_ROWS" | awk -F'\t' '$2 != "" {print $2}' | sort -u | grep -c . || true) distinct over $COUNT ids"
+
 # The contract is every surface this app's capture walks: the ids in the screen
 # table, plus the ones every walker reaches. Each is photographed or it is marked
 # not applicable with a reason the guard knows; a missed surface is named here
@@ -248,7 +307,13 @@ CONTRACT_IDS=$( { echo "$TABLE_IDS"; for r in $REQUIRED_IDS; do echo "$r"; done;
 WALKER_TEST=${WALKER_TEST:-.github/ci/shots_test.dart}
 WALKER_IDS=""
 if [ -f "$WALKER_TEST" ]; then
-  WALKER_IDS=$(grep -oE "shotScreen\('[A-Za-z_0-9]+'" "$WALKER_TEST" | sed -E "s/.*'([A-Za-z_0-9]+)'/\1/" | norm_id | sort -u)
+  # Two shapes, because a walker can name a screen where it taps it or declare its
+  # screens in a table and tap them by reference: shotScreen('id', ...) and
+  # _Screen('id', ...). Reading only the first made every id of a table-driven
+  # walker invisible, so the guard refused a complete capture as "screens this app
+  # does not capture" - a gate that could not pass. The rig has a case for each.
+  WALKER_IDS=$( { grep -oE "shotScreen\('[A-Za-z_0-9]+'" "$WALKER_TEST" | sed -E "s/.*'([A-Za-z_0-9]+)'/\1/"
+                  grep -oE "_Screen\('[A-Za-z_0-9]+'" "$WALKER_TEST" | sed -E "s/.*'([A-Za-z_0-9]+)'/\1/"; } | norm_id | sort -u)
   echo "walker surfaces read from $WALKER_TEST: $(echo "$WALKER_IDS" | grep -c . || true)"
 else
   echo "walker surfaces not read: $WALKER_TEST is not here, so a table entry this walker no longer walks is reported as a missed surface"
@@ -288,19 +353,11 @@ if [ "$LANG_CODE" = "en" ] && [ "${VROWS:-0}" -eq 0 ]; then
   # against yet. Every later run is checked, including other English runs.
   echo "no committed screen table yet for $KIND; this English run defines it"
 else
-  # Only this device's rows say what this device captures. A row written by the
-  # other layout is not evidence about this one, because the two layouts do not
-  # produce the same screens: ekpssprep's pad has no scroll extent where its phone
-  # does, so pad records no scroll row. Reading the whole table regardless of kind
-  # let the first set to run define the contract for the second, and that is how a
-  # pad gap became a phone failure: pad wrote six rows with no scroll, and the
-  # phone set was then refused for naming scroll, a screen the phone really has.
-  # In a run that is writing the table, an id this walker declares is recorded
-  # rather than refused, for the same reason: this run is where that kind's row
-  # for it arrives.
-  # The tab family is discovered at runtime (the walker taps tabs until the shell
-  # is left), so a numbered tab is a real destination rather than an invented id,
-  # and the table records the family once.
+  # Only this device's rows say what this device captures: the two layouts do not
+  # produce the same screens. Reading the whole table regardless of kind let the
+  # first set to run define the contract for the second, and that is how a pad-only
+  # row became a phone failure. In a write run an id this walker declares is
+  # recorded instead of refused, and the tab family is always known.
   KNOWN=$( { grep -v '^#' "$VOCAB" | awk -v K="$KIND" 'NF>=3 && $3==K{print $1}'; \
              [ "$WRITE_TABLE" = "1" ] && echo "$WALKER_IDS"; \
              echo tab; \
@@ -400,8 +457,6 @@ if [ "$LANG_CODE" = "en" ]; then
         fi
         # An optional screen the table has not recorded yet: this run is where it
         # arrives, so there is nothing to compare it against.
-        # An id this walker declares, in a run that is writing the table: this run
-        # is where that kind's row for it arrives, so there is nothing to compare.
         if [ "$WRITE_TABLE" = "1" ] && echo "$WALKER_IDS" | norm_id | grep -qx "$(echo "$base" | norm_id)"; then
           echo "new surface $base for $KIND: the table records it"
           OPT_NEW=$((OPT_NEW+1))
@@ -485,20 +540,22 @@ if [ "$LANG_CODE" = "en" ]; then
   { grep '^#' "$VOCAB" || true; grep -v '^#' "$VOCAB" | sort -u; } > "$TMP/v.new" \
     && mv "$TMP/v.new" "$VOCAB"
   echo "wrote $KIND rows to $BASELINE ($(grep -vc '^#' "$BASELINE") hashes) and $VOCAB"
-  # Two assertions on the writer itself. A row filter that matched nothing produced a
-  # table with no rows earlier tonight and the job still went green: the instrument
-  # failed and its failure read as a result. Neither of these is allowed to pass
-  # silently again.
+  # Two assertions on the writer itself, matching the nine repos that carry them: a row
+  # filter that matches nothing wrote an empty table this morning and the job stayed
+  # green, because a write run reports UNMEASURED and UNMEASURED reads like a state
+  # rather than a failure.
+  #
+  # One difference from the nine, and it is deliberate: a manifest line that starts with
+  # '-' is a named gap, not a dropped frame. This walker records gaps on purpose
+  # (not-applicable:no-arrival), so the check skips those lines. Without the skip, the
+  # guard fails a capture that correctly recorded a gap, which is the same defect in the
+  # other direction: a gate that cannot pass.
   grep -v '^#' "$VOCAB" | awk -v K="$KIND" 'NF>=3 && $3==K' > "$TMP/krows"
   WROTE=$(grep -c . "$TMP/krows" || true)
   [ "${WROTE:-0}" -gt 0 ] || die "the writer wrote no $KIND rows to $VOCAB; an empty table is a failed write, not a result"
   MISSING=""
   while read -r f id; do
     [ -n "${id:-}" ] || continue
-    # A line whose first field is '-' is a named gap: that screen has no frame by
-    # design, and the whole point of the gap rows is that a capture can record one
-    # and still pass. Skipping only comments here made the guard die on every write
-    # run that named a gap, which is a gate that cannot pass.
     case "$f" in \#*|-) continue ;; esac
     base=${id%%#*}
     grep -q "^$base " "$TMP/krows" || MISSING="$MISSING $base"
@@ -546,9 +603,13 @@ fi
 # mirrored layout change the pixels by construction, so every frame would
 # mismatch. What is left to check is that each frame names a different screen of
 # this app, and that the pass is really translated (the count above).
-DUP=$(awk '$1 !~ /^#/ && $1 !~ /(^|\/)live\// {print $2}' "$MANIFEST" | grep -v '^$' | sort | uniq -d | wc -l | tr -d ' ')
+# The occurrence number is decoration, not identity: main#1 and main#2 are two
+# frames of one screen, and comparing the whole "id#n" string lets exactly that
+# false name through - one screen presented as two. Strip it before the test, so
+# a repeated id is refused whatever numbers its rows carry.
+DUP=$(awk '$1 !~ /^#/ && $1 !~ /(^|\/)live\// {print $2}' "$MANIFEST" | cut -d'#' -f1 | grep -v '^$' | sort | uniq -d | wc -l | tr -d ' ')
 echo "screen ids named more than once: $DUP"
-[ "$DUP" -eq 0 ] || die "$DUP screen ids appear more than once in the manifest; each frame must name a different screen"
+[ "$DUP" -eq 0 ] || die "$DUP screen ids appear more than once in the manifest; each frame must name a different screen, and an occurrence number does not make a second frame a second screen"
 warn "a translated frame swapped between two ids is not caught here; catching that needs a per-language table"
 
 }

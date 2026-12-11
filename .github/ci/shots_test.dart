@@ -34,6 +34,28 @@ String pageSig(WidgetTester t) {
 }
 
 
+/// The screen a frame belongs to, as a name two frames can be compared by.
+///
+/// The route the frame was taken on, without its hash, plus the screen's own title.
+/// Three questions on one mock-exam page are three images, three hashes and one
+/// screen, so the question text cannot be the marker; the title can. Two tabs share
+/// one route in this app's shell, so the route alone cannot be the marker either.
+/// Both together name the screen and nothing else.
+String screenMarker(WidgetTester t) {
+  final top = stackTop(t)?.top ?? '';
+  final route = top.replaceFirst(RegExp(r'#[^#]*$'), '');
+  final looksNumeric = RegExp(r'^[0-9:.,/ %+-]+$');
+  for (final e in find.byType(Text).evaluate().take(8)) {
+    final w = e.widget as Text;
+    final s = (w.data ?? w.textSpan?.toPlainText() ?? '').trim();
+    if (s.length < 4 || looksNumeric.hasMatch(s)) continue;
+    final title = s.length > 48 ? s.substring(0, 48) : s;
+    return route.isEmpty ? title : '$route :: $title';
+  }
+  return route;
+}
+
+
 // The shell's own tab bar, found by widget type: a card chevron sitting in the
 // same bottom strip is never mistaken for a tab. Falls back to the pixel
 // heuristic when an app builds its bar some other way.
@@ -313,7 +335,13 @@ void main() {
         final p = '$dirPath/${(++n).toString().padLeft(2, '0')}.png';
         File(p).writeAsBytesSync(bytes);
         // The guard reads this: which screen each file is.
-        File('$dirPath/manifest.txt').writeAsStringSync('$p $label#$n' + '\n', mode: FileMode.append);
+        // Which screen this frame is, in the form two frames can be compared by: the
+        // guard refuses two ids that record one marker, so this is the screen and not
+        // the content that happens to be on it.
+        final mk = screenMarker(t);
+        File('$dirPath/manifest.txt').writeAsStringSync(
+            '$p $label#$n${mk.isEmpty ? '' : ' marker=$mk'}' + '\n',
+            mode: FileMode.append);
         debugPrint('SHOT $n $label');
         return true;
       }
@@ -328,11 +356,25 @@ void main() {
     // it only when the pixels really are the same. Deciding on the text alone
     // skipped real screens and missed repeats at the same time.
     final seen = <String>{};
+    final usedMarkers = <String, String>{};
     Future<bool> shotScreen(String label) async {
       if (!seen.add(pageSig(t))) {
         debugPrint('NOTE $label: same text signature as an earlier screen');
       }
-      return shot(label);
+      // A screen this walk already photographed, reached again under another id: the
+      // app draws both ids on one surface. Record that instead of photographing it
+      // twice - the guard refuses two ids on one marker, and a frame that has to be
+      // dropped is better not written at all.
+      final mk = screenMarker(t);
+      final owner = usedMarkers[mk];
+      if (mk.isNotEmpty && owner != null && owner != label) {
+        _gap(dirPath, label, 'the app draws $label on the same screen as $owner',
+            reason: 'one-surface');
+        return true;
+      }
+      final ok = await shot(label);
+      if (ok && mk.isNotEmpty) usedMarkers[mk] = label;
+      return ok;
     }
     // Stage prints: a pass that hangs before the first screen must say where it
     // stopped, otherwise a hang and a slow start look the same from the log.
@@ -424,16 +466,21 @@ void main() {
       }
     }
     debugPrint('SCROLL extent=$extent before=$before');
-    if (extent == 0) {
-      // The content genuinely fits on this device. That is the only honest
-      // reason to have no scroll screen, and it is recorded rather than left
-      // to look like a walker that stopped walking.
-      debugPrint('NA scroll: no scroll extent on this device');
-      File('$dirPath/manifest.txt')
-          .writeAsStringSync('- scroll#0 not-applicable:no-scroll-extent\n', mode: FileMode.append);
-    } else if (extent < 0) {
+    // The scroll step stays as a check and stops shipping a frame. The scrolled state
+    // is the screen main already is, and two frames of one screen is padding however
+    // their hashes differ - the marker guard refuses it, and a set that has to drop
+    // the frame anyway is better off not writing it.
+    //
+    // What the step is for is proving that content below the fold really renders, so
+    // the assertion is on the scroll offset and not on the pixels: pixels differ for
+    // any reason at all - a blinking cursor, an animation, a clock - and a drag that
+    // moved nothing can still change them.
+    if (extent < 0) {
       throw StateError('the capture could not read the scroll position on this device, so it '
           'cannot say whether this screen scrolls');
+    }
+    if (extent == 0) {
+      debugPrint('SCROLL fits: no content below the fold on this device');
     } else if (n < 9) {
       await t.drag(sc.first, const Offset(0, -420));
       await pumpFor(t, 1500);
@@ -441,15 +488,12 @@ void main() {
       try {
         after = t.state<ScrollableState>(find.byType(Scrollable).first).position.pixels;
       } catch (_) {}
-      debugPrint('SCROLL extent=$extent before=$before after=$after');
-      if (after == before) {
-        throw StateError('the scroll drag did not move the scrollable: extent=$extent '
-            'before=$before after=$after; the walker never scrolled, so this is a walker '
-            'defect and not a screen this device cannot produce');
-      }
-      if (!await shotScreen('scroll')) {
-        throw StateError('the scrollable moved from $before to $after but the frame is '
-            'identical to one already taken; a pinned header or a stuck scrollable');
+      final moved = after - before;
+      debugPrint('SCROLL extent=$extent before=$before after=$after moved=$moved');
+      if (moved < 24) {
+        throw StateError('the scroll drag moved the scrollable by $moved px, which is noise: '
+            'extent=$extent before=$before after=$after. This step exists to prove content '
+            'below the fold renders, and this capture cannot say that');
       }
     }
     if (n < 9) {
