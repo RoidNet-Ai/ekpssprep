@@ -411,9 +411,9 @@ void main() {
         if (!arrived) {
           debugPrint('GAP detail: the tap left the shell=$leftShell and the tapped '
               'row is still on screen=$rowStillThere; no frame is named detail');
-          manifestLines.add('- detail#0 not-applicable:no-arrival');
-          File('$dirPath/manifest.txt')
-              .writeAsStringSync('${manifestLines.join('\n')}\n');
+          File('$dirPath/manifest.txt').writeAsStringSync(
+              '- detail#0 not-applicable:no-arrival\n',
+              mode: FileMode.append);
         } else {
           await shotScreen('detail');
         }
