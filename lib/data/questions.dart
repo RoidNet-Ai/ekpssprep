@@ -5032,18 +5032,18 @@ const List<Question> questions = [
     choicesEn: [
       'Sen de bizimle birlikte hemen gel.',
       'Bende kalan kitapları yarın getirdim.',
-      'Bende yarın misafir var dedi, gel.',
+      'Bende geleceğim, dedi.',
       'Kardeşim de sınavı kolayca kazandı.',
     ],
     choicesAr: [
       'تعال أنت أيضاً معنا.',
       'أحضرت الكتب التي بقيت عندي.',
-      'قال لديّ غداً ضيوف، تعال.',
+      'قال سأجيء أنا أيضاً، تعال.',
       'أخي أيضاً نجح في الامتحان.',
     ],
     correct: 2,
-    expEn: 'Üçüncü cümlede "Bende" aslında "Ben de" (ben de misafir var dedim anlamında) olmalıydı; bağlaç olan de ayrı yazılır. İkinci cümledeki "Bende" bulunma ekidir, bitişik yazılması doğrudur.',
-    expAr: 'في الجملة الثالثة كان يجب أن تكتب "Ben de" منفصلة لأنها حرف عطف، أما "Bende" في الجملة الثانية فهي لاحقة مكان وتكتب متصلة.',
+    expEn: 'Üçüncü cümlede "Bende" aslında "Ben de" olmalıydı: buradaki "de" bağlaçtır ve ayrı yazılır. İkinci cümledeki "Bende" ise bulunma hâli ekidir ("bende kalan kitaplar"), bitişik yazılması doğrudur.',
+    expAr: 'في الجملة الثالثة كان يجب كتابة "Ben de" منفصلة لأن "de" حرف عطف، أما "Bende" في الجملة الثانية فهي لاحقة مكان وتُكتب متصلة.',
   ),
   Question(
     id: 'q404',
