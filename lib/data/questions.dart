@@ -823,7 +823,7 @@ const List<Question> questions = [
     id: 'q53',
     mod: 'yurt',
     qEn: '1982 Anayasası\'na göre Türkiye Cumhuriyeti nasıl bir devlettir?',
-    qAr: '1982 Anayasası\'na göre Türkiye Cumhuriyeti nasıl bir devlettir?',
+    qAr: 'كيف يصف دستور 1982 الجمهورية التركية؟',
     choicesEn: [
       'Federal ve laik bir devlet',
       'Demokratik, laik ve sosyal bir hukuk devleti',
@@ -839,7 +839,7 @@ const List<Question> questions = [
     ],
     correct: 1,
     expEn: 'Anayasa\'nın 2. maddesi: Türkiye Cumhuriyeti demokratik, laik ve sosyal bir hukuk devletidir.',
-    expAr: 'Anayasa\'nın 2. maddesi: Türkiye Cumhuriyeti demokratik, laik ve sosyal bir hukuk devletidir.',
+    expAr: 'المادة 2 من الدستور: الجمهورية التركية دولة ديمقراطية وعلمانية واجتماعية تحترم سيادة القانون.',
   ),
   Question(
     id: 'q54',
@@ -986,7 +986,7 @@ const List<Question> questions = [
     id: 'q65',
     mod: 'yurt',
     qEn: 'Yasama yetkisi hangi organa aittir?',
-    qAr: 'Yasama yetkisi hangi organa aittir?',
+    qAr: 'لأي جهة تعود السلطة التشريعية؟',
     choicesEn: [
       'Cumhurbaşkanlığı ile Cumhurbaşkanlığı Kabinesi',
       'Türkiye Büyük Millet Meclisi',
@@ -1002,7 +1002,7 @@ const List<Question> questions = [
     ],
     correct: 1,
     expEn: 'Yasama yetkisi Türk Milleti adına TBMM\'ye aittir.',
-    expAr: 'Yasama yetkisi Türk Milleti adına TBMM\'ye aittir.',
+    expAr: 'السلطة التشريعية تعود إلى المجلس الوطني الكبير التركي باسم الأمة التركية.',
   ),
   Question(
     id: 'q66',
@@ -1768,7 +1768,7 @@ const List<Question> questions = [
     id: 'q124',
     mod: 'yurt',
     qEn: 'Anayasaya göre herkes hangi sebeplerle ayırım gözetilmeksizin kanun önünde eşittir?',
-    qAr: 'Anayasaya göre herkes hangi sebeplerle ayırım gözetilmeksizin kanun önünde eşittir?',
+    qAr: 'وفق الدستور، على أي أساس يكون الجميع متساوين أمام القانون دون تمييز؟',
     choicesEn: [
       'Yalnızca yaş ve meslek',
       'Yalnızca gelir düzeyi ve ödenen vergi miktarı esas alınır',
@@ -1784,13 +1784,13 @@ const List<Question> questions = [
     ],
     correct: 3,
     expEn: 'Madde 10: Herkes, dil, ırk, renk, cinsiyet, siyasî düşünce, felsefî inanç, din, mezhep ve benzeri sebeplerle ayırım gözetilmeksizin kanun önünde eşittir.',
-    expAr: 'Madde 10: Herkes, dil, ırk, renk, cinsiyet, siyasî düşünce, felsefî inanç, din, mezhep ve benzeri sebeplerle ayırım gözetilmeksizin kanun önünde eşittir.',
+    expAr: 'المادة 10: الجميع متساوون أمام القانون دون تمييز بسبب اللغة أو العرق أو اللون أو الجنس أو الفكر السياسي أو الاعتقاد الفلسفي أو الدين أو المذهب أو ما شابهها.',
   ),
   Question(
     id: 'q125',
     mod: 'yurt',
     qEn: 'Anayasaya göre temel hak ve hürriyetler nasıl sınırlanabilir?',
-    qAr: 'Anayasaya göre temel hak ve hürriyetler nasıl sınırlanabilir?',
+    qAr: 'كيف يمكن تقييد الحقوق والحريات الأساسية وفق الدستور؟',
     choicesEn: [
       'Yalnızca kanunla, özlerine dokunulmaksızın',
       'Yalnızca yönetmelikle',
@@ -1806,7 +1806,7 @@ const List<Question> questions = [
     ],
     correct: 0,
     expEn: 'Madde 13: Temel hak ve hürriyetler, özlerine dokunulmaksızın yalnızca Anayasanın ilgili maddelerinde belirtilen sebeplere bağlı olarak ve ancak kanunla sınırlanabilir.',
-    expAr: 'Madde 13: Temel hak ve hürriyetler, özlerine dokunulmaksızın yalnızca Anayasanın ilgili maddelerinde belirtilen sebeplere bağlı olarak ve ancak kanunla sınırlanabilir.',
+    expAr: 'المادة 13: لا تُقيَّد الحقوق والحريات الأساسية إلا بالأسباب الواردة في المواد ذات الصلة من الدستور، وبالقانون وحده، ودون المساس بجوهرها.',
   ),
   Question(
     id: 'q126',
@@ -2478,7 +2478,7 @@ const List<Question> questions = [
     id: 'q331',
     mod: 'cog',
     qEn: 'Türkiye\'nin ana yeryüzü şekillerini aşağıdakilerden hangisi oluşturur?',
-    qAr: 'Türkiye\'nin ana yeryüzü şekillerini aşağıdakilerden hangisi oluşturur?',
+    qAr: 'ما الذي يشكّل الأشكال الرئيسية لسطح تركيا؟',
     choicesEn: [
       'Dağlar, ovalar ve platolar',
       'Yalnızca ovalar',
@@ -2494,13 +2494,13 @@ const List<Question> questions = [
     ],
     correct: 0,
     expEn: 'MEB Coğrafya 10 ders kitabına göre Türkiye\'nin ana yeryüzü şekillerini dağlar, ovalar ve platolar oluşturur. Doğru cevap: Dağlar, ovalar ve platolar.',
-    expAr: 'MEB Coğrafya 10 ders kitabına göre Türkiye\'nin ana yeryüzü şekillerini dağlar, ovalar ve platolar oluşturur. Doğru cevap: Dağlar, ovalar ve platolar.',
+    expAr: 'وفق كتاب الجغرافيا للصف العاشر لوزارة التربية، تتكون الأشكال الرئيسية لسطح تركيا من الجبال والسهول والهضاب. الجواب الصحيح: الجبال والسهول والهضاب.',
   ),
   Question(
     id: 'q332',
     mod: 'cog',
     qEn: 'Türkiye\'nin dağlarının önemli bir bölümü hangi dağ kuşağı üzerindedir?',
-    qAr: 'Türkiye\'nin dağlarının önemli bir bölümü hangi dağ kuşağı üzerindedir?',
+    qAr: 'على أي حزام جبلي تقع معظم جبال تركيا؟',
     choicesEn: [
       'Ural Dağ Kuşağı',
       'Alp-Himalaya Dağ Kuşağı',
@@ -2516,13 +2516,13 @@ const List<Question> questions = [
     ],
     correct: 1,
     expEn: 'MEB Coğrafya 10 ders kitabına göre ülkemiz Alp-Himalaya Dağ Kuşağı üzerinde yer alır. Doğru cevap: Alp-Himalaya Dağ Kuşağı.',
-    expAr: 'MEB Coğrafya 10 ders kitabına göre ülkemiz Alp-Himalaya Dağ Kuşağı üzerinde yer alır. Doğru cevap: Alp-Himalaya Dağ Kuşağı.',
+    expAr: 'وفق كتاب الجغرافيا للصف العاشر، تقع تركيا على حزام جبال الألب والهيمالايا. الجواب الصحيح: حزام جبال الألب والهيمالايا.',
   ),
   Question(
     id: 'q333',
     mod: 'cog',
     qEn: 'Sıradağlar biçiminde uzanan dağların en önemlileri hangileridir?',
-    qAr: 'Sıradağlar biçiminde uzanan dağların en önemlileri hangileridir?',
+    qAr: 'ما أهم الجبال الممتدة على شكل سلاسل؟',
     choicesEn: [
       'Kuzey Anadolu Dağları ile Toros Dağları',
       'Erciyes ile Hasan Dağı',
@@ -2538,7 +2538,7 @@ const List<Question> questions = [
     ],
     correct: 0,
     expEn: 'MEB Coğrafya 10 ders kitabı, en önemli sıradağların Kuzey Anadolu Dağları ile Toros Dağları olduğunu belirtir. Doğru cevap: Kuzey Anadolu Dağları ile Toros Dağları.',
-    expAr: 'MEB Coğrafya 10 ders kitabı, en önemli sıradağların Kuzey Anadolu Dağları ile Toros Dağları olduğunu belirtir. Doğru cevap: Kuzey Anadolu Dağları ile Toros Dağları.',
+    expAr: 'يذكر كتاب الجغرافيا للصف العاشر أن أهم السلاسل الجبلية هي جبال شمال الأناضول وجبال طوروس. الجواب الصحيح: جبال شمال الأناضول وجبال طوروس.',
   ),
   Question(
     id: 'q334',
@@ -2579,7 +2579,7 @@ const List<Question> questions = [
     id: 'q337',
     mod: 'cog',
     qEn: 'Türkiye\'nin en yüksek ikinci dağı hangisidir (MEB Coğrafya 10 listesine göre)?',
-    qAr: 'Türkiye\'nin en yüksek ikinci dağı hangisidir (MEB Coğrafya 10 listesine göre)?',
+    qAr: 'ما ثاني أعلى جبل في تركيا وفق قائمة كتاب الجغرافيا للصف العاشر؟',
     choicesEn: [
       'Süphan Dağı',
       'Kaçkar Dağı',
@@ -2595,7 +2595,7 @@ const List<Question> questions = [
     ],
     correct: 3,
     expEn: 'MEB Coğrafya 10 ders kitabındaki listede Büyük Ağrı 5137 m ile birinci, Buzul (Cilo) Dağı 4135 m ile ikincidir. Doğru cevap: Buzul (Cilo) Dağı.',
-    expAr: 'MEB Coğrafya 10 ders kitabındaki listede Büyük Ağrı 5137 m ile birinci, Buzul (Cilo) Dağı 4135 m ile ikincidir. Doğru cevap: Buzul (Cilo) Dağı.',
+    expAr: 'في قائمة الكتاب يأتي جبل أغري الكبير أولاً بارتفاع 5137 م، ويأتي جبل بوزول (جيلو) ثانياً بارتفاع 4135 م. الجواب الصحيح: جبل بوزول (جيلو).',
   ),
   Question(
     id: 'q338',
@@ -4864,7 +4864,7 @@ const List<Question> questions = [
     id: 'q392',
     mod: 'yurt',
     qEn: 'Türkiye\'de yasama yetkisi hangi organa aittir?',
-    qAr: 'Türkiye\'de yasama yetkisi hangi organa aittir?',
+    qAr: 'لأي جهة تعود السلطة التشريعية في تركيا؟',
     choicesEn: [
       'Türkiye Büyük Millet Meclisi',
       'Anayasa Mahkemesi Genel Kurulu',
@@ -4880,7 +4880,7 @@ const List<Question> questions = [
     ],
     correct: 0,
     expEn: 'Yasama yetkisi TBMM\'ye aittir.',
-    expAr: 'Yasama yetkisi TBMM\'ye aittir.',
+    expAr: 'السلطة التشريعية تعود إلى المجلس الوطني الكبير التركي.',
   ),
   Question(
     id: 'q393',
@@ -4929,7 +4929,7 @@ const List<Question> questions = [
     id: 'q396',
     mod: 'yurt',
     qEn: 'Cumhurbaşkanlığı seçiminde bir adayın ilk turda seçilebilmesi için oyların ne kadarını alması gerekir?',
-    qAr: 'Cumhurbaşkanlığı seçiminde bir adayın ilk turda seçilebilmesi için oyların ne kadarını alması gerekir?',
+    qAr: 'في انتخابات رئاسة الجمهورية، ما نسبة الأصوات التي يحتاجها المرشح للفوز من الجولة الأولى؟',
     choicesEn: [
       'Dörtte bir çoğunluk',
       'Üçte iki çoğunluk (nitelikli çoğunluk)',
@@ -4945,7 +4945,7 @@ const List<Question> questions = [
     ],
     correct: 3,
     expEn: 'İlk turda seçilebilmek için geçerli oyların salt çoğunluğu (yarıdan fazlası) gerekir.',
-    expAr: 'İlk turda seçilebilmek için geçerli oyların salt çoğunluğu (yarıdan fazlası) gerekir.',
+    expAr: 'للفوز من الجولة الأولى يجب الحصول على الأغلبية المطلقة من الأصوات الصحيحة، أي أكثر من نصفها.',
   ),
   Question(
     id: 'q397',
@@ -4995,7 +4995,7 @@ const List<Question> questions = [
     id: 'q401',
     mod: 'cog',
     qEn: 'Karadeniz kıyılarında hâkim iklim tipi hangisidir?',
-    qAr: 'Karadeniz kıyılarında hâkim iklim tipi hangisidir?',
+    qAr: 'ما نوع المناخ السائد على سواحل البحر الأسود؟',
     choicesEn: [
       'Karasal iklim',
       'Akdeniz iklimi (yazları sıcak ve kurak geçer)',
@@ -5011,7 +5011,7 @@ const List<Question> questions = [
     ],
     correct: 3,
     expEn: 'Karadeniz kıyılarında her mevsim yağışlı Karadeniz iklimi görülür.',
-    expAr: 'Karadeniz kıyılarında her mevsim yağışlı Karadeniz iklimi görülür.',
+    expAr: 'يسود على سواحل البحر الأسود مناخ البحر الأسود الممطر في كل الفصول.',
   ),
   Question(
     id: 'q402',
