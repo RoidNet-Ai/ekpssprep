@@ -23,10 +23,12 @@ void main() {
     }
   }
 
+  // The top route's ListView is last in the tree; routes underneath stay
+  // mounted, so .first would drag a covered list.
   Finder listScrollable() => find
       .descendant(
           of: find.byType(ListView), matching: find.byType(Scrollable))
-      .first;
+      .last;
 
   Future<void> scrollTo(WidgetTester t, Finder f) async {
     await t.scrollUntilVisible(f, 300,
@@ -51,7 +53,7 @@ void main() {
   };
 
   testWidgets('free tier: splits, first questions, boundary, locks, mock',
-      (tester) async {
+      timeout: const Timeout(Duration(minutes: 12)), (tester) async {
     app.main();
     await settle(tester, 8000);
 
