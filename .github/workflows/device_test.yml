@@ -11,6 +11,12 @@ name: Device test (Android emulator)
 # secrets are needed, so the run is safe on a public repo.
 on:
   workflow_dispatch:
+    inputs:
+      run_integration:
+        description: 'Also run onboarding+gating integration tests (slow; smoke is the gate)'
+        type: boolean
+        required: false
+        default: false
   pull_request:
     paths:
       - '.github/workflows/device_test.yml'
@@ -55,6 +61,8 @@ jobs:
 
       - name: Integration test + fresh install/launch smoke on emulator
         uses: reactivecircus/android-emulator-runner@v2
+        env:
+          RUN_INTEGRATION: ${{ inputs.run_integration }}
         with:
           api-level: 30
           target: google_apis

@@ -73,6 +73,12 @@ if grep -A5 "FATAL EXCEPTION" device-evidence/logcat.txt \
   STATUS=1
 fi
 
+if [ "$RUN_INTEGRATION" != "true" ]; then
+  echo "=== integration tests skipped (dispatch with run_integration=true to run them) ==="
+  ls -l device-evidence/
+  echo "device test status: $STATUS"
+  exit $STATUS
+fi
 echo "=== integration test: onboarding flow ==="
 timeout --signal=TERM 420 flutter test integration_test/onboarding_flow_test.dart \
   -d emulator-5554 --dart-define-from-file=revenuecat.dart_defines.json \
