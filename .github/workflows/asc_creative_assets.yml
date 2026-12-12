@@ -1,0 +1,44 @@
+name: ASC creative assets (header + search)
+
+# Uploads store/frames/header_<lang>.png and search_<lang>.jpg into the App
+# Asset Library and places them on every localization of the editable iOS
+# version. Probe mode reads only. Never submits the app version for review.
+on:
+  workflow_dispatch:
+    inputs:
+      probe:
+        description: 'Read only: library, reference data, placements'
+        type: boolean
+        required: false
+        default: false
+      force:
+        description: 'Replace existing placements'
+        type: boolean
+        required: false
+        default: false
+
+permissions:
+  contents: read
+
+jobs:
+  creative:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      BUNDLE_ID: com.roidnet.ekpssprep
+      ASC_KEY_ID: XNCL6YSP92
+      ASC_ISSUER_ID: b2ce6a35-e81a-49bf-8d70-71266b8ae739
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install --quiet pyjwt cryptography requests
+      - name: Creative assets
+        env:
+          ASC_KEY_P8: ${{ secrets.ASC_KEY_P8 }}
+        run: |
+          ARGS=""
+          if [ "${{ inputs.probe }}" = "true" ]; then ARGS="$ARGS --probe"; fi
+          if [ "${{ inputs.force }}" = "true" ]; then ARGS="$ARGS --force"; fi
+          python3 tools/ios/asc_creative_assets.py $ARGS

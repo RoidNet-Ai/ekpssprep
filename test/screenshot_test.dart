@@ -115,9 +115,17 @@ void main() {
     });
     testWidgets('screens $l', (tester) async {
       await _pump(tester, lang: l);
+      _go(tester, '/onboarding');
+      await _settle(tester);
+      await _save(tester, '${l}_onboarding');
       _go(tester, '/home');
       await _settle(tester);
       await _save(tester, '${l}_library');
+      await tester.tap(find.text(allStrings[l]!['navMock']!));
+      await _settle(tester);
+      await _save(tester, '${l}_mock');
+      await tester.tap(find.text(allStrings[l]!['navPractice']!));
+      await _settle(tester);
       _go(tester, '/question/q0');
       await _settle(tester);
       await _save(tester, '${l}_question');
