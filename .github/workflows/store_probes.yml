@@ -82,7 +82,7 @@ jobs:
               if not imgs: missing.append(lang)
           mode=os.environ.get("MODE") or open(".github/store_probe_mode.txt").read().strip()
             print("MODE",mode)
-            if mode=="play_icon_upload" and missing:
+          if mode=="play_icon_upload" and missing:
               from PIL import Image
               im=Image.open("assets/icon/icon.png").convert("RGBA").resize((512,512))
               buf=io.BytesIO(); im.save(buf,format="PNG"); data=buf.getvalue()
