@@ -1,0 +1,30 @@
+name: Play pricing (inspect/apply)
+on:
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: inspect or apply
+        type: choice
+        options: [inspect, apply]
+        default: inspect
+      targets:
+        description: 'JSON targets for apply, e.g. {"pro_monthly":{"USD":3.99,"TRY":149.99}}'
+        type: string
+        default: '{}'
+permissions:
+  contents: read
+jobs:
+  pricing:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install --quiet google-auth requests
+      - name: Play pricing
+        env:
+          PLAY_SA_JSON: ${{ secrets.FIREBASE_SA_JSON }}
+          MODE: ${{ inputs.mode }}
+          TARGETS: ${{ inputs.targets }}
+        run: |
+          printf '%s' "$PLAY_SA_JSON" > play-sa.json
+          python3 .github/play_pricing.py com.roidnet.ekpssprep "$MODE" "$TARGETS"
