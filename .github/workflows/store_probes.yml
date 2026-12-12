@@ -1,0 +1,91 @@
+name: Store probes (ASC privacy, Play icon)
+on:
+  workflow_dispatch:
+    inputs:
+      mode:
+        type: choice
+        options: [asc_privacy, play_icon_check, play_icon_upload]
+        default: asc_privacy
+permissions:
+  contents: read
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install --quiet pyjwt cryptography requests google-auth pillow
+      - name: ASC App Privacy API probe
+        if: inputs.mode == 'asc_privacy'
+        env:
+          ASC_KEY_P8: ${{ secrets.ASC_KEY_P8 }}
+        run: |
+          python3 - <<'PY'
+          import os, time, jwt, requests
+          APP="6844228359"
+          def tok():
+              now=int(time.time())
+              return jwt.encode({"iss":"b2ce6a35-e81a-49bf-8d70-71266b8ae739","iat":now,"exp":now+900,"aud":"appstoreconnect-v1"},
+                  os.environ["ASC_KEY_P8"].strip(), algorithm="ES256", headers={"kid":"XNCL6YSP92","typ":"JWT"})
+          H=lambda: {"Authorization":"Bearer "+tok()}
+          B="https://api.appstoreconnect.apple.com"
+          for path in [f"/v1/apps/{APP}", f"/v1/apps/{APP}/appInfos", f"/v1/apps/{APP}/appStoreVersions",
+                       f"/v1/apps/{APP}/appDataUsages", f"/v1/appDataUsages?filter[app]={APP}",
+                       f"/v1/apps/{APP}/relationships/appDataUsages", "/v1/appDataUsageCategories"]:
+              r=requests.get(B+path,headers=H(),timeout=30)
+              print("ASC_GET",path,r.status_code)
+              try:
+                  j=r.json()
+                  if r.status_code<300:
+                      data=j.get("data")
+                      if isinstance(data,dict):
+                          print("  attrs",{k:data.get("attributes",{}).get(k) for k in ("name","bundleId","sku","primaryLocale")})
+                          print("  relationships",sorted((data.get("relationships") or {}).keys()))
+                      elif isinstance(data,list):
+                          for it in data[:10]:
+                              print("  item",it.get("id"),{k:it.get("attributes",{}).get(k) for k in ("appStoreState","versionString","platform","state") if it.get("attributes",{}).get(k) is not None})
+                  else:
+                      for e in j.get("errors",[])[:3]:
+                          print("  error",e.get("status"),e.get("code"),e.get("title"))
+              except Exception as ex:
+                  print("  parse",ex)
+          PY
+      - name: Play listing icon check/upload
+        if: inputs.mode != 'asc_privacy'
+        env:
+          PLAY_SA_JSON: ${{ secrets.FIREBASE_SA_JSON }}
+          MODE: ${{ inputs.mode }}
+        run: |
+          printf '%s' "$PLAY_SA_JSON" > play-sa.json
+          python3 - <<'PY'
+          import os, io
+          from google.oauth2 import service_account
+          from google.auth.transport.requests import AuthorizedSession
+          pkg="com.roidnet.ekpssprep"
+          c=service_account.Credentials.from_service_account_file("play-sa.json",scopes=["https://www.googleapis.com/auth/androidpublisher"])
+          s=AuthorizedSession(c)
+          B=f"https://androidpublisher.googleapis.com/androidpublisher/v3/applications/{pkg}"
+          U=f"https://androidpublisher.googleapis.com/upload/androidpublisher/v3/applications/{pkg}"
+          e=s.post(B+"/edits",json={}); print("EDIT_INSERT",e.status_code); e.raise_for_status(); eid=e.json()["id"]
+          r=s.get(f"{B}/edits/{eid}/listings"); print("LISTINGS",r.status_code)
+          listings=r.json().get("listings",[]) if r.ok else []
+          print("LOCALES",[l.get("language") for l in listings])
+          missing=[]
+          for l in listings:
+              lang=l.get("language")
+              r=s.get(f"{B}/edits/{eid}/listings/{lang}/icon")
+              imgs=r.json().get("images",[]) if r.ok else []
+              print("ICON",lang,r.status_code,"count",len(imgs),[i.get("sha1","")[:12] for i in imgs])
+              if not imgs: missing.append(lang)
+          if os.environ["MODE"]=="play_icon_upload" and missing:
+              from PIL import Image
+              im=Image.open("assets/icon/icon.png").convert("RGBA").resize((512,512))
+              buf=io.BytesIO(); im.save(buf,format="PNG"); data=buf.getvalue()
+              print("ICON_UPLOAD_BYTES",len(data),"to",missing)
+              for lang in missing:
+                  r=s.post(f"{U}/edits/{eid}/listings/{lang}/icon?uploadType=media",data=data,headers={"Content-Type":"image/png"})
+                  print("ICON_UPLOAD",lang,r.status_code,r.text[:200].replace("\n"," "))
+              r=s.post(f"{B}/edits/{eid}:commit"); print("EDIT_COMMIT",r.status_code,r.text[:200].replace("\n"," "))
+          else:
+              r=s.delete(f"{B}/edits/{eid}"); print("EDIT_DELETE",r.status_code)
+          PY
