@@ -30,16 +30,22 @@ void main() {
           of: find.byType(ListView), matching: find.byType(Scrollable))
       .last;
 
-  Future<void> scrollTo(WidgetTester t, Finder f) async {
-    await t.scrollUntilVisible(f, 300,
-        scrollable: listScrollable(), maxScrolls: 80);
-    await settle(t, 600);
+  // Manual drag loop instead of scrollUntilVisible/ensureVisible: those
+  // pumpAndSettle, which never settles while ads/progress animations run
+  // and hangs the test for minutes per call on a real device.
+  Future<void> scrollTo(WidgetTester t, Finder f, {bool up = false}) async {
+    for (var i = 0; i < 70; i++) {
+      if (f.hitTestable().evaluate().isNotEmpty) return;
+      await t.drag(listScrollable(), Offset(0, up ? 650 : -650));
+      await settle(t, 350);
+    }
+    expect(f.hitTestable(), findsWidgets,
+        reason: 'scroll target never became visible: $f');
   }
 
   Future<void> tapFinder(WidgetTester t, Finder f) async {
-    await t.ensureVisible(f);
-    await settle(t, 500);
-    await t.tap(f);
+    if (f.hitTestable().evaluate().isEmpty) await scrollTo(t, f);
+    await t.tap(f.hitTestable().first);
     await settle(t);
   }
 
@@ -74,6 +80,7 @@ void main() {
       await tester.tap(close.first);
       await settle(tester, 3000);
     }
+    debugPrint('GATING STAGE: expect(find.text('Practice questions')');
     expect(find.text('Practice questions'), findsOneWidget,
         reason: 'home/practice tab should be visible, no purchase made');
 
@@ -113,6 +120,7 @@ void main() {
       await tapFinder(tester, find.text('All').first);
     }
 
+    debugPrint('GATING STAGE: // (2) Turkish list');
     // (2) Turkish list: boundary row + lock icons from question 87 onward.
     await scrollTo(tester, find.text('Turkish'));
     await tapFinder(tester, find.text('Turkish').first);
@@ -126,11 +134,10 @@ void main() {
         reason: 'boundary row must offer Pro');
 
     // (4) Tapping a locked item offers rewarded (+10 today) or Pro.
-    final lockIcon = find.byIcon(Icons.lock_outline);
-    await scrollTo(tester, lockIcon.last);
     final lockedTile = find.ancestor(
-        of: lockIcon.last, matching: find.byType(ListTile));
-    await tapFinder(tester, lockedTile.first);
+        of: find.byIcon(Icons.lock_outline), matching: find.byType(ListTile));
+    await scrollTo(tester, lockedTile);
+    await tapFinder(tester, lockedTile);
     expect(find.text('This question is locked'), findsOneWidget,
         reason: 'locked item tap must open the unlock dialog');
     expect(
@@ -141,6 +148,7 @@ void main() {
     expect(find.text('See Pro plans'), findsWidgets);
     await tapFinder(tester, find.text('Not now'));
 
+    debugPrint('GATING STAGE: // (3) Last free');
     // (3) Last free Turkish question (#86): answer, Next -> locked screen
     // with no answer options (the PR #9 leak).
     final tile86 = find.ancestor(
@@ -148,9 +156,7 @@ void main() {
           of: find.byType(CircleAvatar), matching: find.text('86')),
       matching: find.byType(ListTile),
     );
-    await tester.scrollUntilVisible(tile86, -300,
-        scrollable: listScrollable(), maxScrolls: 80);
-    await settle(tester, 600);
+    await scrollTo(tester, tile86, up: true);
     await tapFinder(tester, tile86.first);
     final choiceA = find.descendant(
         of: find.byType(CircleAvatar), matching: find.text('A'));
@@ -171,6 +177,7 @@ void main() {
     expect(find.text('Watch ad to unlock'), findsOneWidget);
     expect(find.text('See Pro plans'), findsOneWidget);
 
+    debugPrint('GATING STAGE: // (5) Paywall');
     // (5) Paywall compare card states the free allowance.
     await tapFinder(tester, find.text('See Pro plans'));
     await settle(tester, 4000);
