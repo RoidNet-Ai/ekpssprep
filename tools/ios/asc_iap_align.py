@@ -59,8 +59,14 @@ def token():
                       algorithm='ES256', headers={'kid': os.environ['ASC_KEY_ID'], 'typ': 'JWT'})
 
 def call(method, path, body=None, **params):
-    r = requests.request(method, API + path, headers={'Authorization': 'Bearer ' + token()},
-                         params=params or None, json=body, timeout=60)
+    for attempt in range(6):
+        r = requests.request(method, API + path, headers={'Authorization': 'Bearer ' + token()},
+                             params=params or None, json=body, timeout=60)
+        if r.status_code != 429:
+            break
+        wait = 30 * (attempt + 1)
+        print('  429 rate limit, waiting', wait, 's')
+        time.sleep(wait)
     print(method, path, '->', r.status_code)
     if r.status_code >= 300:
         print('  ERROR', r.text[:800])
