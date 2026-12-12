@@ -12,7 +12,7 @@ permissions:
 jobs:
   state:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 30
     env:
       BUNDLE_ID: com.roidnet.ekpssprep
       ASC_KEY_ID: XNCL6YSP92
