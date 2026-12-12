@@ -18,11 +18,11 @@ import 'package:integration_test/integration_test.dart';
 void main() {
   IntegrationTestWidgetsFlutterBinding.ensureInitialized();
 
+  // Real delay + one pump: a pump-loop settle is minutes-slow on a real
+  // device with ads rendering, which is what timed these tests out.
   Future<void> settle(WidgetTester t, [int ms = 2500]) async {
-    final end = DateTime.now().add(Duration(milliseconds: ms));
-    while (DateTime.now().isBefore(end)) {
-      await t.pump(const Duration(milliseconds: 100));
-    }
+    await Future<void>.delayed(Duration(milliseconds: ms));
+    await t.pump();
   }
 
   // The top route's ListView is last in the tree; routes underneath stay
@@ -67,10 +67,6 @@ void main() {
     // at the end of the test. Save and restore the originals.
     final origFlutterError = FlutterError.onError;
     final origPlatformError = ui.PlatformDispatcher.instance.onError;
-    addTearDown(() {
-      FlutterError.onError = origFlutterError;
-      ui.PlatformDispatcher.instance.onError = origPlatformError;
-    });
     app.main();
     await settle(tester, 8000);
 
@@ -215,5 +211,7 @@ void main() {
     await settle(tester);
     expect(find.text('Mock exams are part of Pro.'), findsOneWidget,
         reason: 'mock exam tab must be Pro-locked for a free user');
+    FlutterError.onError = origFlutterError;
+    ui.PlatformDispatcher.instance.onError = origPlatformError;
   });
 }
