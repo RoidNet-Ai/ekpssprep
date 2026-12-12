@@ -7,7 +7,6 @@ import 'package:url_launcher/url_launcher.dart';
 import '../../core/config/app_config.dart';
 import '../../core/l10n/strings.dart';
 import '../../core/services/purchase_service.dart';
-import '../../data/questions.dart';
 import '../../core/theme/app_theme.dart';
 
 /// Where the paywall was opened from. Only picks the headline.
