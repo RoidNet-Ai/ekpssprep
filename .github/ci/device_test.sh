@@ -12,8 +12,8 @@ adb shell settings put global window_animation_scale 0
 adb shell settings put global transition_animation_scale 0
 adb shell settings put global animator_duration_scale 0
 
-echo "=== integration test: onboarding Next x2, Start reaches home ==="
-flutter test integration_test/onboarding_flow_test.dart -d emulator-5554 \
+echo "=== integration tests: onboarding flow + free-tier gating ==="
+flutter test integration_test/onboarding_flow_test.dart integration_test/gating_flow_test.dart -d emulator-5554 \
   --dart-define-from-file=revenuecat.dart_defines.json \
   2>&1 | tee device-evidence/integration_test.log
 if [ "${PIPESTATUS[0]}" -ne 0 ]; then
@@ -21,7 +21,12 @@ if [ "${PIPESTATUS[0]}" -ne 0 ]; then
   STATUS=1
 fi
 
-echo "=== fresh install of the debug APK ==="
+echo "=== fresh install of the debug APK, airplane mode on ==="
+# Billing unreachable must not unlock paid content or lock free content:
+# the gating integration test above already ran with no entitlement; this
+# fresh-install smoke additionally runs with the network off.
+adb shell cmd connectivity airplane-mode enable || adb shell settings put global airplane_mode_on 1
+sleep 3
 adb uninstall com.roidnet.ekpssprep || true
 adb install build/app/outputs/apk/debug/app-debug.apk
 if [ $? -ne 0 ]; then
@@ -67,6 +72,7 @@ if grep -A5 "FATAL EXCEPTION" device-evidence/logcat.txt \
   STATUS=1
 fi
 
+adb shell cmd connectivity airplane-mode disable || adb shell settings put global airplane_mode_on 0
 ls -l device-evidence/
 echo "device test status: $STATUS"
 exit $STATUS

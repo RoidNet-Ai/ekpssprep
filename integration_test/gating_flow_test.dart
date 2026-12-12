@@ -1,0 +1,199 @@
+import 'package:ekpssprep/main.dart' as app;
+import 'package:flutter/material.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:integration_test/integration_test.dart';
+
+/// Free-tier gating on a real device/emulator, fresh install, no purchase:
+/// every module card states its free split (35% per module, capped at 100),
+/// the first question of each module opens and is answerable, the module
+/// list shows the boundary row and lock icons from the first paid question,
+/// answering the last free Turkish question and tapping Next lands on the
+/// locked screen (no answer options), a locked item offers the rewarded
+/// video (+10 in the module today) or Pro, the mock exam tab is Pro-locked,
+/// and the paywall compare card states the free allowance. This is the
+/// regression net for the QuestionPage leak fixed in PR #9: Next/deep-link
+/// must never walk a free user through the paid bank.
+void main() {
+  IntegrationTestWidgetsFlutterBinding.ensureInitialized();
+
+  Future<void> settle(WidgetTester t, [int ms = 2500]) async {
+    final end = DateTime.now().add(Duration(milliseconds: ms));
+    while (DateTime.now().isBefore(end)) {
+      await t.pump(const Duration(milliseconds: 100));
+    }
+  }
+
+  Finder listScrollable() => find
+      .descendant(
+          of: find.byType(ListView), matching: find.byType(Scrollable))
+      .first;
+
+  Future<void> scrollTo(WidgetTester t, Finder f) async {
+    await t.scrollUntilVisible(f, 300,
+        scrollable: listScrollable(), maxScrolls: 80);
+    await settle(t, 600);
+  }
+
+  Future<void> tapFinder(WidgetTester t, Finder f) async {
+    await t.ensureVisible(f);
+    await settle(t, 500);
+    await t.tap(f);
+    await settle(t);
+  }
+
+  // module name -> (free, total, locked) at 35% per module capped at 100.
+  const modules = <String, (int, int, int)>{
+    'Turkish': (86, 247, 161),
+    'Mathematics': (95, 272, 177),
+    'History of the Republic': (74, 212, 138),
+    'Citizenship': (71, 202, 131),
+    'Geography of Turkey': (62, 178, 116),
+  };
+
+  testWidgets('free tier: splits, first questions, boundary, locks, mock',
+      (tester) async {
+    app.main();
+    await settle(tester, 8000);
+
+    // Fresh install: walk onboarding if it is showing.
+    if (find.text('Study at your pace').evaluate().isNotEmpty) {
+      await tester.tap(find.byType(FilledButton));
+      await settle(tester);
+      await tester.tap(find.byType(FilledButton));
+      await settle(tester);
+      await tester.tap(find.byType(FilledButton));
+      await settle(tester, 6000);
+    }
+    // A first-open paywall (and its one-time welcome offer) may be pushed
+    // once offerings load; close it without buying.
+    for (var i = 0; i < 2; i++) {
+      final close = find.byIcon(Icons.close);
+      if (close.evaluate().isEmpty) break;
+      await tester.tap(close.first);
+      await settle(tester, 3000);
+    }
+    expect(find.text('Practice questions'), findsOneWidget,
+        reason: 'home/practice tab should be visible, no purchase made');
+
+    // (1) Module cards state the free split; first question of each module
+    // opens and is answerable.
+    for (final entry in modules.entries) {
+      final (free, total, locked) = entry.value;
+      final split = '$free of $total questions are free, $locked locked.';
+      await scrollTo(tester, find.text(split));
+      expect(find.text(split), findsOneWidget,
+          reason: '${entry.key} card must state its free split');
+
+      await scrollTo(tester, find.text(entry.key));
+      await tapFinder(tester, find.text(entry.key).first);
+      expect(find.text('Free version: first $free questions unlocked'),
+          findsOneWidget,
+          reason: '${entry.key} list must state the free count');
+
+      final firstTile = find.ancestor(
+        of: find.descendant(
+            of: find.byType(CircleAvatar), matching: find.text('1')),
+        matching: find.byType(ListTile),
+      );
+      await tapFinder(tester, firstTile.first);
+      // Answer options A-D are present and tappable.
+      final choiceA = find.descendant(
+          of: find.byType(CircleAvatar), matching: find.text('A'));
+      expect(choiceA, findsOneWidget,
+          reason: 'first ${entry.key} question must show answer options');
+      await tapFinder(tester, choiceA);
+      expect(find.textContaining('Why:'), findsOneWidget,
+          reason: 'answering must reveal the explanation');
+      await tester.pageBack();
+      await settle(tester);
+
+      // Back to the module overview.
+      await tapFinder(tester, find.text('All').first);
+    }
+
+    // (2) Turkish list: boundary row + lock icons from question 87 onward.
+    await scrollTo(tester, find.text('Turkish'));
+    await tapFinder(tester, find.text('Turkish').first);
+    await scrollTo(tester, find.text('Free questions end here'));
+    expect(find.text('86 of 247 questions are free, 161 locked.'),
+        findsOneWidget,
+        reason: 'boundary row must state the Turkish split');
+    expect(find.text('Watch ad to unlock'), findsWidgets,
+        reason: 'boundary row must offer the rewarded video');
+    expect(find.text('See Pro plans'), findsWidgets,
+        reason: 'boundary row must offer Pro');
+
+    // (4) Tapping a locked item offers rewarded (+10 today) or Pro.
+    final lockIcon = find.byIcon(Icons.lock_outline);
+    await scrollTo(tester, lockIcon.last);
+    final lockedTile = find.ancestor(
+        of: lockIcon.last, matching: find.byType(ListTile));
+    await tapFinder(tester, lockedTile.first);
+    expect(find.text('This question is locked'), findsOneWidget,
+        reason: 'locked item tap must open the unlock dialog');
+    expect(
+        find.textContaining('unlock 10 more questions in this module'),
+        findsOneWidget,
+        reason: 'dialog must state the rewarded +10 offer');
+    expect(find.text('Watch ad to unlock'), findsWidgets);
+    expect(find.text('See Pro plans'), findsWidgets);
+    await tapFinder(tester, find.text('Not now'));
+
+    // (3) Last free Turkish question (#86): answer, Next -> locked screen
+    // with no answer options (the PR #9 leak).
+    final tile86 = find.ancestor(
+      of: find.descendant(
+          of: find.byType(CircleAvatar), matching: find.text('86')),
+      matching: find.byType(ListTile),
+    );
+    await tester.scrollUntilVisible(tile86, -300,
+        scrollable: listScrollable(), maxScrolls: 80);
+    await settle(tester, 600);
+    await tapFinder(tester, tile86.first);
+    final choiceA = find.descendant(
+        of: find.byType(CircleAvatar), matching: find.text('A'));
+    expect(choiceA, findsOneWidget,
+        reason: 'question 86 is the last free one and must open');
+    await tapFinder(tester, choiceA);
+    await scrollTo(tester, find.text('Next'));
+    await tapFinder(tester, find.text('Next'));
+    await settle(tester, 4000);
+    expect(find.text('This question is locked'), findsOneWidget,
+        reason: 'Next after the last free question must hit the lock');
+    expect(
+        find.descendant(
+            of: find.byType(CircleAvatar), matching: find.text('A')),
+        findsNothing,
+        reason: 'locked screen must not show answer options');
+    expect(find.textContaining('Why:'), findsNothing);
+    expect(find.text('Watch ad to unlock'), findsOneWidget);
+    expect(find.text('See Pro plans'), findsOneWidget);
+
+    // (5) Paywall compare card states the free allowance.
+    await tapFinder(tester, find.text('See Pro plans'));
+    await settle(tester, 4000);
+    await scrollTo(
+        tester, find.text('35% of each subject, up to 100'));
+    expect(find.text('35% of each subject, up to 100'), findsOneWidget,
+        reason: 'paywall compare must state the free allowance');
+    // Close paywall (welcome offer may replace it once).
+    for (var i = 0; i < 2; i++) {
+      final close = find.byIcon(Icons.close);
+      if (close.evaluate().isEmpty) break;
+      await tester.tap(close.first);
+      await settle(tester, 3000);
+    }
+
+    // Back from the locked screen to the list, then the mock tab is locked.
+    if (find.text('Not now').evaluate().isNotEmpty) {
+      await tapFinder(tester, find.text('Not now'));
+    }
+    final mockTab = find.descendant(
+        of: find.byType(NavigationBar), matching: find.text('Mock exam'));
+    expect(mockTab, findsOneWidget);
+    await tester.tap(mockTab);
+    await settle(tester);
+    expect(find.text('Mock exams are part of Pro.'), findsOneWidget,
+        reason: 'mock exam tab must be Pro-locked for a free user');
+  });
+}
