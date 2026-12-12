@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Same value as the light one on purpose: the brand splash is dark blue in
+         both modes, so a dark-mode phone gets the identical start. -->
+    <color name="splash_background">#0B1F3A</color>
+</resources>

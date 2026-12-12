@@ -22,9 +22,14 @@ class ProState {
 enum PurchaseOutcome { success, cancelled, failed, unavailable }
 
 /// RevenueCat subscriptions (weekly / monthly / yearly) plus a lifetime
-/// one-time purchase. All grant the single `pro` entitlement. Without an SDK
-/// key nothing can be bought, so Pro features stay open rather than locking
-/// users out of something unbuyable.
+/// one-time purchase. All grant the single `pro` entitlement.
+///
+/// Pro is true only from a real entitlement: the one this device last saw in
+/// the cache, or the one the store just confirmed. It used to open whenever the
+/// store was not configured, so a build that shipped without a RevenueCat key
+/// handed every install the paid app for free. A device that cannot reach
+/// billing now stays on the free tier; the paywall says the purchase failed
+/// instead of pretending the content is bought.
 class PurchaseService {
   PurchaseService._();
 
@@ -41,7 +46,10 @@ class PurchaseService {
   static bool get available =>
       !disabled && AppConfig.iapEnabled && (_configured || debugConfigured);
 
-  static bool get proUnlocked => captureUnlocked || state.value.pro || !available;
+  /// Locked content stays locked when billing cannot be reached: only a cached
+  /// or freshly confirmed entitlement unlocks it. [captureUnlocked] is a
+  /// build-time define that only the screenshot capture workflow passes.
+  static bool get proUnlocked => captureUnlocked || state.value.pro;
 
   /// Fast, local-only start-up: restores the cached entitlement so the first
   /// frame already knows whether the user is Pro. Safe to await before runApp.

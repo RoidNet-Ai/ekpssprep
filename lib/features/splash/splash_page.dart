@@ -1,5 +1,3 @@
-import 'dart:async';
-
 import 'package:material_ui/material_ui.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:go_router/go_router.dart';
@@ -7,8 +5,18 @@ import 'package:go_router/go_router.dart';
 import '../../core/l10n/strings.dart';
 import '../../core/theme/app_theme.dart';
 
-/// Standard RoidNet boot screen: brand, progress, minimum 1.8s delay,
-/// localized status ending in "Ready" / "جاهز".
+/// Standard RoidNet boot screen: brand, an indeterminate bar and a localized
+/// status line. It is drawn for as long as the app needs to read the flag that
+/// decides the next screen, and not one millisecond longer.
+///
+/// The previous version ran a six-step bar at 220 ms each and then padded to a
+/// 1800 ms minimum before it even looked for the flag, so every cold start
+/// spent 1.8 seconds watching progress that measured nothing. Because the
+/// Android launch window is drawn first, that padding also made the start read
+/// as two splash screens. Nothing here waits on the network: main() starts
+/// Firebase, RevenueCat and AdMob without awaiting them, and the only fact the
+/// first screen needs is the onboarded flag, which is already in the cache
+/// main() loaded before runApp.
 class SplashPage extends StatefulWidget {
   const SplashPage({super.key});
 
@@ -17,9 +25,6 @@ class SplashPage extends StatefulWidget {
 }
 
 class _SplashPageState extends State<SplashPage> {
-  double _progress = 0;
-  String _status = '';
-
   @override
   void initState() {
     super.initState();
@@ -27,21 +32,10 @@ class _SplashPageState extends State<SplashPage> {
   }
 
   Future<void> _boot() async {
-    final sw = Stopwatch()..start();
-    for (var i = 1; i <= 6; i++) {
-      await Future<void>.delayed(const Duration(milliseconds: 220));
-      if (!mounted) return;
-      setState(() {
-        _progress = i / 6;
-        _status = i == 6 ? context.t('ready') : context.t('loading');
-      });
-    }
-    final elapsed = sw.elapsedMilliseconds;
-    if (elapsed < 1800) {
-      await Future<void>.delayed(Duration(milliseconds: 1800 - elapsed));
-    }
-    if (!mounted) return;
+    // SharedPreferences is already open (main() awaited it before runApp), so
+    // this resolves from the cache in the same frame.
     final prefs = await SharedPreferences.getInstance();
+    if (!mounted) return;
     final onboarded = prefs.getBool('onboarded') ?? false;
     if (!mounted) return;
     context.go(onboarded ? '/home' : '/onboarding');
@@ -91,14 +85,13 @@ class _SplashPageState extends State<SplashPage> {
               SizedBox(
                 width: 180,
                 child: LinearProgressIndicator(
-                  value: _progress,
                   backgroundColor: Colors.white24,
                   borderRadius: BorderRadius.circular(8),
                 ),
               ),
               const SizedBox(height: 12),
               Text(
-                _status,
+                context.t('loading'),
                 style: Theme.of(context).textTheme.labelMedium
                     ?.copyWith(color: Colors.white70),
               ),
