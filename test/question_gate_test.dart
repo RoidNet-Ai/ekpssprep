@@ -55,7 +55,7 @@ void main() {
     await pumpQuestion(tester, lastFree.id);
     await tester.tap(find.text('A'));
     await tester.pumpAndSettle();
-    await tester.ensureVisible(find.text('Next'));
+    await tester.scrollUntilVisible(find.text('Next'), 300);
     await tester.tap(find.text('Next'));
     await tester.pumpAndSettle();
     expect(find.text('This question is locked'), findsOneWidget);
