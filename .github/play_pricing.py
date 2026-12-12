@@ -38,15 +38,22 @@ def money(cur, v):
     return q
 
 
+ZERO_DECIMAL = ('JPY', 'KRW', 'VND', 'IDR', 'CLP', 'COP', 'HUF', 'TWD',
+                'XOF', 'XAF', 'ISK', 'UGX', 'PYG', 'KHR', 'LAK', 'MMK')
+
+
 def snap(p, f):
+    if f == 1.0:
+        return p
     cur = p['currencyCode']
     v = val(p) * f
-    if cur in ('USD', 'EUR', 'GBP', 'TRY', 'AUD', 'CAD', 'CHF'):
-        v = round(v) - 0.01 if v >= 10 else round(v, 2)
-    elif cur in ('JPY', 'KRW', 'VND', 'IDR', 'CLP', 'COP', 'HUF', 'TWD'):
-        v = round(v / 100) * 100 if v >= 10000 else round(v)
+    if cur in ZERO_DECIMAL:
+        # Play requires rounded prices in these currencies.
+        v = round(v / 100) * 100 if v >= 10000 else round(v / 10) * 10 if v >= 1000 else round(v)
+    elif v >= 10:
+        v = round(v) - 0.01
     else:
-        v = round(v) - 0.01 if v >= 10 else round(v, 2)
+        v = round(v, 2)
     return money(cur, max(v, 0.01))
 
 
