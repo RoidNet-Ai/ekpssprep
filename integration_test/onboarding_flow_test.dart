@@ -1,3 +1,5 @@
+import 'dart:ui' as ui;
+
 import 'package:ekpssprep/main.dart' as app;
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -9,15 +11,20 @@ import 'package:integration_test/integration_test.dart';
 void main() {
   IntegrationTestWidgetsFlutterBinding.ensureInitialized();
 
-  Future<void> settle(WidgetTester t, [int ms = 4000]) async {
-    final end = DateTime.now().add(Duration(milliseconds: ms));
-    while (DateTime.now().isBefore(end)) {
-      await t.pump(const Duration(milliseconds: 100));
-    }
+  // Real delay + one pump: a pump-loop settle is minutes-slow on a real
+  // device with ads rendering, which is what timed these tests out.
+  Future<void> settle(WidgetTester t, [int ms = 2500]) async {
+    await Future<void>.delayed(Duration(milliseconds: ms));
+    await t.pump();
   }
 
   testWidgets('onboarding: Next moves the pager, Start reaches home',
       (tester) async {
+    // FirebaseService.init() replaces FlutterError.onError and
+    // PlatformDispatcher.onError, which the test binding asserts against
+    // at the end of the test. Save and restore the originals.
+    final origFlutterError = FlutterError.onError;
+    final origPlatformError = ui.PlatformDispatcher.instance.onError;
     app.main();
     await settle(tester, 8000);
 
@@ -39,5 +46,7 @@ void main() {
     await settle(tester, 6000);
     expect(find.text('Practice questions'), findsOneWidget,
         reason: 'tapping Start must reach the home screen');
+    FlutterError.onError = origFlutterError;
+    ui.PlatformDispatcher.instance.onError = origPlatformError;
   });
 }
