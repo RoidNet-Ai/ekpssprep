@@ -7,7 +7,6 @@ import 'package:url_launcher/url_launcher.dart';
 import '../../core/config/app_config.dart';
 import '../../core/l10n/strings.dart';
 import '../../core/services/purchase_service.dart';
-import '../../data/questions.dart';
 import '../../core/theme/app_theme.dart';
 
 /// Where the paywall was opened from. Only picks the headline.
@@ -444,7 +443,7 @@ class _CompareCard extends StatelessWidget {
       (
         Icons.quiz_rounded,
         t('pwRowQ'),
-        t('pwQFree', {'n': '$freeQuestionCount'}),
+        t('pwQFree'),
         t('pwQPro')
       ),
       (Icons.timer_rounded, t('pwRowMocks'), t('pwMFree'), t('pwMPro')),
@@ -460,9 +459,19 @@ class _CompareCard extends StatelessWidget {
                 Icon(Icons.check_circle_rounded, size: 22, color: scheme.primary),
                 const SizedBox(width: 12),
                 Expanded(
-                  child: Text(
-                    '${r.$2}: ${r.$4}',
-                    style: const TextStyle(fontSize: 15.5, fontWeight: FontWeight.w600),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        r.$2,
+                        style: const TextStyle(
+                            fontSize: 15.5, fontWeight: FontWeight.w600),
+                      ),
+                      Text(
+                        '${t('pwColFree')}: ${r.$3} · ${t('pwColPro')}: ${r.$4}',
+                        style: Theme.of(context).textTheme.bodySmall,
+                      ),
+                    ],
                   ),
                 ),
               ],
