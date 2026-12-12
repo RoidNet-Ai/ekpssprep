@@ -149,6 +149,26 @@ def upload_iap_review_screenshot(iap_id, pid):
         'attributes': {'uploaded': True, 'sourceFileChecksum': hashlib.md5(data).hexdigest()}}})
     print(' ', pid, 'iap review screenshot commit ->', s)
 
+
+def iap_prices(iap_id):
+    """Current manual price points of an IAP schedule: {territory: price}."""
+    s, d = call('GET', f"/v2/inAppPurchases/{iap_id}/iapPriceSchedule")
+    if s >= 300 or not d.get('data'):
+        return s, {}
+    sid = d['data']['id']
+    s, d = call('GET', f"/v1/inAppPurchasePriceSchedules/{sid}/manualPrices",
+                include='inAppPurchasePricePoint,territory', limit=200)
+    inc = {i['id']: i for i in d.get('included', [])}
+    out = {}
+    for mp in d.get('data', []):
+        rel = mp.get('relationships', {})
+        pp = inc.get(rel.get('inAppPurchasePricePoint', {}).get('data', {}).get('id'), {})
+        ter = (pp.get('attributes', {}).get('territory')
+               or rel.get('territory', {}).get('data', {}).get('id'))
+        if ter:
+            out[ter] = pp.get('attributes', {}).get('customerPrice')
+    return s, out
+
 def main():
     apps = getall('/v1/apps', **{'filter[bundleId]': BUNDLE})
     if not apps:
@@ -217,16 +237,9 @@ def main():
         iap = iaps[pid]
         for loc in getall(f"/v2/inAppPurchases/{iap['id']}/inAppPurchaseLocalizations"):
             a = loc['attributes']; print(' ', pid, 'LOC', a.get('locale'), a.get('name'), '|', a.get('description'))
-        s, d = call('GET', f"/v2/inAppPurchases/{iap['id']}/iapPriceSchedule",
-                    include='manualPrices,manualPrices.inAppPurchasePricePoint,baseTerritory')
-        inc = {i['id']: i for i in d.get('included', [])}
-        iap_prices = {}
-        for i in d.get('included', []):
-            if i['type'] == 'inAppPurchasePricePoints':
-                a = i['attributes']
-                iap_prices[a.get('territory')] = a.get('customerPrice')
-        print(' ', pid, 'PRICESCHEDULE', s, 'USA=', iap_prices.get('USA'),
-              'TUR=', iap_prices.get('TUR'), 'points=', iap_prices)
+        s, prices = iap_prices(iap['id'])
+        print(' ', pid, 'PRICESCHEDULE', s, 'USA=', prices.get('USA'),
+              'TUR=', prices.get('TUR'), 'points=', prices)
         s, d = call('GET', f"/v2/inAppPurchases/{iap['id']}/inAppPurchaseAvailability",
                     include='availableTerritories', **{'limit[availableTerritories]': 50})
         if s < 300 and d.get('data'):
@@ -392,12 +405,9 @@ def main():
                 'attributes': {'name': name[:30], 'description': desc, 'locale': locale},
                 'relationships': {'inAppPurchaseV2': {'data': {'type': 'inAppPurchases', 'id': iap['id']}}}}})
             print(' ', pid, 'addloc', locale, s)
-        s, d = call('GET', f"/v2/inAppPurchases/{iap['id']}/iapPriceSchedule",
-                    include='manualPrices,manualPrices.inAppPurchasePricePoint,baseTerritory')
-        usa_now = None
-        for i in d.get('included', []):
-            if i['type'] == 'inAppPurchasePricePoints' and i['attributes'].get('territory') == 'USA':
-                usa_now = i['attributes'].get('customerPrice')
+        s, prices = iap_prices(iap['id'])
+        d = {'data': True} if prices else {}
+        usa_now = prices.get('USA')
         reprice = usa_now is not None and abs(float(usa_now) - TARGET_USD[pid]) > 0.005
         if reprice:
             print(' ', pid, 'USA price', usa_now, '!= target', TARGET_USD[pid], '- repricing')
