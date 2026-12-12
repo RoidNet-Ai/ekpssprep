@@ -81,7 +81,7 @@ jobs:
               print("ICON",lang,r.status_code,"count",len(imgs),[i.get("sha1","")[:12] for i in imgs])
               if not imgs: missing.append(lang)
           mode=os.environ.get("MODE") or open(".github/store_probe_mode.txt").read().strip()
-            print("MODE",mode)
+          print("MODE",mode)
           if mode=="play_icon_upload" and missing:
               from PIL import Image
               im=Image.open("assets/icon/icon.png").convert("RGBA").resize((512,512))
