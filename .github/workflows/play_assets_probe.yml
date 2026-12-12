@@ -1,0 +1,25 @@
+name: Play assets probe (read-only)
+
+# Lists listing images actually on Google Play per locale (icon, feature
+# graphic/header, phone and tablet screenshots). Opens a probe edit, reads,
+# deletes the edit. Commits nothing, submits nothing.
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install google-auth requests
+      - name: Probe Play listing assets
+        env:
+          PLAY_SA_JSON: ${{ secrets.FIREBASE_SA_JSON }}
+        run: |
+          printf '%s' "$PLAY_SA_JSON" > play-sa.json
+          python3 .github/play_assets_probe.py com.roidnet.ekpssprep
