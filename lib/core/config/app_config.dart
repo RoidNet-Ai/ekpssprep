@@ -30,7 +30,7 @@ class AppConfig {
   static const String supportEmail = 'info@roidnet.com';
   static const String developerName = 'RoidNet';
 
-  static const String appStoreId = '';
+  static const String appStoreId = '6844228359';
   static String get appStoreUrl => 'https://apps.apple.com/app/id$appStoreId';
   static String get playStoreUrl =>
       'https://play.google.com/store/apps/details?id=$packageName';
