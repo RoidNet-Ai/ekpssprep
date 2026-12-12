@@ -80,7 +80,7 @@ void main() {
       await tester.tap(close.first);
       await settle(tester, 3000);
     }
-    debugPrint('GATING STAGE: expect(find.text('Practice questions')');
+    debugPrint('GATING STAGE: home');
     expect(find.text('Practice questions'), findsOneWidget,
         reason: 'home/practice tab should be visible, no purchase made');
 
