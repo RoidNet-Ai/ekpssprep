@@ -108,8 +108,7 @@ def localizations(c, version):
 
 def placements(c, loc_id):
     try:
-        items = c.all("/v1/appStoreVersionLocalizations/%s/"
-                      "appAssetLibraryPlacements" % loc_id, limit=50)
+        items = c.all("/v1/appStoreVersionLocalizations/%s/placements" % loc_id, limit=50)
     except RuntimeError as e:
         say("probe", "placements read failed: %s" % e)
         return []
@@ -123,7 +122,7 @@ def upload_image(c, library_id, path):
                                     "fileSize": len(data),
                                     "category": "CREATIVE_ASSETS"},
                      "relationships": {
-                         "appAssetLibrary": {
+                         "assetLibrary": {
                              "data": {"type": "appAssetLibraries",
                                       "id": library_id}}}}}
     created = c.call("POST", "/v1/appAssetLibraryImages", body)["data"]
@@ -156,13 +155,12 @@ def upload_image(c, library_id, path):
 
 def place(c, loc_id, placement_type, image_id):
     body = {"data": {"type": "appAssetLibraryPlacements",
-                     "attributes": {"placementType": placement_type,
-                                    "placementGroup": "DEFAULT_PROFILE"},
+                     "attributes": {"placementType": placement_type},
                      "relationships": {
                          "appStoreVersionLocalization": {
                              "data": {"type": "appStoreVersionLocalizations",
                                       "id": loc_id}},
-                         "appAssetLibraryImage": {
+                         "image": {
                              "data": {"type": "appAssetLibraryImages",
                                       "id": image_id}}}}}
     created = c.call("POST", "/v1/appAssetLibraryPlacements", body)["data"]
