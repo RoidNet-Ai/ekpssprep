@@ -188,9 +188,18 @@ def sync_metadata(client, app, ver, dry_run):
                 if dry_run:
                     say('would', '%s %s -> %s' % (locale, name, attr))
                     continue
-                client.call('PATCH', '/v1/%s/%s' % (kind, loc['id']),
-                            {'data': {'type': kind, 'id': loc['id'],
-                                      'attributes': {attr: want}}})
+                try:
+                    client.call('PATCH', '/v1/%s/%s' % (kind, loc['id']),
+                                {'data': {'type': kind, 'id': loc['id'],
+                                          'attributes': {attr: want}}})
+                except RuntimeError as e:
+                    # whatsNew is not editable on a first (never released)
+                    # version; skip that field instead of failing the sync.
+                    if 'STATE_ERROR' in str(e) and 'cannot be edited' in str(e):
+                        say('skipped', '%s %s (not editable in this state)'
+                            % (locale, name))
+                        continue
+                    raise
                 say('updated', '%s %s' % (locale, name))
     if not changed:
         say('metadata', 'unchanged (every file already matches the store)')
