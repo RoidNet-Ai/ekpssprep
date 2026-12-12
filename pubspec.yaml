@@ -1,7 +1,7 @@
 name: ekpssprep
 description: EKPSS practice questions, mock exam and study cards with an accessible theme
 publish_to: 'none'
-version: 1.0.0+1
+version: 1.0.2+17
 
 environment:
   sdk: ^3.14.0
