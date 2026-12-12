@@ -16,6 +16,6 @@ BİLGİ KARTLARI
 Derslere göre doğruluk oranınızı ve yanlış yaptığınız soruları görün.
 
 ÜCRETSİZ VE PRO
-İlk 30 soru ücretsizdir. Pro tüm soruları açar (tek seferlik veya abonelik).
+Ücretsiz: her modülün %35'i (en fazla 100 soru), reklamlarla. Pro tüm soruları açar, tüm reklamları kaldırır (tek seferlik veya abonelik).
 
 Önemli: Bu uygulama ÖSYM veya herhangi bir kamu kurumuyla bağlantılı değildir. Sınav yapısı ve süreler ÖSYM 2024 EKPSS kılavuzuna dayanır; ders dağılımı göstergedir. Güncel bilgi için her zaman ÖSYM'nin güncel kılavuzuna bakın. Arayüz Türkçe, İngilizce veya Arapça. İnternetsiz çalışır. Ücretsiz sürümde Google AdMob reklamları gösterilebilir.

@@ -15,11 +15,19 @@ class IAPConfig {
   static const String proYearlyId = 'com.roidnet.ekpssprep.pro_yearly';
   static const String proLifetimeId = 'com.roidnet.ekpssprep.pro_lifetime';
 
+  // Welcome-offer products (RevenueCat offering `welcome`), same entitlement.
+  static const String proYearlyDiscountId =
+      'com.roidnet.ekpssprep.pro_yrdisc';
+  static const String proLifetimeDiscountId =
+      'com.roidnet.ekpssprep.pro_lifetime_discount';
+
   static const Set<String> allProductIds = {
     proWeeklyId,
     proMonthlyId,
     proYearlyId,
     proLifetimeId,
+    proYearlyDiscountId,
+    proLifetimeDiscountId,
   };
 
   /// RevenueCat entitlement attached to every product above.
