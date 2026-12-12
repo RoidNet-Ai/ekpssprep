@@ -1,0 +1,33 @@
+name: ASC screenshots probe (read-only)
+
+# Lists the screenshot sets actually attached to each iOS version localization
+# in App Store Connect, per locale and display type, with asset states.
+# Read-only: writes nothing, submits nothing.
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      BUNDLE_ID: com.roidnet.ekpssprep
+      ASC_KEY_ID: XNCL6YSP92
+      ASC_ISSUER_ID: b2ce6a35-e81a-49bf-8d70-71266b8ae739
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - run: pip install --quiet pyjwt cryptography requests
+
+      - name: Probe App Store Connect screenshots
+        env:
+          ASC_KEY_P8: ${{ secrets.ASC_KEY_P8 }}
+        run: python3 tools/ios/asc_screenshots_probe.py
