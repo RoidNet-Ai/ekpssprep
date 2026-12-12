@@ -18,10 +18,15 @@ LIFETIME_ID = BUNDLE + '.pro_lifetime'
 LIFEDISC_ID = BUNDLE + '.pro_lifetime_discount'
 SUB_PERIODS = {WEEKLY_ID: 'ONE_WEEK', MONTHLY_ID: 'ONE_MONTH',
                YEARLY_ID: 'ONE_YEAR', YRDISC_ID: 'ONE_YEAR'}
-# Play US prices actually charged (docs/price-table.md US rows); Apple price
-# point nearest to these.
-TARGET_USD = {WEEKLY_ID: 1.99, MONTHLY_ID: 4.99, YEARLY_ID: 34.99,
-              YRDISC_ID: 22.99, LIFETIME_ID: 69.99, LIFEDISC_ID: 46.99}
+# Competitor-based pricing decided 2026-12-12 (docs/pricing-2026-12-12.md):
+# monthly held below direct rivals' $5.99, yearly cut from $34.99 (top of
+# competitor range) to $24.99, lifetime laddered at 2x yearly. Apple price
+# point nearest to these; TUR subscription price point nearest TARGET_TRY
+# instead of the USA equalization, matching Play TR pricing.
+TARGET_USD = {WEEKLY_ID: 1.99, MONTHLY_ID: 4.99, YEARLY_ID: 24.99,
+              YRDISC_ID: 17.99, LIFETIME_ID: 49.99, LIFEDISC_ID: 34.99}
+TARGET_TRY = {WEEKLY_ID: 79.99, MONTHLY_ID: 149.99, YEARLY_ID: 999.99,
+              YRDISC_ID: 699.99, LIFETIME_ID: 1999.99, LIFEDISC_ID: 1399.99}
 NAMES = {
     WEEKLY_ID: 'Pro Weekly', MONTHLY_ID: 'Pro Monthly',
     YEARLY_ID: 'Pro Yearly', YRDISC_ID: 'Pro Yearly Discount',
@@ -175,14 +180,16 @@ def main():
             a = loc['attributes']; print(' ', pid, 'LOC', a.get('locale'), a.get('name'), '|', a.get('description'))
         s, d = call('GET', f"/v1/subscriptions/{sub['id']}/prices", include='subscriptionPricePoint,territory', limit=200)
         inc = {i['id']: i for i in d.get('included', [])}
-        usa_price = None
+        usa_price = tur_price = None
         for pr in d.get('data', []):
             rel = pr.get('relationships', {})
             pp = inc.get(rel.get('subscriptionPricePoint', {}).get('data', {}).get('id'), {})
             ter = rel.get('territory', {}).get('data', {}).get('id')
             if ter == 'USA':
                 usa_price = pp.get('attributes', {}).get('customerPrice')
-        print(' ', pid, 'PRICES territories=', len(d.get('data', [])), 'USA=', usa_price)
+            if ter == 'TUR':
+                tur_price = pp.get('attributes', {}).get('customerPrice')
+        print(' ', pid, 'PRICES territories=', len(d.get('data', [])), 'USA=', usa_price, 'TUR=', tur_price)
         s, d = call('GET', f"/v1/subscriptions/{sub['id']}/subscriptionAvailability",
                     include='availableTerritories', **{'limit[availableTerritories]': 50})
         if s < 300 and d.get('data'):
@@ -210,8 +217,16 @@ def main():
         iap = iaps[pid]
         for loc in getall(f"/v2/inAppPurchases/{iap['id']}/inAppPurchaseLocalizations"):
             a = loc['attributes']; print(' ', pid, 'LOC', a.get('locale'), a.get('name'), '|', a.get('description'))
-        s, d = call('GET', f"/v2/inAppPurchases/{iap['id']}/iapPriceSchedule")
-        print(' ', pid, 'PRICESCHEDULE', s, json.dumps(d)[:600] if s < 300 else '')
+        s, d = call('GET', f"/v2/inAppPurchases/{iap['id']}/iapPriceSchedule",
+                    include='manualPrices,manualPrices.inAppPurchasePricePoint,baseTerritory')
+        inc = {i['id']: i for i in d.get('included', [])}
+        iap_prices = {}
+        for i in d.get('included', []):
+            if i['type'] == 'inAppPurchasePricePoints':
+                a = i['attributes']
+                iap_prices[a.get('territory')] = a.get('customerPrice')
+        print(' ', pid, 'PRICESCHEDULE', s, 'USA=', iap_prices.get('USA'),
+              'TUR=', iap_prices.get('TUR'), 'points=', iap_prices)
         s, d = call('GET', f"/v2/inAppPurchases/{iap['id']}/inAppPurchaseAvailability",
                     include='availableTerritories', **{'limit[availableTerritories]': 50})
         if s < 300 and d.get('data'):
@@ -304,9 +319,17 @@ def main():
             if rel.get('territory', {}).get('data', {}).get('id') == 'USA':
                 pp = inc.get(rel.get('subscriptionPricePoint', {}).get('data', {}).get('id'), {})
                 usa_now = pp.get('attributes', {}).get('customerPrice')
-        reprice = usa_now is not None and abs(float(usa_now) - TARGET_USD[pid]) > 0.005
+        tur_now = None
+        for pr in d.get('data', []):
+            rel = pr.get('relationships', {})
+            if rel.get('territory', {}).get('data', {}).get('id') == 'TUR':
+                pp = inc.get(rel.get('subscriptionPricePoint', {}).get('data', {}).get('id'), {})
+                tur_now = pp.get('attributes', {}).get('customerPrice')
+        reprice = (usa_now is not None and abs(float(usa_now) - TARGET_USD[pid]) > 0.005) or \
+                  (tur_now is not None and abs(float(tur_now) - TARGET_TRY[pid]) > 1.0)
         if reprice:
-            print(' ', pid, 'USA price', usa_now, '!= Play target', TARGET_USD[pid], '- repricing all territories')
+            print(' ', pid, 'USA price', usa_now, 'TUR price', tur_now,
+                  '!= targets', TARGET_USD[pid], TARGET_TRY[pid], '- repricing all territories')
         if len(have_ter) < len(territories) or reprice:
             pts = getall(f"/v1/subscriptions/{sub['id']}/pricePoints", **{'filter[territory]': 'USA'})
             best = nearest_price_point(pts, TARGET_USD[pid])
@@ -329,6 +352,14 @@ def main():
                     print(' ', pid, 'equalization sample attrs=', eq[0]['attributes'],
                           'rels=', list(eq[0].get('relationships', {}).keys()))
                 targets = [(pp, 'USA')] + [(e, ter_of(e)) for e in eq if ter_of(e)]
+                tur_pts = getall(f"/v1/subscriptions/{sub['id']}/pricePoints",
+                                 **{'filter[territory]': 'TUR'})
+                tur_best = nearest_price_point(tur_pts, TARGET_TRY[pid])
+                if tur_best:
+                    targets = [(epp, ter) for epp, ter in targets if ter != 'TUR']
+                    targets.append((tur_best[0], 'TUR'))
+                    print(' ', pid, 'TUR price point', tur_best[1],
+                          'target', TARGET_TRY[pid])
                 ok = 0
                 for epp, ter in targets:
                     if ter in have_ter and not reprice:
@@ -361,8 +392,16 @@ def main():
                 'attributes': {'name': name[:30], 'description': desc, 'locale': locale},
                 'relationships': {'inAppPurchaseV2': {'data': {'type': 'inAppPurchases', 'id': iap['id']}}}}})
             print(' ', pid, 'addloc', locale, s)
-        s, d = call('GET', f"/v2/inAppPurchases/{iap['id']}/iapPriceSchedule")
-        if s == 404 or (s < 300 and not d.get('data')):
+        s, d = call('GET', f"/v2/inAppPurchases/{iap['id']}/iapPriceSchedule",
+                    include='manualPrices,manualPrices.inAppPurchasePricePoint,baseTerritory')
+        usa_now = None
+        for i in d.get('included', []):
+            if i['type'] == 'inAppPurchasePricePoints' and i['attributes'].get('territory') == 'USA':
+                usa_now = i['attributes'].get('customerPrice')
+        reprice = usa_now is not None and abs(float(usa_now) - TARGET_USD[pid]) > 0.005
+        if reprice:
+            print(' ', pid, 'USA price', usa_now, '!= target', TARGET_USD[pid], '- repricing')
+        if s == 404 or (s < 300 and not d.get('data')) or reprice:
             pts = getall(f"/v2/inAppPurchases/{iap['id']}/pricePoints", **{'filter[territory]': 'USA'})
             best = nearest_price_point(pts, TARGET_USD[pid])
             if best:
