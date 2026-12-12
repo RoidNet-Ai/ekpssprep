@@ -135,10 +135,10 @@ const Map<String, String> enStrings = {
   'upgradeSubtitle': 'Unlock every question and the mock exams',
   'pwPlansUnavailable': 'Plans are unavailable right now. Check your connection and try again.',
   'pwRetry': 'Try again',
-  'pwRenewal': 'Payment is charged to your Google Play account when you '
+  'pwRenewal': 'Payment is charged to your store account when you '
       'confirm. The subscription renews automatically unless you cancel at '
       'least 24 hours before the end of the current period. Manage or cancel '
-      'it any time in Google Play.',
+      'it any time in your store account settings.',
   'weekly': 'Weekly',
   'monthly': 'Monthly',
   'yearly': 'Yearly',
@@ -175,6 +175,7 @@ const Map<String, String> enStrings = {
   'shareSubject': 'EKPSS Prep',
   'ourApps': 'More RoidNet apps',
   'privacy': 'Privacy policy',
+  'privacyOptions': 'Ad privacy options',
   'terms': 'Terms of use',
   'version': 'Version',
   'developer': 'Developer',
@@ -319,10 +320,10 @@ const Map<String, String> trStrings = {
   'upgradeSubtitle': 'Tüm soruların ve denemelerin kilidini açın',
   'pwPlansUnavailable': 'Planlar şu anda kullanılamıyor. Bağlantını kontrol edip tekrar dene.',
   'pwRetry': 'Tekrar dene',
-  'pwRenewal': 'Ödeme, onayladığınızda Google Play hesabınızdan alınır. '
+  'pwRenewal': 'Ödeme, onayladığınızda mağaza hesabınızdan alınır. '
       'Abonelik, dönem bitmeden en az 24 saat önce iptal etmezseniz otomatik '
-      'yenilenir. Google Play üzerinden istediğiniz zaman yönetebilir veya '
-      'iptal edebilirsiniz.',
+      'yenilenir. Mağaza hesabı ayarlarınızdan istediğiniz zaman yönetebilir '
+      'veya iptal edebilirsiniz.',
   'weekly': 'Haftalık',
   'monthly': 'Aylık',
   'yearly': 'Yıllık',
@@ -359,6 +360,7 @@ const Map<String, String> trStrings = {
   'shareSubject': 'EKPSS Hazırlık',
   'ourApps': 'Diğer RoidNet uygulamaları',
   'privacy': 'Gizlilik politikası',
+  'privacyOptions': 'Reklam gizlilik seçenekleri',
   'terms': 'Kullanım koşulları',
   'version': 'Sürüm',
   'developer': 'Geliştirici',
@@ -503,9 +505,9 @@ const Map<String, String> arStrings = {
   'upgradeSubtitle': 'افتح كل الأسئلة والاختبارات التجريبية',
   'pwPlansUnavailable': 'الخطط غير متاحة حالياً. تحقق من الاتصال وحاول مرة أخرى.',
   'pwRetry': 'حاول مرة أخرى',
-  'pwRenewal': 'تُخصم قيمة الاشتراك من حساب Google Play عند التأكيد. يتجدد '
+  'pwRenewal': 'تُخصم قيمة الاشتراك من حساب المتجر عند التأكيد. يتجدد '
       'الاشتراك تلقائياً ما لم تُلغِه قبل 24 ساعة على الأقل من نهاية الفترة '
-      'الحالية. يمكنك إدارته أو إلغاؤه في أي وقت من Google Play.',
+      'الحالية. يمكنك إدارته أو إلغاؤه في أي وقت من إعدادات حساب المتجر.',
   'weekly': 'أسبوعي',
   'monthly': 'شهري',
   'yearly': 'سنوي',
@@ -542,6 +544,7 @@ const Map<String, String> arStrings = {
   'shareSubject': 'تحضير EKPSS',
   'ourApps': 'تطبيقات RoidNet الأخرى',
   'privacy': 'سياسة الخصوصية',
+  'privacyOptions': 'خيارات خصوصية الإعلانات',
   'terms': 'شروط الاستخدام',
   'version': 'الإصدار',
   'developer': 'المطور',

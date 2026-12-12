@@ -52,7 +52,7 @@ class _NativeAdCardState extends State<NativeAdCard> {
           _ad = null;
         },
       ),
-      request: const AdRequest(),
+      request: AdService.adRequest,
       nativeTemplateStyle: NativeTemplateStyle(
         templateType: TemplateType.small,
       ),
@@ -67,7 +67,16 @@ class _NativeAdCardState extends State<NativeAdCard> {
 
   @override
   Widget build(BuildContext context) {
-    if (PurchaseService.state.value.pro) return const SizedBox.shrink();
+    return ValueListenableBuilder(
+      valueListenable: PurchaseService.state,
+      builder: (context, proState, _) {
+        if (proState.pro) return const SizedBox.shrink();
+        return _buildAd(context);
+      },
+    );
+  }
+
+  Widget _buildAd(BuildContext context) {
     final ad = _ad;
     if (!_loaded || ad == null) return const SizedBox.shrink();
     return Padding(

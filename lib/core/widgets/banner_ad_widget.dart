@@ -76,12 +76,19 @@ class _BannerAdBoxState extends State<BannerAdBox> {
 
   @override
   Widget build(BuildContext context) {
-    final ad = _ad;
-    if (!_loaded || ad == null) return const SizedBox.shrink();
-    return SizedBox(
-      width: ad.size.width.toDouble(),
-      height: ad.size.height.toDouble(),
-      child: AdWidget(ad: ad),
+    return ValueListenableBuilder(
+      valueListenable: PurchaseService.state,
+      builder: (context, proState, _) {
+        final ad = _ad;
+        if (proState.pro || !_loaded || ad == null) {
+          return const SizedBox.shrink();
+        }
+        return SizedBox(
+          width: ad.size.width.toDouble(),
+          height: ad.size.height.toDouble(),
+          child: AdWidget(ad: ad),
+        );
+      },
     );
   }
 }

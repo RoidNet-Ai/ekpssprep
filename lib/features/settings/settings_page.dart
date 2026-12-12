@@ -7,6 +7,7 @@ import 'package:share_plus/share_plus.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 import '../../core/config/app_config.dart';
+import '../../core/services/ad_service.dart';
 import '../../core/l10n/strings.dart';
 import '../../core/store/app_store.dart';
 
@@ -178,6 +179,22 @@ class SettingsPage extends ConsumerWidget {
                   leading: const Icon(Icons.description_outlined),
                   title: Text(t('terms')),
                   onTap: () => _launch(AppConfig.termsOfUseUrl),
+                ),
+                FutureBuilder<bool>(
+                  future: AdService.privacyOptionsRequired(),
+                  builder: (context, snap) {
+                    if (snap.data != true) return const SizedBox.shrink();
+                    return Column(
+                      children: [
+                        const Divider(height: 1),
+                        ListTile(
+                          leading: const Icon(Icons.ads_click_outlined),
+                          title: Text(t('privacyOptions')),
+                          onTap: AdService.showPrivacyOptions,
+                        ),
+                      ],
+                    );
+                  },
                 ),
               ],
             ),

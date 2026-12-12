@@ -102,9 +102,11 @@ class _PracticePageState extends ConsumerState<PracticePage> {
       }
       return;
     }
+    var earned = false;
     final shown = await AdService.showRewarded(onEarned: () {
-      grantSectionUnlocks(q.mod);
+      earned = true;
     });
+    if (earned) await grantSectionUnlocks(q.mod);
     if (!mounted) return;
     if (!shown) {
       context.push('/paywall', extra: 'locked');
@@ -189,9 +191,11 @@ class _PracticePageState extends ConsumerState<PracticePage> {
       }
       return;
     }
+    var earned = false;
     final shown = await AdService.showRewarded(onEarned: () {
-      grantSectionUnlocks(m);
+      earned = true;
     });
+    if (earned) await grantSectionUnlocks(m);
     if (!mounted) return;
     if (!shown) {
       context.push('/paywall', extra: 'locked');
