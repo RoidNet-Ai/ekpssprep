@@ -43,10 +43,10 @@ sleep 8
 adb exec-out screencap -p > device-evidence/04-home.png
 
 echo "=== mock tab (Pro lock) and settings (language/theme dropdowns) ==="
-adb shell input tap 324 2250
+adb shell input tap 324 2120
 sleep 4
 adb exec-out screencap -p > device-evidence/05-mock-locked.png
-adb shell input tap 972 2250
+adb shell input tap 972 2120
 sleep 4
 adb exec-out screencap -p > device-evidence/06-settings.png
 adb shell uiautomator dump /sdcard/ui.xml

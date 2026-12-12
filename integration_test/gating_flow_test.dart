@@ -1,3 +1,5 @@
+import 'dart:ui' as ui;
+
 import 'package:ekpssprep/main.dart' as app;
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -60,6 +62,15 @@ void main() {
 
   testWidgets('free tier: splits, first questions, boundary, locks, mock',
       timeout: const Timeout(Duration(minutes: 12)), (tester) async {
+    // FirebaseService.init() replaces FlutterError.onError and
+    // PlatformDispatcher.onError, which the test binding asserts against
+    // at the end of the test. Save and restore the originals.
+    final origFlutterError = FlutterError.onError;
+    final origPlatformError = ui.PlatformDispatcher.instance.onError;
+    addTearDown(() {
+      FlutterError.onError = origFlutterError;
+      ui.PlatformDispatcher.instance.onError = origPlatformError;
+    });
     app.main();
     await settle(tester, 8000);
 
