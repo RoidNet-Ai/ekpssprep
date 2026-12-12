@@ -62,6 +62,10 @@ def read_state(tag):
             [(x.get("status"), x.get("versionCodes"), x.get("name"),
               x.get("userFraction")) for x in tr.get("releases", [])],
         )
+        for x in tr.get("releases", []):
+            for n in x.get("releaseNotes", []):
+                print(tag, "RELEASE_NOTE", tr.get("track"),
+                      n.get("language"), repr(n.get("text")))
     b = s.get(f"{B}/edits/{eid}/bundles")
     print(tag, "BUNDLES", b.status_code,
           [x.get("versionCode") for x in b.json().get("bundles", [])] if b.ok else b.text[:300])
@@ -102,9 +106,25 @@ prod = t.json() if t.ok else {}
 print("PROD_TRACK_BEFORE_SEND", t.status_code, json.dumps(prod)[:1000])
 releases = prod.get("releases") or [
     {"name": NAME, "versionCodes": [CODE], "status": "draft"}]
+# Release notes per RoidNet listing skill, from repo changelogs (22.txt).
+import os
+notes = []
+for lang in ("en-US", "ar", "tr-TR"):
+    path = f"fastlane/metadata/android/{lang}/changelogs/{CODE}.txt"
+    if not os.path.exists(path):
+        path = f"fastlane/metadata/android/{lang}/changelogs/default.txt"
+    text = open(path).read().strip()
+    assert 0 < len(text) <= 500, (lang, len(text))
+    notes.append({"language": lang, "text": text})
+    print("NOTE_TO_SET", lang, len(text), repr(text))
+for rel in releases:
+    if CODE in (rel.get("versionCodes") or []):
+        rel["releaseNotes"] = notes
 r = s.put(f"{B}/edits/{eid}/tracks/production",
           json={"track": "production", "releases": releases})
 print("REASSERT_DRAFT_PUT", r.status_code, r.text[:1000])
+v = s.post(f"{B}/edits/{eid}:validate")
+print("VALIDATE_BEFORE_COMMIT", v.status_code, v.text[:2000])
 c = s.post(f"{B}/edits/{eid}:commit",
            params={"changesNotSentForReview": "false"})
 print("COMMIT_SEND_FOR_REVIEW", c.status_code, c.text[:2000])

@@ -11,6 +11,9 @@ if e.status_code==200:
     t=s.get(B+f'/edits/{eid}/tracks'); print('TRACKS',t.status_code)
     for tr in t.json().get('tracks',[]):
         print('TRACK',tr['track'],[(r.get('status'),r.get('versionCodes'),r.get('name')) for r in tr.get('releases',[])])
+        for r in tr.get('releases',[]):
+            for n in r.get('releaseNotes',[]):
+                print('RELEASE_NOTE',tr['track'],n.get('language'),repr(n.get('text')))
     s.delete(B+f'/edits/{eid}')
 r=s.get(B+'/subscriptions'); print('SUBS',r.status_code)
 for x in r.json().get('subscriptions',[]):
