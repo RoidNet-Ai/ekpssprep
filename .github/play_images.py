@@ -10,7 +10,7 @@ e=s.post(B+'/edits',json={}); e.raise_for_status(); eid=e.json()['id']
 M='fastlane/metadata/android'
 for d in sorted(os.listdir(M)):
     code='ar' if d=='ar-SA' else d
-    jobs=[('featureGraphic',[f'{M}/{d}/images/featureGraphic.png']),('phoneScreenshots',sorted(glob.glob(f'{M}/{d}/images/phoneScreenshots/*.png')))]
+    jobs=[('featureGraphic',[f'{M}/{d}/images/featureGraphic.png']),('phoneScreenshots',sorted(glob.glob(f'{M}/{d}/images/phoneScreenshots/*.png'))[:8])  # Play caps phone screenshots at 8 per language (commit 403 above that)]
     for t,files in jobs:
         files=[f for f in files if os.path.exists(f)]
         if not files: print(f'IMAGES {code} {t}: none in repo'); continue
@@ -22,4 +22,4 @@ for d in sorted(os.listdir(M)):
             if r.ok: n+=1
             else: print(f'IMAGES {code} {t}: REJECTED {os.path.basename(f)} {r.status_code} {r.text[:250]!r}')
         print(f'IMAGES {code} {t}: uploaded {n}/{len(files)}')
-r=s.post(f'{B}/edits/{eid}:commit'); print('COMMIT',r.status_code,r.text[:300].replace('\n',' '))
+r=s.post(f'{B}/edits/{eid}:commit'); print('COMMIT',r.status_code,r.text[:300].replace('\n',' ')); sys.exit(0 if r.ok else 1)
