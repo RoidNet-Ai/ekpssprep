@@ -293,7 +293,7 @@ class _PracticePageState extends ConsumerState<PracticePage> {
                 ),
                 onPressed: () async {
                   final i = totalSolved % total;
-                  final locked = !pro && !isQuestionFree(questions[i]);
+                  final locked = !pro && !isQuestionFreeWith(questions[i], _unlocks);
                   if (locked) {
                     context.push('/paywall', extra: 'locked');
                     return;

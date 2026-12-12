@@ -1,10 +1,14 @@
 import '../../core/widgets/native_ad_card.dart';
 import 'dart:convert';
 
+import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+import '../../core/config/iap_config.dart';
 import '../../core/l10n/strings.dart';
+import '../../core/services/ad_service.dart';
+import '../../core/services/purchase_service.dart';
 import '../../core/widgets/exam_text.dart';
 import '../../core/tts/speak.dart';
 import '../../data/missed.dart';
@@ -44,6 +48,107 @@ class _QuestionPageState extends State<QuestionPage> {
   int? _picked;
   bool _recorded = false;
 
+  /// Today's rewarded-ad unlocks per module; null until loaded. The gate
+  /// below consults this so a question opened by a rewarded video today
+  /// stays open, while every other paid question stays locked even when
+  /// RevenueCat never configured (only a real Pro entitlement opens all).
+  Map<String, int>? _unlocks;
+
+  @override
+  void initState() {
+    super.initState();
+    allSectionUnlocks().then((u) {
+      if (mounted) setState(() => _unlocks = u);
+    });
+  }
+
+  /// Rewarded video from the locked screen: grants 10 more questions in
+  /// this module for today, only on the SDK reward callback.
+  Future<void> _offerAd(Question q) async {
+    final size = questionModuleSizes[q.mod] ?? 0;
+    final cap = size - IAPConfig.freeCountFor(size);
+    final used = _unlocks?[q.mod] ?? 0;
+    if (await adGrantsLeft(q.mod) <= 0 || adRoomFor(cap, used) <= 0) {
+      if (mounted) {
+        ScaffoldMessenger.of(context)
+            .showSnackBar(SnackBar(content: Text(context.t('adBonusUsed'))));
+      }
+      return;
+    }
+    var earned = false;
+    final shown = await AdService.showRewarded(onEarned: () {
+      earned = true;
+    });
+    if (earned) await grantSectionUnlocks(q.mod);
+    if (!mounted) return;
+    if (!shown) {
+      context.push('/paywall', extra: 'locked');
+      return;
+    }
+    final u = await allSectionUnlocks();
+    if (mounted) setState(() => _unlocks = u);
+  }
+
+  /// Locked boundary screen: states the module split and offers both ways
+  /// forward (rewarded video +10 today, or Pro). Reached from the list, the
+  /// Continue button, a deep link, and the Next button after the last free
+  /// question, so no route walks a free user through the paid bank.
+  Widget _locked(BuildContext context, Question q) {
+    final t = context.t;
+    final total = questionModuleSizes[q.mod] ?? 0;
+    final free = freeLimitFor(q.mod, _unlocks ?? const {});
+    return Scaffold(
+      appBar: AppBar(title: Text(t(modKey(q.mod)))),
+      body: Center(
+        child: Padding(
+          padding: const EdgeInsets.all(24),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              const Icon(Icons.lock_outline, size: 48),
+              const SizedBox(height: 12),
+              Text(
+                t('unlockAdTitle'),
+                textAlign: TextAlign.center,
+                style: Theme.of(context)
+                    .textTheme
+                    .titleLarge
+                    ?.copyWith(fontWeight: FontWeight.w800),
+              ),
+              const SizedBox(height: 8),
+              Text(t('unlockAdBody'), textAlign: TextAlign.center),
+              const SizedBox(height: 8),
+              Text(
+                t('freeLimitRow', {
+                  'free': '$free',
+                  'total': '$total',
+                  'left': '${total - free}',
+                }),
+                textAlign: TextAlign.center,
+                style: Theme.of(context).textTheme.bodySmall,
+              ),
+              const SizedBox(height: 16),
+              FilledButton.icon(
+                onPressed: () => _offerAd(q),
+                icon: const Icon(Icons.play_circle_outline_rounded),
+                label: Text(t('watchAdUnlock')),
+              ),
+              const SizedBox(height: 8),
+              TextButton(
+                onPressed: () => context.push('/paywall', extra: 'locked'),
+                child: Text(t('seePro')),
+              ),
+              TextButton(
+                onPressed: () => Navigator.of(context).maybePop(),
+                child: Text(t('notNow')),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     final t = context.t;
@@ -58,6 +163,20 @@ class _QuestionPageState extends State<QuestionPage> {
       );
     }
     final q = questions[idx];
+    // Gate at the page itself, not only in the list: the Next button, the
+    // Continue button and any deep link land here, and a paid question must
+    // stay locked on every route. Free questions (and Pro) render at once;
+    // a question beyond the free slice waits for today's ad unlocks, then
+    // either opens (unlocked by a rewarded video) or shows the boundary.
+    if (!PurchaseService.proUnlocked && !isQuestionFree(q)) {
+      if (_unlocks == null) {
+        return Scaffold(
+          appBar: AppBar(title: Text(t(modKey(q.mod)))),
+          body: const Center(child: CircularProgressIndicator()),
+        );
+      }
+      if (!isQuestionFreeWith(q, _unlocks!)) return _locked(context, q);
+    }
     final answered = _picked != null;
     final order = shuffledOrder(q);
     final choiceList = q.choices(lang);
