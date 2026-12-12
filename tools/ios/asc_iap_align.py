@@ -408,7 +408,9 @@ def main():
         s, prices = iap_prices(iap['id'])
         d = {'data': True} if prices else {}
         usa_now = prices.get('USA')
-        reprice = usa_now is not None and abs(float(usa_now) - TARGET_USD[pid]) > 0.005
+        # A schedule whose manual price is not in USA (pro_lifetime was TUR-only)
+        # also needs a fresh USA-based schedule.
+        reprice = usa_now is None or abs(float(usa_now) - TARGET_USD[pid]) > 0.005
         if reprice:
             print(' ', pid, 'USA price', usa_now, '!= target', TARGET_USD[pid], '- repricing')
         if s == 404 or (s < 300 and not d.get('data')) or reprice:
