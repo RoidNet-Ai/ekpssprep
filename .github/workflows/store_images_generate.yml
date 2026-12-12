@@ -1,0 +1,38 @@
+name: Generate store images (10 per locale)
+
+# Regenerates the golden captures and frames 10 store screenshots per locale
+# for Play / iPhone / iPad, then commits the images back to the branch it was
+# dispatched on. Manual only; never submits anything to a store.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  generate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          cache: true
+      - run: flutter pub get
+      - name: Capture golden screens
+        run: flutter test --tags screenshots test/screenshot_test.dart
+      - run: pip install --quiet pillow
+      - name: Frame 10 screenshots per locale and store
+        run: python3 tool/make_store_images.py
+      - name: Commit generated images to this branch
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add test/goldens fastlane/metadata/android store/frames
+          if git diff --cached --quiet; then
+            echo "no image changes"
+          else
+            git commit -m "store: 10 screenshots per locale for Play, iPhone and iPad"
+            git push origin HEAD:${{ github.ref_name }}
+          fi
