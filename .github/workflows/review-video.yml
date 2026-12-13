@@ -1,0 +1,122 @@
+name: App Review screen recording (iOS simulator, external drive)
+
+# Records a human-paced walk for the App Review Resolution Center
+# (Guideline 2.1). The app is built and installed on the simulator, then
+# driven from OUTSIDE with idb taps/swipes (.github/ci/drive_walk.py)
+# while `xcrun simctl io recordVideo` records. No integration test runs
+# inside the app: no test banners, no red tap crosshair, no host cursor.
+# The recording starts on the Home Screen and taps the app icon.
+#
+# Ad hosts are blocked so the UMP consent form never loads (the native
+# pre-prompt modal-blocked the integration-test driver), ATT is
+# pre-granted, and RevenueCat stays reachable so the paywall loads the
+# real plans/prices.
+#
+# This workflow only produces the artifact (video + frames + log). It
+# does NOT send anything: frames are inspected first, then
+# send-review-video.yml delivers the verified file to Telegram.
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  record:
+    runs-on: macos-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          cache: true
+
+      - name: Pub get
+        run: flutter pub get
+
+      - name: Block ad hosts (not RevenueCat)
+        run: |
+          sudo sh -c 'printf "127.0.0.1 googleads.g.doubleclick.net\n127.0.0.1 pagead2.googlesyndication.com\n127.0.0.1 googleads4.g.doubleclick.net\n127.0.0.1 www.googleadservices.com\n127.0.0.1 admob-gmats.uc.r.appspot.com\n127.0.0.1 fundingchoicesmessages.google.com\n" >> /etc/hosts'
+
+      - name: Boot iPhone simulator
+        run: |
+          UDID=$(xcrun simctl list devices available | grep -E "iPhone [0-9]+ Pro Max" | tail -1 | sed -E 's/^ *(.*) \(([0-9A-F-]{36})\).*/\2/')
+          echo "UDID=$UDID" >> "$GITHUB_ENV"
+          xcrun simctl list devices available | grep -E "iPhone [0-9]+ Pro Max" | tail -1
+          xcrun simctl boot "$UDID" || true
+          xcrun simctl bootstatus "$UDID" -b || sleep 30
+          xcrun simctl privacy "$UDID" grant tracking com.roidnet.ekpssprep || true
+          xcrun simctl privacy "$UDID" grant notifications com.roidnet.ekpssprep || true
+          xcrun simctl status_bar "$UDID" override --time "9:41" --batteryState charged --batteryLevel 100 --cellularBars 4 --wifiBars 3 || true
+
+      - name: Install idb (external tap/swipe driver)
+        run: |
+          brew tap facebook/fb
+          brew trust facebook/fb || brew trust --formula facebook/fb/idb-companion || true
+          brew install idb-companion
+          pip3 install --quiet fb-idb || pip3 install --quiet --break-system-packages fb-idb
+          which idb idb_companion
+          idb connect "$UDID" || true
+          idb list-targets || true
+
+      - name: Build app (simulator, debug)
+        run: |
+          flutter build ios --simulator --debug --dart-define-from-file=revenuecat.dart_defines.json
+          ls build/ios/iphonesimulator/Runner.app
+
+      - name: Install app (fresh install, onboarding included)
+        run: |
+          xcrun simctl install "$UDID" build/ios/iphonesimulator/Runner.app
+          xcrun simctl privacy "$UDID" grant tracking com.roidnet.ekpssprep || true
+          xcrun simctl terminate "$UDID" com.roidnet.ekpssprep || true
+
+      - name: Record externally-driven walk
+        run: |
+          mkdir -p out
+          rm -f /tmp/review_raw.mov
+          set +e
+          python3 .github/ci/drive_walk.py 2>&1 | tee out/walk.log
+          WALK_RC=${PIPESTATUS[0]}
+          set -e
+          echo "walk rc=$WALK_RC"
+          ls -la /tmp/review_raw.mov
+          grep -E "STEP|PAYWALL|FATAL" out/walk.log || true
+          if [ "$WALK_RC" != "0" ]; then echo "::error::walk failed rc=$WALK_RC"; exit 1; fi
+
+      - name: Compress, verify, extract frames
+        run: |
+          command -v ffmpeg >/dev/null || brew install ffmpeg
+          RAW_DUR=$(ffprobe -v error -show_entries format=duration -of csv=p=0 /tmp/review_raw.mov)
+          echo "raw duration=$RAW_DUR"
+          REC_MS=$(grep -oE "REC_START_EPOCH=[0-9.]+" out/walk.log | tail -1 | cut -d= -f2)
+          END_MS=$(grep -oE "END_EPOCH=[0-9.]+" out/walk.log | tail -1 | cut -d= -f2)
+          echo "rec=$REC_MS end=$END_MS"
+          CLIP_END=$(python3 -c "print(f'{float("$END_MS")-float("$REC_MS")+2:.2f}')")
+          python3 .github/ci/freeze_trim.py /tmp/review_raw.mov out/ekpssprep-app-review.mp4 0 "$CLIP_END"
+          DUR=$(ffprobe -v error -show_entries format=duration -of csv=p=0 out/ekpssprep-app-review.mp4)
+          SIZE=$(stat -f%z out/ekpssprep-app-review.mp4)
+          echo "VIDEO duration=${DUR}s size=${SIZE} bytes"
+          ffprobe -v error -show_entries stream=codec_name,width,height -of default=noprint_wrappers=1 out/ekpssprep-app-review.mp4
+          python3 - "$DUR" <<'PY'
+          import subprocess, sys
+          dur = float(sys.argv[1])
+          times = [0.5, 5, 15, dur / 2, max(0, dur - 6), max(0, dur - 0.7)]
+          names = ["frame-first.jpg", "frame-5s.jpg", "frame-15s.jpg",
+                   "frame-mid.jpg", "frame-penult.jpg", "frame-last.jpg"]
+          for t, name in zip(times, names):
+              subprocess.run(["ffmpeg", "-y", "-v", "error", "-ss", str(t),
+                              "-i", "out/ekpssprep-app-review.mp4",
+                              "-frames:v", "1", f"out/{name}"], check=False)
+              print(name, round(t, 1))
+          PY
+          ls -la out/
+
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: app-review-video
+          path: out/
+          if-no-files-found: error
+          retention-days: 14
