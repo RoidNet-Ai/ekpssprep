@@ -13,6 +13,7 @@ Layout coordinates are for iPhone Pro Max (440x956 pt); checkpoints use
 `idb ui describe-all` substring label matching.
 """
 import json
+import re
 import os
 import subprocess
 import sys
@@ -289,7 +290,10 @@ def main():
     tiles = []
     for e in els:
         x, y, fw, fh = frame_of(e)
-        if fw > W * 0.7 and 180 < y < 820 and label_of(e):
+        # Question tiles only: numbered label, tall row. (The free
+        # banner row above them is short and must not be tapped.)
+        if fw > W * 0.7 and fh >= 60 and 180 < y < 820 and \
+                re.match(r"^\d+\n", label_of(e)):
             tiles.append((y, e))
     tiles.sort(key=lambda t: t[0])
     print("STEP tile candidates:",
@@ -299,7 +303,7 @@ def main():
         tap_xy(x, y, settle=2.8, what="first free question")
     else:
         tap_xy(220, 300, settle=2.8, what="first question fallback")
-    els = checkpoint(["Why:", "A", "B"], timeout=25)
+    els = checkpoint("Question 1 of", timeout=25)
     print("STEP question labels:",
           [(label_of(e)[:50], [round(v) for v in frame_of(e)])
            for e in els if label_of(e)][:25], flush=True)
