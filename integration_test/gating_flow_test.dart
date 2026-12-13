@@ -56,6 +56,16 @@ void main() {
     await settle(t);
   }
 
+  // The practice list keeps its scroll offset when the module changes, so a
+  // module can open already scrolled past the row a step is looking for, and
+  // scrollTo only drags one way. Three long drags put it back at the top.
+  Future<void> toTop(WidgetTester t) async {
+    for (var i = 0; i < 3; i++) {
+      await t.drag(listScrollable(), const Offset(0, 3000));
+      await settle(t, 350);
+    }
+  }
+
   // module name -> (free, total, locked) at 35% per module capped at 100.
   const modules = <String, (int, int, int)>{
     'Turkish': (86, 247, 161),
@@ -109,11 +119,7 @@ void main() {
 
       await scrollTo(tester, find.text(entry.key));
       await tapFinder(tester, find.text(entry.key).first);
-      // The practice list keeps its scroll offset when the module changes, so
-      // the free-count banner can sit above the visible rows: go back to the
-      // top before reading it.
-      await tester.drag(listScrollable(), const Offset(0, 4000));
-      await settle(tester);
+      await toTop(tester);
       await until(tester, find.text('Free version: first $free questions unlocked'));
       expect(find.text('Free version: first $free questions unlocked'),
           findsOneWidget,
@@ -146,6 +152,7 @@ void main() {
     // (2) Turkish list: boundary row + lock icons from question 87 onward.
     await scrollTo(tester, find.text('Turkish'));
     await tapFinder(tester, find.text('Turkish').first);
+    await toTop(tester);
     await scrollTo(tester, find.text('Free questions end here'));
     expect(find.text('86 of 247 questions are free, 161 locked.'),
         findsOneWidget,
