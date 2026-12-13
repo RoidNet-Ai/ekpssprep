@@ -88,6 +88,10 @@ Future<int> untilAny(
 Future<void> walk(Future<void> Function() body) async {
   final origFlutterError = FlutterError.onError;
   final origPlatformError = ui.PlatformDispatcher.instance.onError;
+  // main() replaces this one too, and the binding asserts it is unchanged
+  // when the test ends: "The value of ErrorWidget.builder was changed by the
+  // test" is the same class of masking as the FlutterError.onError assert.
+  final origErrorWidgetBuilder = ErrorWidget.builder;
   try {
     await body();
   } catch (error, stack) {
@@ -104,6 +108,7 @@ Future<void> walk(Future<void> Function() body) async {
   } finally {
     FlutterError.onError = origFlutterError;
     ui.PlatformDispatcher.instance.onError = origPlatformError;
+    ErrorWidget.builder = origErrorWidgetBuilder;
   }
 }
 
