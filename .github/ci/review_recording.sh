@@ -88,13 +88,6 @@ sleep 2.2
 tap 540 2100
 sleep 8
 shot 04-home; alive home
-if ! a shell pidof $PKG >/dev/null; then
-  echo "::error::app died after onboarding Start; aborting early" | tee -a "$LOG"
-  timeout 10 adb devices >>"$LOG" 2>&1
-  tail -100 review-recording/logcat-live.txt >>"$LOG" 2>/dev/null
-  ls -l review-recording/
-  exit 1
-fi
 
 echo "=== browse subjects (free counts) ==="
 swipe_up; sleep 3.0
