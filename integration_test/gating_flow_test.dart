@@ -1,4 +1,3 @@
-import 'package:ekpssprep/features/splash/splash_page.dart';
 import 'package:ekpssprep/main.dart' as app;
 // The app builds its widgets from package:material_ui, which is a different
 // widget set from flutter/material: its FilledButton, CircleAvatar, ListTile and
@@ -74,9 +73,14 @@ void main() {
     // binding asserts they are restored before it reports a failure.
     app.main();
     // The splash draws first and its boot work finishes after the frame that
-    // built it, so the screen it opens needs a pump of its own.
-    await untilGone(tester, find.byType(SplashPage));
-    await settle(tester, 1500);
+    // built it, and the tree is empty until that first frame, so wait for a
+    // real screen rather than for the splash to be gone.
+    final booted = await untilAny(tester, [
+      find.text('Study at your pace'),
+      find.text('Practice questions'),
+      find.byIcon(Icons.close),
+    ], timeout: const Duration(seconds: 60));
+    if (booted < 0) fail('the app never left the splash screen');
 
     // Fresh install: walk onboarding if it is showing.
     if (find.text('Study at your pace').evaluate().isNotEmpty) {
@@ -105,6 +109,11 @@ void main() {
 
       await scrollTo(tester, find.text(entry.key));
       await tapFinder(tester, find.text(entry.key).first);
+      // The practice list keeps its scroll offset when the module changes, so
+      // the free-count banner can sit above the visible rows: go back to the
+      // top before reading it.
+      await tester.drag(listScrollable(), const Offset(0, 4000));
+      await settle(tester);
       await until(tester, find.text('Free version: first $free questions unlocked'));
       expect(find.text('Free version: first $free questions unlocked'),
           findsOneWidget,

@@ -1,4 +1,3 @@
-import 'package:ekpssprep/features/splash/splash_page.dart';
 import 'package:ekpssprep/main.dart' as app;
 // The app builds its widgets from package:material_ui, whose FilledButton is a
 // different class from flutter/material's, so a finder on the latter finds
@@ -29,9 +28,14 @@ void main() {
     // binding asserts they are restored before it reports a failure.
     app.main();
     // The splash draws first and its boot work finishes after the frame that
-    // built it, so the screen it opens needs a pump of its own.
-    await untilGone(tester, find.byType(SplashPage));
-    await settle(tester, 1500);
+    // built it, and the tree is empty until that first frame, so wait for a
+    // real screen rather than for the splash to be gone.
+    final booted = await untilAny(tester, [
+      find.text('Study at your pace'),
+      find.text('Practice questions'),
+      find.byIcon(Icons.close),
+    ], timeout: const Duration(seconds: 60));
+    if (booted < 0) fail('the app never left the splash screen');
 
     // Page 1
     expect(find.text('Study at your pace'), findsOneWidget,

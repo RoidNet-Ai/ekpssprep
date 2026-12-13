@@ -53,24 +53,25 @@ Future<void> scrollUntilFound(
   fail('never scrolled into view: $finder');
 }
 
-/// Waits for [finder] to stop matching, then returns.
+/// Index of the first finder that matches within [timeout], or -1.
 ///
-/// The splash is drawn first and its boot work finishes after the frame that
-/// built it, so the screen it navigates to needs a pump of its own. A fixed
-/// delay followed by one pump reads a splash that is doing its job as an app
-/// that never left it.
-Future<void> untilGone(
+/// The tree is empty until the app draws its first frame, so "the splash is
+/// gone" is true before anything has been built. Waiting for a real screen
+/// avoids reading an empty tree as a finished boot.
+Future<int> untilAny(
   WidgetTester tester,
-  Finder finder, {
+  List<Finder> finders, {
   Duration timeout = const Duration(seconds: 30),
   Duration step = const Duration(milliseconds: 200),
 }) async {
   final deadline = tester.binding.clock.now().add(timeout);
   while (tester.binding.clock.now().isBefore(deadline)) {
+    for (var i = 0; i < finders.length; i++) {
+      if (finders[i].evaluate().isNotEmpty) return i;
+    }
     await tester.pump(step);
-    if (finder.evaluate().isEmpty) return;
   }
-  fail('still there after ${timeout.inSeconds}s: $finder');
+  return -1;
 }
 
 /// Runs a walk and puts the app's error plumbing back however it ends.
