@@ -66,6 +66,11 @@ android {
         debug {
             manifestPlaceholders["admobApplicationId"] = admobTestId
         }
+        // Profile (AOT, debug signing) is used for emulator evidence
+        // recordings; without the placeholder the manifest merger fails.
+        getByName("profile") {
+            manifestPlaceholders["admobApplicationId"] = admobTestId
+        }
         release {
             manifestPlaceholders["admobApplicationId"] = admobAppId
             // A release build must not ship an empty or Google-test AdMob app id.
