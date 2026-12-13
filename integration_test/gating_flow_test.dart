@@ -3,6 +3,8 @@ import 'dart:ui' as ui;
 import 'package:ekpssprep/main.dart' as app;
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+
+import 'device_wait.dart';
 import 'package:integration_test/integration_test.dart';
 
 /// Free-tier gating on a real device/emulator, fresh install, no purchase:
@@ -102,6 +104,7 @@ void main() {
 
       await scrollTo(tester, find.text(entry.key));
       await tapFinder(tester, find.text(entry.key).first);
+      await until(tester, find.text('Free version: first $free questions unlocked'));
       expect(find.text('Free version: first $free questions unlocked'),
           findsOneWidget,
           reason: '${entry.key} list must state the free count');
@@ -112,9 +115,11 @@ void main() {
         matching: find.byType(ListTile),
       );
       await tapFinder(tester, firstTile.first);
-      // Answer options A-D are present and tappable.
+      // Answer options A-D are present and tappable. The question page loads
+      // its bank through a platform channel, so wait for the options.
       final choiceA = find.descendant(
           of: find.byType(CircleAvatar), matching: find.text('A'));
+      await until(tester, choiceA);
       expect(choiceA, findsOneWidget,
           reason: 'first ${entry.key} question must show answer options');
       await tapFinder(tester, choiceA);
@@ -172,7 +177,7 @@ void main() {
     await tapFinder(tester, choiceA);
     await scrollTo(tester, find.text('Next'));
     await tapFinder(tester, find.text('Next'));
-    await settle(tester, 4000);
+    await until(tester, find.text('This question is locked'));
     expect(find.text('This question is locked'), findsOneWidget,
         reason: 'Next after the last free question must hit the lock');
     expect(
@@ -187,7 +192,9 @@ void main() {
     debugPrint('GATING STAGE: // (5) Paywall');
     // (5) Paywall compare card states the free allowance.
     await tapFinder(tester, find.text('See Pro plans'));
-    await settle(tester, 4000);
+    // The paywall loads its offerings over the network; wait for it to be up
+    // rather than for a fixed four seconds.
+    await until(tester, find.byIcon(Icons.close));
     await scrollTo(
         tester, find.text('35% of each subject, up to 100'));
     expect(find.text('35% of each subject, up to 100'), findsOneWidget,

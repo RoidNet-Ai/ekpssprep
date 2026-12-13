@@ -3,6 +3,8 @@ import 'dart:ui' as ui;
 import 'package:ekpssprep/main.dart' as app;
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+
+import 'device_wait.dart';
 import 'package:integration_test/integration_test.dart';
 
 /// Runs the real app on a real Android device/emulator. This is the only
@@ -43,7 +45,9 @@ void main() {
         reason: 'tapping Next on page 2 must show page 3');
 
     await tester.tap(find.byType(FilledButton));
-    await settle(tester, 6000);
+    // Onboarding completion writes the preference through a platform channel,
+    // so the home screen can be a frame away after the delay has run out.
+    await until(tester, find.text('Practice questions'));
     expect(find.text('Practice questions'), findsOneWidget,
         reason: 'tapping Start must reach the home screen');
     FlutterError.onError = origFlutterError;
