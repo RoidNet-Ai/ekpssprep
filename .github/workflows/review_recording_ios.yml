@@ -1,0 +1,84 @@
+name: App Review screen recording (iOS simulator)
+
+# Guideline 2.1 evidence recording on an iOS simulator: simctl recordVideo
+# captures while an integration test drives the real app with human-like
+# pacing (onboarding, free question + explanation, locked mock, paywall,
+# settings). The Android emulator route kept dying mid-flow / ANR dialogs.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  record:
+    runs-on: macos-latest
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          cache: true
+      - name: Boot iPhone simulator
+        id: sim
+        run: |
+          UDID=$(python3 - <<'PY'
+          import json, subprocess
+          out = subprocess.check_output(
+              ["xcrun", "simctl", "list", "devices", "available", "-j"])
+          devices = json.loads(out)["devices"]
+          best = None
+          for runtime, devs in devices.items():
+              if "iOS" not in runtime:
+                  continue
+              for d in devs:
+                  if not d.get("isAvailable", True):
+                      continue
+                  name = d["name"]
+                  if not name.startswith("iPhone"):
+                      continue
+                  score = (runtime, name)
+                  if best is None or score > best[0]:
+                      best = (score, d["udid"], name, runtime)
+          print(best[1])
+          import sys
+          print(f"{best[2]} {best[3]}", file=sys.stderr)
+          PY
+          )
+          echo "udid=$UDID" >> "$GITHUB_OUTPUT"
+          xcrun simctl boot "$UDID" || true
+          xcrun simctl bootstatus "$UDID" -b
+          xcrun simctl privacy "$UDID" grant tracking com.roidnet.ekpssprep || true
+          xcrun simctl privacy "$UDID" grant notifications com.roidnet.ekpssprep || true
+          xcrun simctl status_bar "$UDID" override --time "9:41" \
+            --batteryState charged --batteryLevel 100 || true
+      - name: Record review flow
+        run: |
+          mkdir -p review-recording
+          flutter pub get
+          xcrun simctl io "${{ steps.sim.outputs.udid }}" recordVideo \
+            --codec=h264 --force review-recording/raw.mp4 &
+          REC_PID=$!
+          sleep 2
+          set +e
+          flutter test integration_test/review_recording_test.dart \
+            -d "${{ steps.sim.outputs.udid }}" \
+            --dart-define-from-file=revenuecat.dart_defines.json \
+            2>&1 | tee review-recording/flutter-test.log
+          TEST_RC=${PIPESTATUS[0]}
+          set -e
+          sleep 2
+          kill -INT $REC_PID || true
+          wait $REC_PID || true
+          ls -l review-recording/
+          echo "flutter test rc=$TEST_RC"
+          test -s review-recording/raw.mp4
+          exit $TEST_RC
+      - name: Upload recording
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: review-recording-ios
+          path: review-recording/
+          if-no-files-found: warn
