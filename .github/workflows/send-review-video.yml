@@ -30,6 +30,11 @@ jobs:
           gh run download "${{ github.event.inputs.run_id }}" --repo "${{ github.repository }}" --name app-review-video --dir out
           ls -la out/
           test -f out/ekpssprep-app-review.mp4
+          # Frame-QC trim for run 49152106141: drop 2.2s blank launch head
+          # and the tail where a plan tap opened the Apple sign-in sheet.
+          ffmpeg -y -v error -ss 2.2 -to 159.5 -i out/ekpssprep-app-review.mp4 -c:v libx264 -preset medium -crf 23 -pix_fmt yuv420p -movflags +faststart -an out/final.mp4
+          mv out/final.mp4 out/ekpssprep-app-review.mp4
+          ffprobe -v error -show_entries format=duration,size -of default=noprint_wrappers=1 out/ekpssprep-app-review.mp4
       - uses: actions/setup-python@v5
         with:
           python-version: '3.x'
