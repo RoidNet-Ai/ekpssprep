@@ -45,7 +45,14 @@ a shell input tap 540 1350
 sleep 3
 a shell am force-stop $PKG
 a shell pm clear $PKG
+# The launcher ANR recurs during recording and blocks taps for most of
+# the video (run 49126207577). Remove it from the picture: app becomes
+# the home activity and Pixel Launcher is disabled for this user.
+a shell cmd package set-home-activity $PKG/.MainActivity
+a shell pm disable-user --user 0 com.google.android.apps.nexuslauncher
 sleep 5
+a shell input tap 540 1350
+sleep 2
 a shell input tap 540 1350
 sleep 2
 a logcat -c
