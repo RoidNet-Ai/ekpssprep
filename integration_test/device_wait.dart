@@ -53,6 +53,26 @@ Future<void> scrollUntilFound(
   fail('never scrolled into view: $finder');
 }
 
+/// Waits for [finder] to stop matching, then returns.
+///
+/// The splash is drawn first and its boot work finishes after the frame that
+/// built it, so the screen it navigates to needs a pump of its own. A fixed
+/// delay followed by one pump reads a splash that is doing its job as an app
+/// that never left it.
+Future<void> untilGone(
+  WidgetTester tester,
+  Finder finder, {
+  Duration timeout = const Duration(seconds: 30),
+  Duration step = const Duration(milliseconds: 200),
+}) async {
+  final deadline = tester.binding.clock.now().add(timeout);
+  while (tester.binding.clock.now().isBefore(deadline)) {
+    await tester.pump(step);
+    if (finder.evaluate().isEmpty) return;
+  }
+  fail('still there after ${timeout.inSeconds}s: $finder');
+}
+
 /// Runs a walk and puts the app's error plumbing back however it ends.
 ///
 /// `FirebaseService.init()` replaces `FlutterError.onError` and

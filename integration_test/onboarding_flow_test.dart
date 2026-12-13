@@ -1,3 +1,4 @@
+import 'package:ekpssprep/features/splash/splash_page.dart';
 import 'package:ekpssprep/main.dart' as app;
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -24,7 +25,10 @@ void main() {
     // however this body ends: FirebaseService.init() replaces both, and the
     // binding asserts they are restored before it reports a failure.
     app.main();
-    await settle(tester, 8000);
+    // The splash draws first and its boot work finishes after the frame that
+    // built it, so the screen it opens needs a pump of its own.
+    await untilGone(tester, find.byType(SplashPage));
+    await settle(tester, 1500);
 
     // Page 1
     expect(find.text('Study at your pace'), findsOneWidget,
