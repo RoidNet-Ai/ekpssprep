@@ -7,25 +7,27 @@
 # Pro). Fixed coordinates for the Pixel 5 profile (1080x2340); Flutter
 # exposes no uiautomator text here and dumps hang, so no dump-based taps.
 #
-# Recording is HOST-side via the emulator console (`adb emu record`), not
-# guest `screenrecord`: two earlier runs with screenrecord on the
-# swiftshader emulator produced empty screencaps after onboarding, no mp4,
-# and a hung adb (45-min job timeout). The same emulator without
-# screenrecord passes the device smoke. Every adb call is timeout-wrapped
-# so a wedged adb can never hang the job again.
+# Three earlier runs died the same way: the API 30 swiftshader emulator
+# itself died ~10 s after tapping onboarding Start (home load), with or
+# without guest screenrecord — screencaps empty, adb device offline, no
+# video. The emulator console has no `record` command (KO: unknown
+# command). This version runs an API 34 guest (gfxstream stability),
+# guest screenrecord at reduced 720x1560/2.5 Mbps, half-speed animations,
+# live logcat streamed to the host so crash evidence survives emulator
+# death, timeout-wrapped adb calls, and a fast abort if the device dies.
 set +e
 mkdir -p review-recording
 PKG=com.roidnet.ekpssprep
-RAW="$PWD/review-recording/raw.webm"
+RAW="review-recording/ekpssprep-review-recording.mp4"
 LOG=review-recording/record.log
 : > "$LOG"
 
 a() { timeout 25 adb "$@"; }
 
 a wait-for-device
-a shell settings put global window_animation_scale 1
-a shell settings put global transition_animation_scale 1
-a shell settings put global animator_duration_scale 1
+a shell settings put global window_animation_scale 0.5
+a shell settings put global transition_animation_scale 0.5
+a shell settings put global animator_duration_scale 0.5
 a shell cmd connectivity airplane-mode enable || a shell settings put global airplane_mode_on 1
 sleep 3
 
@@ -46,9 +48,10 @@ tap() { a shell input tap "$1" "$2"; }
 swipe_up() { a shell input swipe 540 1750 540 950 650; }
 swipe_down() { a shell input swipe 540 950 540 1750 650; }
 
-echo "=== start host-side recording, cold launch ===" | tee -a "$LOG"
-timeout 20 adb emu record start --time-limit 300 "$RAW" >>"$LOG" 2>&1
-echo "record start rc=$?" >>"$LOG"
+timeout 10 adb logcat -c
+adb logcat -v time > review-recording/logcat-live.txt 2>&1 &
+echo "=== start guest screenrecord (720x1560), cold launch ===" | tee -a "$LOG"
+adb shell "screenrecord --size 720x1560 --bit-rate 2500000 --time-limit 170 /sdcard/review.mp4" >>"$LOG" 2>&1 &
 sleep 1.5
 a shell am start -n $PKG/.MainActivity
 sleep 15
@@ -67,6 +70,13 @@ sleep 2.2
 tap 540 2100
 sleep 8
 shot 04-home; alive home
+if [ ! -s review-recording/04-home.png ]; then
+  echo "::error::device died or home never rendered; aborting early" | tee -a "$LOG"
+  timeout 10 adb devices >>"$LOG" 2>&1
+  tail -100 review-recording/logcat-live.txt >>"$LOG" 2>/dev/null
+  ls -l review-recording/
+  exit 1
+fi
 
 echo "=== browse subjects (free counts) ==="
 swipe_up; sleep 3.0
@@ -122,9 +132,10 @@ shot 18-settings-scroll
 sleep 2.5
 
 echo "=== stop recording ===" | tee -a "$LOG"
-timeout 20 adb emu record stop >>"$LOG" 2>&1
-echo "record stop rc=$?" >>"$LOG"
-sleep 3
+a shell pkill -INT screenrecord
+sleep 5
+timeout 60 adb pull /sdcard/review.mp4 "$RAW" >>"$LOG" 2>&1
+echo "pull rc=$?" >>"$LOG"
 ls -l review-recording/ | tee -a "$LOG"
 timeout 30 adb logcat -d -v time > review-recording/logcat.txt
 grep -A5 "FATAL EXCEPTION" review-recording/logcat.txt | head -30
@@ -133,5 +144,5 @@ if [ -s "$RAW" ]; then
   echo "RECORDING_OK $(stat -c%s "$RAW") bytes"
   exit 0
 fi
-echo "::error::host-side recording produced no file"
+echo "::error::screenrecord produced no file"
 exit 1
