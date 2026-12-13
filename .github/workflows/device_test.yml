@@ -13,10 +13,10 @@ on:
   workflow_dispatch:
     inputs:
       run_integration:
-        description: 'Also run onboarding+gating integration tests (slow; smoke is the gate)'
+        description: 'Run the onboarding+gating integration tests. Leave true: with false the job runs the smoke and then fails, because a green run that skipped the walk is a lie.'
         type: boolean
         required: false
-        default: false
+        default: true
   pull_request:
     paths:
       - '.github/workflows/device_test.yml'
@@ -59,7 +59,9 @@ jobs:
           sudo udevadm control --reload-rules
           sudo udevadm trigger --name-match=kvm
 
-      - name: Integration test + fresh install/launch smoke on emulator
+      # The name states what this step does when the input is turned off, so a
+      # green cannot be read as a walk that never happened.
+      - name: ${{ inputs.run_integration && 'Device walk: integration tests + smoke' || 'Smoke only, walk skipped (this job fails on purpose)' }}
         uses: reactivecircus/android-emulator-runner@v2
         env:
           RUN_INTEGRATION: ${{ inputs.run_integration }}

@@ -74,10 +74,14 @@ if grep -A5 "FATAL EXCEPTION" device-evidence/logcat.txt \
 fi
 
 if [ "$RUN_INTEGRATION" != "true" ]; then
-  echo "=== integration tests skipped (dispatch with run_integration=true to run them) ==="
+  # The smoke above is real evidence, but this job exists to walk the app. A
+  # green run that skipped the walk reads as proof it did not produce, so it
+  # fails, and the evidence is still uploaded.
+  echo "::error::integration tests were turned off for this dispatch, so this job does not report success. Dispatch with run_integration=true."
+  echo "=== smoke only: the walk did not run ==="
   ls -l device-evidence/
-  echo "device test status: $STATUS"
-  exit $STATUS
+  echo "device test status: 1 (walk skipped)"
+  exit 1
 fi
 echo "=== integration test: onboarding flow ==="
 timeout --signal=TERM 420 flutter test integration_test/onboarding_flow_test.dart \
@@ -100,6 +104,19 @@ if [ "${PIPESTATUS[0]}" -ne 0 ]; then
   adb exec-out screencap -p > device-evidence/08-gating-failure.png || true
   adb logcat -d -v time > device-evidence/logcat_gating_failure.txt || true
 fi
+
+# A walk that was asked for has to have produced test results. If flutter test
+# died before running anything, the two logs exist and say nothing, and a green
+# job would claim a walk that never happened.
+for f in device-evidence/integration_onboarding.log device-evidence/integration_gating.log; do
+  if [ ! -s "$f" ]; then
+    echo "::error::$f is empty: the walk did not run"
+    STATUS=1
+  elif ! grep -qE "All tests passed|Some tests failed|\+[0-9]+ ?-[0-9]+" "$f"; then
+    echo "::error::$f carries no test result line, so the walk cannot be read as having run"
+    STATUS=1
+  fi
+done
 
 ls -l device-evidence/
 echo "device test status: $STATUS"
