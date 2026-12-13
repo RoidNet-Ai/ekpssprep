@@ -12,7 +12,7 @@ library;
 
 import 'dart:ui' as ui;
 
-import 'package:flutter/widgets.dart';
+import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 /// Waits for the screen a tap was supposed to reach, then returns.
