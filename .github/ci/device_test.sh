@@ -112,7 +112,7 @@ for f in device-evidence/integration_onboarding.log device-evidence/integration_
   if [ ! -s "$f" ]; then
     echo "::error::$f is empty: the walk did not run"
     STATUS=1
-  elif ! grep -qE "All tests passed|Some tests failed|\+[0-9]+ ?-[0-9]+" "$f"; then
+  elif ! grep -qE "All tests passed|Some tests failed|[0-9]+ tests? passed|\+[0-9]+ ?-[0-9]+" "$f"; then
     echo "::error::$f carries no test result line, so the walk cannot be read as having run"
     STATUS=1
   fi
