@@ -20,6 +20,11 @@ if (keystorePropertiesFile.exists()) {
     keystorePropertiesFile.inputStream().use { keystoreProperties.load(it) }
 }
 
+// Use the same resolved ID for the release manifest and its build guard.
+val releaseAdmobAppId = providers.gradleProperty("ADMOB_APP_ID_ANDROID")
+    .map { it.trim() }
+    .orElse("")
+
 android {
     namespace = "com.roidnet.ekpssprep"
     compileSdk = 37
@@ -55,34 +60,16 @@ android {
     }
 
     buildTypes {
-        // AdMob app id: Google's public test id unless the pipeline passes
-        // -PADMOB_APP_ID_ANDROID=ca-app-pub-xxxx~yyyy (real id, release only).
-        val admobTestId = "ca-app-pub-3940256099942544~3347511713"
-        // takeIf, not ?:: a property that arrives as an empty string is treated as
-        // missing, because "?: " alone only fires on null and let "" through, which
-        // made MobileAds throw at start before any app code ran.
-        val admobAppId = (project.findProperty("ADMOB_APP_ID_ANDROID") as String?)
-            ?.takeIf { it.isNotEmpty() } ?: admobTestId
         debug {
-            manifestPlaceholders["admobApplicationId"] = admobTestId
+            manifestPlaceholders["admobApplicationId"] = "ca-app-pub-3940256099942544~3347511713"
         }
         // Profile (AOT, debug signing) is used for emulator evidence
         // recordings; without the placeholder the manifest merger fails.
         getByName("profile") {
-            manifestPlaceholders["admobApplicationId"] = admobTestId
+            manifestPlaceholders["admobApplicationId"] = "ca-app-pub-3940256099942544~3347511713"
         }
         release {
-            manifestPlaceholders["admobApplicationId"] = admobAppId
-            // A release build must not ship an empty or Google-test AdMob app id.
-            // An empty id throws at MobileAds init before any app code runs, and the
-            // test id earns nothing while looking like it works. Fail the build here.
-            if (gradle.startParameter.taskNames.any { it.contains("elease") } &&
-                (admobAppId.isBlank() || admobAppId == admobTestId)
-            ) {
-                throw GradleException(
-                    "Release build refused: AdMob app id resolves to '" + admobAppId + "'"
-                )
-            }
+            manifestPlaceholders["admobApplicationId"] = releaseAdmobAppId.get()
             isMinifyEnabled = true
             isShrinkResources = true
             proguardFiles(
@@ -98,6 +85,25 @@ android {
         }
     }
 }
+
+// Refuse an invalid AdMob ID before processing or packaging a release.
+val requireAdmobAppIdForRelease by tasks.registering {
+    inputs.property("admobAppId", releaseAdmobAppId)
+    doLast {
+        val id = inputs.properties.getValue("admobAppId") as String
+        if (!id.matches(Regex("ca-app-pub-[0-9]{16}~[0-9]{10}")) ||
+            id.startsWith("ca-app-pub-3940256099942544~")
+        ) {
+            throw GradleException(
+                "Release build requires a real AdMob app ID via -PADMOB_APP_ID_ANDROID."
+            )
+        }
+    }
+}
+
+tasks.matching {
+    it.name == "preReleaseBuild" || it.name == "assembleRelease" || it.name == "bundleRelease"
+}.configureEach { dependsOn(requireAdmobAppIdForRelease) }
 
 kotlin {
     compilerOptions {
