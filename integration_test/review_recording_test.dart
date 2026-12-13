@@ -26,6 +26,15 @@ void main() {
   }
 
   Future<void> tapAndPause(WidgetTester t, Finder f, int ms) async {
+    // A native UMP/ATT pre-prompt ("Our app wants to stay free for you",
+    // Continue button centred ~55% down) can modal-block Flutter taps;
+    // it is a platform view, invisible to finders. Dismiss by coordinates
+    // and retry once.
+    if (f.hitTestable().evaluate().isEmpty) {
+      final size = t.view.physicalSize / t.view.devicePixelRatio;
+      await t.tapAt(Offset(size.width / 2, size.height * 0.61));
+      await pause(t, 3000);
+    }
     await t.tap(f.hitTestable().first);
     await pause(t, ms);
   }
