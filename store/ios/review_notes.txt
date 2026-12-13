@@ -1,0 +1,25 @@
+PURPOSE AND AUDIENCE
+EKPSS Prep helps adult candidates in Türkiye prepare for the EKPSS, the Turkish public-sector recruitment exam for candidates with disabilities. The app provides original practice questions with explanations, timed mock exams, and study cards. The interface is available in Turkish, English, and Arabic. Accessibility features include high-contrast theme, adjustable text size, extra-time options in mock exams, and read-aloud.
+
+CONTENT
+1,111 original questions across five subjects: Turkish (247), Mathematics (272), History (212), Citizenship (202), and Geography (178). Every question includes an explanation. Mock exams contain 30 questions with optional extra time.
+
+HOW TO ACCESS FEATURES (NO LOGIN)
+No account, registration, or login is required. All free content opens immediately after the first-launch onboarding. From the home screen, open any subject to start answering free questions; tap a locked question to see the lock screen and paywall. Mock exams are reached from the home screen and require Pro.
+
+FREE TIER AND PAID CONTENT
+Free: 35% of each subject, up to 100 questions per subject (388 questions total). Watching a rewarded video (Google AdMob) unlocks 10 additional questions in that subject per day, within daily limits. Pro unlocks all 1,111 questions and the mock exams, and removes ads.
+
+IN-APP PURCHASES
+All products unlock the same Pro entitlement described above:
+- pro_weekly, pro_monthly, pro_yearly, pro_yrdisc: auto-renewable subscriptions (weekly, monthly, yearly, and discounted yearly).
+- pro_lifetime, pro_lifetime_discount: one-time purchases (lifetime Pro; the discount variant is promotional pricing for the same access).
+
+EXTERNAL SERVICES
+RevenueCat manages purchase state and entitlements. Firebase is used for analytics and crash reporting. Google AdMob serves ads; the App Tracking Transparency prompt is shown before any tracking, and ads are non-personalized if the user declines. Question content is bundled with the app and works offline.
+
+REGIONAL DIFFERENCES
+None in functionality or content. The exam content is specific to Türkiye by nature. Prices are localized per storefront by the App Store.
+
+OTHER
+No user-generated content, no social features, and no accounts, so there is no account deletion flow. The app is not part of a regulated industry and contains no protected third-party material; all questions are original.
