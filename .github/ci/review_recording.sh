@@ -29,10 +29,25 @@ a shell settings put global window_animation_scale 0.5
 a shell settings put global transition_animation_scale 0.5
 a shell settings put global animator_duration_scale 0.5
 a shell cmd connectivity airplane-mode enable || a shell settings put global airplane_mode_on 1
-sleep 3
+a shell settings put secure anr_show_background 0
+sleep 20
 
 a uninstall $PKG || true
 timeout 180 adb install build/app/outputs/apk/debug/app-debug.apk || exit 1
+# Pre-warm (unrecorded): first boot on API 34 google_apis throws a Pixel
+# Launcher ANR dialog that modally blocks every onboarding tap (run
+# 49121794685 video never left onboarding). Launch once, dismiss any ANR
+# dialog via its Wait row (harmless centre tap when absent), then clear
+# data so the recorded launch is a true first-run onboarding.
+a shell am start -n $PKG/.MainActivity
+sleep 20
+a shell input tap 540 1350
+sleep 3
+a shell am force-stop $PKG
+a shell pm clear $PKG
+sleep 5
+a shell input tap 540 1350
+sleep 2
 a logcat -c
 
 shot() {
