@@ -30,10 +30,10 @@ void main() {
     // Continue button centred ~55% down) can modal-block Flutter taps;
     // it is a platform view, invisible to finders. Dismiss by coordinates
     // and retry once.
-    if (f.hitTestable().evaluate().isEmpty) {
+    for (var i = 0; i < 8 && f.hitTestable().evaluate().isEmpty; i++) {
       final size = t.view.physicalSize / t.view.devicePixelRatio;
       await t.tapAt(Offset(size.width / 2, size.height * 0.61));
-      await pause(t, 3000);
+      await pause(t, 2500);
     }
     await t.tap(f.hitTestable().first);
     await pause(t, ms);
@@ -68,9 +68,9 @@ void main() {
     // Onboarding: read each page, tap Next, then Start.
     if (find.text('Study at your pace').evaluate().isNotEmpty) {
       await pause(tester, 2600);
-      await tapAndPause(tester, find.byType(FilledButton), 3200);
-      await tapAndPause(tester, find.byType(FilledButton), 3200);
-      await tapAndPause(tester, find.byType(FilledButton), 6500);
+      await tapAndPause(tester, find.text('Next'), 3200);
+      await tapAndPause(tester, find.text('Next'), 3200);
+      await tapAndPause(tester, find.text('Start'), 6500);
     }
     // A first-open paywall may be pushed once offerings load; close it.
     for (var i = 0; i < 2; i++) {
