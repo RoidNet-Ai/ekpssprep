@@ -1,5 +1,3 @@
-import 'dart:ui' as ui;
-
 import 'package:ekpssprep/main.dart' as app;
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -63,12 +61,11 @@ void main() {
   };
 
   testWidgets('free tier: splits, first questions, boundary, locks, mock',
-      timeout: const Timeout(Duration(minutes: 12)), (tester) async {
-    // FirebaseService.init() replaces FlutterError.onError and
-    // PlatformDispatcher.onError, which the test binding asserts against
-    // at the end of the test. Save and restore the originals.
-    final origFlutterError = FlutterError.onError;
-    final origPlatformError = ui.PlatformDispatcher.instance.onError;
+      timeout: const Timeout(Duration(minutes: 12)),
+      (tester) => walk(() async {
+    // walk() puts FlutterError.onError and PlatformDispatcher.onError back
+    // however this body ends: FirebaseService.init() replaces both, and the
+    // binding asserts they are restored before it reports a failure.
     app.main();
     await settle(tester, 8000);
 
@@ -218,7 +215,5 @@ void main() {
     await settle(tester);
     expect(find.text('Mock exams are part of Pro.'), findsOneWidget,
         reason: 'mock exam tab must be Pro-locked for a free user');
-    FlutterError.onError = origFlutterError;
-    ui.PlatformDispatcher.instance.onError = origPlatformError;
-  });
+  }));
 }

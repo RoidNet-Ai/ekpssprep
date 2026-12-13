@@ -10,6 +10,8 @@
 ///   [scrollUntilFound], which takes a plain finder.
 library;
 
+import 'dart:ui' as ui;
+
 import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 
@@ -49,4 +51,47 @@ Future<void> scrollUntilFound(
     await tester.pumpAndSettle();
   }
   fail('never scrolled into view: $finder');
+}
+
+/// Runs a walk and puts the app's error plumbing back however it ends.
+///
+/// `FirebaseService.init()` replaces `FlutterError.onError` and
+/// `PlatformDispatcher.onError`. The test binding asserts that a test restored
+/// both before it reports a failure, so a body that throws with the app's
+/// handlers still installed dies on that assert instead of on its own
+/// exception: the log reads "A test overrode FlutterError.onError" and names
+/// nothing that happened. Restoring in a `finally` keeps the assert quiet.
+///
+/// The failure path also prints the last screen. A finder failure says "zero
+/// widgets" and leaves the next reader guessing which screen was up.
+Future<void> walk(Future<void> Function() body) async {
+  final origFlutterError = FlutterError.onError;
+  final origPlatformError = ui.PlatformDispatcher.instance.onError;
+  try {
+    await body();
+  } catch (error, stack) {
+    debugPrint('WALK FAILED: $error');
+    try {
+      debugPrint('WALK ON SCREEN: ${_screenText(find.byType(Text))}');
+      debugPrint(
+          'WALK IN TREE: ${_screenText(find.byType(Text, skipOffstage: false))}');
+    } catch (dumpError) {
+      debugPrint('WALK DUMP FAILED: $dumpError');
+    }
+    debugPrint('WALK STACK: ${stack.toString().split('\n').take(8).join('\n')}');
+    rethrow;
+  } finally {
+    FlutterError.onError = origFlutterError;
+    ui.PlatformDispatcher.instance.onError = origPlatformError;
+  }
+}
+
+/// The distinct non-empty strings of the [Text] widgets [finder] matches.
+String _screenText(Finder finder) {
+  final seen = <String>{};
+  for (final element in finder.evaluate()) {
+    final data = (element.widget as Text).data;
+    if (data != null && data.trim().isNotEmpty) seen.add(data.trim());
+  }
+  return seen.take(60).join(' | ');
 }

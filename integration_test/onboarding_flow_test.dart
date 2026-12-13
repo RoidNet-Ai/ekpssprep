@@ -1,5 +1,3 @@
-import 'dart:ui' as ui;
-
 import 'package:ekpssprep/main.dart' as app;
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -21,12 +19,10 @@ void main() {
   }
 
   testWidgets('onboarding: Next moves the pager, Start reaches home',
-      (tester) async {
-    // FirebaseService.init() replaces FlutterError.onError and
-    // PlatformDispatcher.onError, which the test binding asserts against
-    // at the end of the test. Save and restore the originals.
-    final origFlutterError = FlutterError.onError;
-    final origPlatformError = ui.PlatformDispatcher.instance.onError;
+      (tester) => walk(() async {
+    // walk() puts FlutterError.onError and PlatformDispatcher.onError back
+    // however this body ends: FirebaseService.init() replaces both, and the
+    // binding asserts they are restored before it reports a failure.
     app.main();
     await settle(tester, 8000);
 
@@ -50,7 +46,5 @@ void main() {
     await until(tester, find.text('Practice questions'));
     expect(find.text('Practice questions'), findsOneWidget,
         reason: 'tapping Start must reach the home screen');
-    FlutterError.onError = origFlutterError;
-    ui.PlatformDispatcher.instance.onError = origPlatformError;
-  });
+  }));
 }
