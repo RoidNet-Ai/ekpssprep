@@ -345,9 +345,8 @@ def main():
               [label_of(e)[:60] for e in els if label_of(e)][:20],
               flush=True)
     hold(3.0)
-    if not tap_from(els, "Unlock Pro", settle=3.2):
-        if not tap_from(els, "See Pro", settle=3.2):
-            tap_xy(220, 620, settle=3.2, what="unlock fallback")
+    if not tap_from(els, "PRO", settle=3.2, exact=True):
+        tap_xy(220, 520, settle=3.2, what="PRO button fallback")
     els = checkpoint(["EKPSS Prep Pro", "Weekly", "Monthly"], timeout=30)
     if not els:
         print("FATAL paywall did not open", flush=True)
