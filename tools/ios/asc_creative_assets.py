@@ -85,18 +85,18 @@ def app_and_version(c):
     apps = c.all("/v1/apps", **{"filter[bundleId]": os.environ["BUNDLE_ID"],
                                 "limit": 5})
     app = apps[0]["id"]
+    say("app", app)
     versions = c.all("/v1/apps/%s/appStoreVersions" % app,
                      **{"filter[platform]": "IOS", "limit": 50})
+    for v in versions:
+        say("version", "%s %s (%s)" % (v["attributes"]["versionString"],
+                                       v["attributes"].get("appStoreState"),
+                                       v["id"]))
     editable = [v for v in versions
                 if v["attributes"].get("appStoreState") in EDITABLE]
-    if not editable:
-        raise SystemExit("no editable iOS version; states: %s" %
-                         [(v["attributes"]["versionString"],
-                           v["attributes"].get("appStoreState"))
-                          for v in versions])
-    v = editable[0]
-    say("version", "%s %s (%s)" % (v["attributes"]["versionString"],
-                                   v["attributes"].get("appStoreState"), v["id"]))
+    v = editable[0] if editable else versions[0]
+    say("selected", "%s %s" % (v["attributes"]["versionString"],
+                                v["attributes"].get("appStoreState")))
     return app, v["id"]
 
 
@@ -206,13 +206,19 @@ def main():
                      a.get("placementGroup"), p["id"]))
         return 0
 
+    library_by_name = {}
+    for im in images:
+        a = im["attributes"]
+        if a.get("fileName") and a.get("state") not in (
+                "UPLOAD_FAILED", "REJECTED", "INVALID"):
+            library_by_name[a["fileName"]] = (im["id"], a.get("state"))
+    uploaded = {}
     for locale, lang in LOCALES.items():
-        loc_id = locs.get(locale)
-        if not loc_id:
+        if locale not in locs:
             say("skip", "%s: no localization on version" % locale)
             continue
         existing = {p["attributes"].get("placementType"): p
-                    for p in placements(c, loc_id)}
+                    for p in placements(c, locs[locale])}
         for placement_type, pattern in SLOTS.items():
             path = pattern % lang
             if placement_type in existing and not args.force:
@@ -221,14 +227,32 @@ def main():
                 continue
             if not os.path.exists(path):
                 raise SystemExit("missing asset file %s" % path)
+            name = os.path.basename(path)
+            if name in uploaded:
+                image_id, state = uploaded[name]
+            elif name in library_by_name and not args.force:
+                image_id, state = library_by_name[name]
+                say("reuse", "%s image=%s state=%s" % (name, image_id, state))
+                uploaded[name] = (image_id, state)
+            else:
+                image_id, state = upload_image(c, library_id, path)
+                uploaded[name] = (image_id, state)
             if placement_type in existing and args.force:
-                c.call("DELETE", "/v1/appAssetLibraryPlacements/%s"
-                       % existing[placement_type]["id"])
-                say("deleted", "%s %s old placement" % (locale, placement_type))
-            image_id, state = upload_image(c, library_id, path)
-            placement_id = place(c, loc_id, placement_type, image_id)
-            say("placed", "%s %s image=%s state=%s placement=%s" %
-                (locale, placement_type, image_id, state, placement_id))
+                try:
+                    c.call("DELETE", "/v1/appAssetLibraryPlacements/%s"
+                           % existing[placement_type]["id"])
+                    say("deleted", "%s %s old placement" % (locale, placement_type))
+                except RuntimeError as e:
+                    say("blocked", "%s %s delete failed: %s" %
+                        (locale, placement_type, e))
+                    continue
+            try:
+                placement_id = place(c, locs[locale], placement_type, image_id)
+                say("placed", "%s %s image=%s state=%s placement=%s" %
+                    (locale, placement_type, image_id, state, placement_id))
+            except RuntimeError as e:
+                say("blocked", "%s %s image=%s state=%s placement failed: %s" %
+                    (locale, placement_type, image_id, state, e))
 
     say("verify", "re-reading placements")
     for locale, loc_id in sorted(locs.items()):
