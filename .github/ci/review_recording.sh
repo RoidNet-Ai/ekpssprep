@@ -30,6 +30,7 @@ a shell settings put global transition_animation_scale 0.5
 a shell settings put global animator_duration_scale 0.5
 a shell cmd connectivity airplane-mode enable || a shell settings put global airplane_mode_on 1
 a shell settings put secure anr_show_background 0
+a shell settings put global hide_error_dialogs 1
 sleep 20
 
 a uninstall $PKG || true
@@ -45,11 +46,9 @@ a shell input tap 540 1350
 sleep 3
 a shell am force-stop $PKG
 a shell pm clear $PKG
-# The launcher ANR recurs during recording and blocks taps for most of
-# the video (run 49126207577). Remove it from the picture: app becomes
-# the home activity and Pixel Launcher is disabled for this user.
-a shell cmd package set-home-activity $PKG/.MainActivity
-a shell pm disable-user --user 0 com.google.android.apps.nexuslauncher
+# hide_error_dialogs (set above) suppresses the recurring Pixel
+# Launcher ANR dialog that blocked taps in run 49126207577; disabling
+# the launcher instead destabilised the emulator (run 49129418557).
 sleep 5
 a shell input tap 540 1350
 sleep 2
