@@ -46,7 +46,15 @@ void main() {
     final origFlutterError = FlutterError.onError;
     final origPlatformError = ui.PlatformDispatcher.instance.onError;
     app.main();
-    await pause(tester, 7000);
+    // iOS debug cold start + Firebase/RC init can sit on the splash for
+    // well over 7 s (run 49133719079 failed before onboarding rendered).
+    for (var i = 0; i < 60; i++) {
+      await pause(tester, 1000);
+      if (find.text('Study at your pace').evaluate().isNotEmpty ||
+          find.text('Practice questions').evaluate().isNotEmpty) {
+        break;
+      }
+    }
 
     // Onboarding: read each page, tap Next, then Start.
     if (find.text('Study at your pace').evaluate().isNotEmpty) {
