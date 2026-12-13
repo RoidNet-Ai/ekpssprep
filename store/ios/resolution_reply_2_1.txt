@@ -1,0 +1,31 @@
+Hello App Review team,
+
+Thank you for your message. Below is the requested information for EKPSS Prep (version 1.0.7). The same information has also been added to the App Review Information Notes field for future submissions.
+
+1. Screen recording
+A screen recording is attached. It begins with the app launch and shows the typical user flow: first-launch onboarding, the home screen with the five subjects and their free-question counts, opening a subject, answering a free question and reading its explanation, the locked mock-exam area, the Pro paywall reached from the locked content, and the Settings screen (language and theme). No account or login is needed at any point.
+
+2. Purpose, audience, and value
+EKPSS Prep helps adult candidates in Türkiye prepare for the EKPSS, the Turkish public-sector recruitment exam for candidates with disabilities. It solves the lack of accessible, structured practice material for this exam by providing 1,111 original practice questions with explanations across five subjects (Turkish 247, Mathematics 272, History 212, Citizenship 202, Geography 178), 30-question mock exams with extra-time options, and study cards. Accessibility features include a high-contrast theme, adjustable text size, and read-aloud. The interface is available in Turkish, English, and Arabic.
+
+3. Setup and access instructions
+No setup, account, registration, or login is required, and there are no demo credentials. All free content opens immediately after the first-launch onboarding: from the home screen, open any subject and tap a question. Free access covers 35% of each subject, up to 100 questions per subject (388 questions total). Locked questions and mock exams show a lock screen with two options: watch a rewarded video to unlock 10 more questions in that subject for the day, or open the Pro paywall. All question content is bundled with the app and works offline.
+
+4. External services
+RevenueCat is used to manage purchase state and entitlements. Firebase is used for analytics and crash reporting. Google AdMob serves ads; the App Tracking Transparency prompt is shown before any tracking, and ads are non-personalized if the user declines. No other external services are used for core functionality.
+
+5. Regional differences
+There are no regional differences in functionality or content; the app works the same in all regions. The exam content is specific to Türkiye by nature, and prices are localized per storefront by the App Store.
+
+6. Regulated industry and protected material
+The app is not part of a regulated industry. All 1,111 questions and explanations are original content written for this app; no protected third-party material is included. There is no user-generated content and there are no user accounts, so there is no account-deletion flow.
+
+7. In-App Purchases
+All products unlock the same Pro entitlement: all 1,111 questions, the mock exams, and removal of ads.
+- pro_weekly, pro_monthly, pro_yearly, pro_yrdisc: auto-renewable subscriptions (weekly, monthly, yearly, and discounted yearly).
+- pro_lifetime, pro_lifetime_discount: one-time purchases (lifetime Pro; the discount variant is promotional pricing for the same access).
+
+Please let us know if any additional information would be helpful.
+
+Thank you,
+RoidNet team
