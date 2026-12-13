@@ -42,8 +42,10 @@ void main() {
 
     await tester.tap(find.byType(FilledButton));
     // Onboarding completion writes the preference through a platform channel,
-    // so the home screen can be a frame away after the delay has run out.
-    await until(tester, find.text('Practice questions'));
+    // and a first-open paywall may be pushed on top of home once the store's
+    // offerings load, so wait for home with a paywall in the way being an
+    // ordinary outcome rather than a failure.
+    await closeFirstOpenPaywall(tester, home: find.text('Practice questions'));
     expect(find.text('Practice questions'), findsOneWidget,
         reason: 'tapping Start must reach the home screen');
   }));

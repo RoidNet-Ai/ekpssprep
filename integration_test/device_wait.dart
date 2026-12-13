@@ -95,3 +95,48 @@ String _screenText(Finder finder) {
   }
   return seen.take(60).join(' | ');
 }
+
+/// Closes a first-open paywall until [home] is the top screen.
+///
+/// `onboarding_page.dart` pushes `/paywall` on top of `/home` once the store's
+/// offerings load, which can land seconds after Start, and a route on top makes
+/// home's text offstage. Waiting on home alone reads a paywall that is doing
+/// its job as "the app never reached home", so this waits for either screen and
+/// closes whatever is up.
+Future<void> closeFirstOpenPaywall(
+  WidgetTester tester, {
+  required Finder home,
+  int rounds = 4,
+  Duration wait = const Duration(seconds: 15),
+}) async {
+  final closeIcon = find.byIcon(Icons.close);
+  for (var round = 0; round <= rounds; round++) {
+    final found = await _firstMatching(tester, [home, closeIcon], wait);
+    if (found == 0) return;
+    if (found < 0 || round == rounds) break;
+    await tester.tap(closeIcon.first);
+    await _pause(tester, const Duration(seconds: 3));
+  }
+  fail('home never came to the top within ${wait.inSeconds}s a round: $home');
+}
+
+/// Index of the first finder that matches within [timeout], or -1.
+Future<int> _firstMatching(
+  WidgetTester tester,
+  List<Finder> finders,
+  Duration timeout,
+) async {
+  final deadline = tester.binding.clock.now().add(timeout);
+  while (true) {
+    for (var i = 0; i < finders.length; i++) {
+      if (finders[i].evaluate().isNotEmpty) return i;
+    }
+    if (!tester.binding.clock.now().isBefore(deadline)) return -1;
+    await _pause(tester, const Duration(milliseconds: 500));
+  }
+}
+
+Future<void> _pause(WidgetTester tester, Duration duration) async {
+  await Future<void>.delayed(duration);
+  await tester.pump();
+}

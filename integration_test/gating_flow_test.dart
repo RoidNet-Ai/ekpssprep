@@ -78,14 +78,9 @@ void main() {
       await tester.tap(find.byType(FilledButton));
       await settle(tester, 6000);
     }
-    // A first-open paywall (and its one-time welcome offer) may be pushed
-    // once offerings load; close it without buying.
-    for (var i = 0; i < 2; i++) {
-      final close = find.byIcon(Icons.close);
-      if (close.evaluate().isEmpty) break;
-      await tester.tap(close.first);
-      await settle(tester, 3000);
-    }
+    // A first-open paywall is pushed on top of home once the store's offerings
+    // load; close it without buying.
+    await closeFirstOpenPaywall(tester, home: find.text('Practice questions'));
     debugPrint('GATING STAGE: home');
     expect(find.text('Practice questions'), findsOneWidget,
         reason: 'home/practice tab should be visible, no purchase made');
