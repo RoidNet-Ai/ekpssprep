@@ -1,0 +1,8 @@
+commit c06ea709cd940e2365b6fcef94b7397412e9f51a
+Author: Mohamad Wafaee <53875618+RoidNet@users.noreply.github.com>
+Date:   Sun Dec 13 20:41:55 2026 +0300
+
+    fix(ci): retry UMP dismissal in review recording (#44)
+
+ integration_test/review_recording_test.dart | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)

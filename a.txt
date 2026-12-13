@@ -1,0 +1,8 @@
+commit 7b6ff5095cb1b843a4ff3d6eb2d5cec63a2a880d
+Author: Mohamad Wafaee <53875618+RoidNet@users.noreply.github.com>
+Date:   Sun Dec 13 20:13:31 2026 +0300
+
+    fix(ci): dismiss UMP pre-prompt in review recording (#43)
+
+ integration_test/review_recording_test.dart | 9 +++++++++
+ 1 file changed, 9 insertions(+)

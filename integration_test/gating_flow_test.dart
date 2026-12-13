@@ -1,6 +1,11 @@
 import 'package:ekpssprep/features/splash/splash_page.dart';
 import 'package:ekpssprep/main.dart' as app;
-import 'package:flutter/material.dart';
+// The app builds its widgets from package:material_ui, which is a different
+// widget set from flutter/material: its FilledButton, CircleAvatar, ListTile and
+// NavigationBar are separate classes. A finder built on flutter/material's
+// types finds none of them, which is what "Found 0 widgets with type
+// FilledButton" meant while the Next button was on screen.
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import 'device_wait.dart';

@@ -1,6 +1,9 @@
 import 'package:ekpssprep/features/splash/splash_page.dart';
 import 'package:ekpssprep/main.dart' as app;
-import 'package:flutter/material.dart';
+// The app builds its widgets from package:material_ui, whose FilledButton is a
+// different class from flutter/material's, so a finder on the latter finds
+// nothing even while the button is on screen.
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import 'device_wait.dart';

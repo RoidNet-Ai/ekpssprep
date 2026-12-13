@@ -1,0 +1,9 @@
+commit 81deb2d1f0514b0c7fe10c2a65167e156738937a
+Author: Mohamad Wafaee <53875618+RoidNet@users.noreply.github.com>
+Date:   Sun Dec 13 19:46:54 2026 +0300
+
+    fix(ci): wait for onboarding, build before iOS recording (#42)
+
+ .github/workflows/review_recording_ios.yml  |  6 +++++-
+ integration_test/review_recording_test.dart | 10 +++++++++-
+ 2 files changed, 14 insertions(+), 2 deletions(-)
