@@ -23,12 +23,12 @@ jobs:
         with:
           channel: stable
           cache: true
-      - name: Build debug APK (x86_64 for the emulator)
+      - name: Build profile APK (x86_64 for the emulator)
         run: |
           flutter pub get
-          flutter build apk --debug --target-platform android-x64 --no-pub \
+          flutter build apk --profile --target-platform android-x64 --no-pub \
             --dart-define-from-file=revenuecat.dart_defines.json
-          ls -l build/app/outputs/apk/debug/
+          ls -l build/app/outputs/apk/profile/
       - name: Enable KVM
         run: |
           echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
