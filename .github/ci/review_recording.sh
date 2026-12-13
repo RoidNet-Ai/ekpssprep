@@ -33,7 +33,7 @@ a shell settings put secure anr_show_background 0
 sleep 20
 
 a uninstall $PKG || true
-timeout 180 adb install build/app/outputs/apk/debug/app-debug.apk || exit 1
+timeout 180 adb install build/app/outputs/apk/profile/app-profile.apk || exit 1
 # Pre-warm (unrecorded): first boot on API 34 google_apis throws a Pixel
 # Launcher ANR dialog that modally blocks every onboarding tap (run
 # 49121794685 video never left onboarding). Launch once, dismiss any ANR
@@ -50,14 +50,10 @@ a shell input tap 540 1350
 sleep 2
 a logcat -c
 
-shot() {
-  timeout 20 adb exec-out screencap -p > "review-recording/$1.png"
-  if [ ! -s "review-recording/$1.png" ]; then
-    sleep 2
-    timeout 20 adb exec-out screencap -p > "review-recording/$1.png"
-  fi
-  ls -l "review-recording/$1.png"
-}
+# No screencaps while screenrecord runs: they hang/return empty on this
+# emulator and stall the flow (run 49123466538). Stage QC is done from
+# extracted video frames instead; one real screenshot after recording.
+shot() { echo "stage: $1"; }
 alive() { a shell pidof $PKG >/dev/null && echo "alive: $1" || echo "DEAD: $1"; }
 tap() { a shell input tap "$1" "$2"; }
 swipe_up() { a shell input swipe 540 1750 540 950 650; }
@@ -85,8 +81,8 @@ sleep 2.2
 tap 540 2100
 sleep 8
 shot 04-home; alive home
-if [ ! -s review-recording/04-home.png ]; then
-  echo "::error::device died or home never rendered; aborting early" | tee -a "$LOG"
+if ! a shell pidof $PKG >/dev/null; then
+  echo "::error::app died after onboarding Start; aborting early" | tee -a "$LOG"
   timeout 10 adb devices >>"$LOG" 2>&1
   tail -100 review-recording/logcat-live.txt >>"$LOG" 2>/dev/null
   ls -l review-recording/
@@ -152,6 +148,8 @@ sleep 5
 timeout 60 adb pull /sdcard/review.mp4 "$RAW" >>"$LOG" 2>&1
 echo "pull rc=$?" >>"$LOG"
 ls -l review-recording/ | tee -a "$LOG"
+timeout 20 adb exec-out screencap -p > review-recording/19-final.png
+ls -l review-recording/19-final.png
 timeout 30 adb logcat -d -v time > review-recording/logcat.txt
 grep -A5 "FATAL EXCEPTION" review-recording/logcat.txt | head -30
 alive end
