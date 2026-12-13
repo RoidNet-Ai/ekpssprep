@@ -1,0 +1,44 @@
+name: Send verified App Review video to Telegram
+
+# Delivers the frame-inspected recording from a review-video.yml run to
+# the Telegram group (same mechanism as send_apk.yml). Run only after
+# the artifact frames have been checked: no blank head, no cursor, no
+# test artifacts, no consent dialog covering the flow.
+
+on:
+  workflow_dispatch:
+    inputs:
+      run_id:
+        description: 'review-video.yml run id whose artifact was verified'
+        required: true
+      caption:
+        description: 'Telegram caption'
+        required: true
+
+jobs:
+  send:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: .github/scripts
+      - name: Download verified video artifact
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh run download "${{ github.event.inputs.run_id }}" --repo "${{ github.repository }}" --name app-review-video --dir out
+          ls -la out/
+          test -f out/ekpssprep-app-review.mp4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.x'
+      - name: Send video to Telegram
+        env:
+          TELEGRAM_API_ID: ${{ secrets.TELEGRAM_API_ID }}
+          TELEGRAM_API_HASH: ${{ secrets.TELEGRAM_API_HASH }}
+          TELEGRAM_SESSION: ${{ secrets.TELEGRAM_SESSION }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: |
+          pip install --quiet telethon
+          python .github/scripts/send_to_telegram.py "out/ekpssprep-app-review.mp4" "${{ github.event.inputs.caption }}"
