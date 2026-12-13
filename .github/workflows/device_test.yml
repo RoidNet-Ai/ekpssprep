@@ -61,7 +61,7 @@ jobs:
 
       # The name states what this step does when the input is turned off, so a
       # green cannot be read as a walk that never happened.
-      - name: ${{ inputs.run_integration && 'Device walk: integration tests + smoke' || 'Smoke only, walk skipped (this job fails on purpose)' }}
+      - name: Device walk on emulator (fails if the walk did not run)
         uses: reactivecircus/android-emulator-runner@v2
         env:
           RUN_INTEGRATION: ${{ inputs.run_integration }}
