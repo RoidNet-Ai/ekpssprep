@@ -58,11 +58,13 @@ void main() {
 
   // The practice list keeps its scroll offset when the module changes, so a
   // module can open already scrolled past the row a step is looking for, and
-  // scrollTo only drags one way. Three long drags put it back at the top.
+  // scrollTo only drags one way. Twelve 3000px drags cover the longest list
+  // (247 rows, about 22000px); three was not enough and left the walk below
+  // the boundary row it was hunting.
   Future<void> toTop(WidgetTester t) async {
-    for (var i = 0; i < 3; i++) {
+    for (var i = 0; i < 12; i++) {
       await t.drag(listScrollable(), const Offset(0, 3000));
-      await settle(t, 350);
+      await settle(t, 250);
     }
   }
 
