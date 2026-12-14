@@ -31,10 +31,14 @@ void main() {
   }
 
   // The top route's ListView is last in the tree; routes underneath stay
-  // mounted, so .first would drag a covered list.
+  // mounted, so .first would drag a covered list. Vertical only: the module
+  // chips row is a horizontal Scrollable inside the same ListView, and .last
+  // sometimes picked it, so the drags moved a 515px strip and left the question
+  // list where it was - which is why the boundary-row step passed in one run and
+  // failed in the next.
   Finder listScrollable() => find
-      .descendant(
-          of: find.byType(ListView), matching: find.byType(Scrollable))
+      .byWidgetPredicate(
+          (w) => w is Scrollable && w.axisDirection == AxisDirection.down)
       .last;
 
   // Manual drag loop instead of scrollUntilVisible/ensureVisible: those
