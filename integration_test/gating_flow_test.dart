@@ -56,6 +56,15 @@ void main() {
     await settle(t);
   }
 
+  // The first few texts on screen, so a log line can say where the list is.
+  String onScreen() => find
+      .byType(Text)
+      .evaluate()
+      .map((e) => (e.widget as Text).data)
+      .whereType<String>()
+      .take(8)
+      .join(' | ');
+
   // The practice list keeps its scroll offset when the module changes, so a
   // module can open already scrolled past the row a step is looking for, and
   // scrollTo only drags one way. Twelve 3000px drags cover the longest list
@@ -154,7 +163,11 @@ void main() {
     // (2) Turkish list: boundary row + lock icons from question 87 onward.
     await scrollTo(tester, find.text('Turkish'));
     await tapFinder(tester, find.text('Turkish').first);
+    debugPrint('TURKISH OPEN: ${onScreen()}');
     await toTop(tester);
+    debugPrint('AFTER toTop: ${onScreen()}');
+    debugPrint('BOUNDARY IN TREE: '
+        '${find.text('Free questions end here', skipOffstage: false).evaluate().length}');
     await scrollTo(tester, find.text('Free questions end here'));
     expect(find.text('86 of 247 questions are free, 161 locked.'),
         findsOneWidget,
