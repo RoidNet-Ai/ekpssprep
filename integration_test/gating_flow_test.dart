@@ -56,6 +56,21 @@ void main() {
     await settle(t);
   }
 
+  // Opens a module from the overview and proves it opened. A tap on the module
+  // name can land on a chip or a label and leave the overview up, and the walk
+  // then fails much later with a message about a row that was never on screen.
+  Future<void> openModule(WidgetTester t, String name, int free) async {
+    final banner = find.text('Free version: first $free questions unlocked');
+    for (var attempt = 0; attempt < 3; attempt++) {
+      if (banner.evaluate().isNotEmpty) return;
+      await scrollTo(t, find.text(name));
+      await tapFinder(t, find.text(name).first);
+      await settle(t, 1200);
+    }
+    expect(banner, findsWidgets,
+        reason: 'tapping $name must open its module list');
+  }
+
   // The first few texts on screen, so a log line can say where the list is.
   String onScreen() => find
       .byType(Text)
@@ -161,13 +176,10 @@ void main() {
 
     debugPrint('GATING STAGE: // (2) Turkish list');
     // (2) Turkish list: boundary row + lock icons from question 87 onward.
-    await scrollTo(tester, find.text('Turkish'));
-    await tapFinder(tester, find.text('Turkish').first);
+    await openModule(tester, 'Turkish', 86);
     debugPrint('TURKISH OPEN: ${onScreen()}');
     await toTop(tester);
     debugPrint('AFTER toTop: ${onScreen()}');
-    debugPrint('BOUNDARY IN TREE: '
-        '${find.text('Free questions end here', skipOffstage: false).evaluate().length}');
     await scrollTo(tester, find.text('Free questions end here'));
     expect(find.text('86 of 247 questions are free, 161 locked.'),
         findsOneWidget,
