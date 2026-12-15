@@ -1,0 +1,109 @@
+name: RevenueCat cleanup inventory (manual)
+on:
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: inventory or delete
+        required: true
+        default: inventory
+      delete_ids:
+        description: comma-separated project ids (delete mode only)
+        required: false
+        default: ""
+permissions:
+  contents: read
+jobs:
+  rc:
+    runs-on: ubuntu-latest
+    steps:
+      - name: RevenueCat inventory / safe delete
+        env:
+          RC_KEY: ${{ secrets.REVENUECAT_DEV_KEY }}
+          MODE: ${{ inputs.mode }}
+          DELETE_IDS: ${{ inputs.delete_ids }}
+        run: |
+          python3 - <<'PY'
+          import os, json, urllib.request, urllib.error, urllib.parse, time
+          KEY=os.environ["RC_KEY"].strip()
+          BASE="https://api.revenuecat.com/v2"
+          def req(method,path):
+              r=urllib.request.Request(BASE+path,method=method,headers={"Authorization":"Bearer "+KEY,"Accept":"application/json"})
+              try:
+                  with urllib.request.urlopen(r,timeout=60) as resp:
+                      raw=resp.read().decode()
+                      return resp.status, json.loads(raw) if raw else {}
+              except urllib.error.HTTPError as e:
+                  raw=e.read().decode('utf-8','replace')
+                  try: return e.code,json.loads(raw)
+                  except: return e.code,{"raw":raw[:300]}
+          def paged(path,limit=100,max_pages=20):
+              items=[]; after=None; status=200
+              for _ in range(max_pages):
+                  q=f"?limit={limit}" + (f"&starting_after={urllib.parse.quote(after)}" if after else "")
+                  status,data=req("GET",path+q)
+                  if status>=400:
+                      return status,items,data
+                  batch=data.get("items",[])
+                  items.extend(batch)
+                  nxt=data.get("next_page")
+                  if not nxt or not batch:
+                      return status,items,None
+                  # next_page may be a URL or cursor; extract starting_after if present
+                  if "starting_after=" in str(nxt):
+                      after=urllib.parse.parse_qs(urllib.parse.urlparse(str(nxt)).query).get("starting_after",[None])[0]
+                  else:
+                      after=batch[-1].get("id")
+                  if not after:
+                      return status,items,None
+              return status,items,{"truncated":True}
+          def inventory():
+              s,projects,err=paged("/projects",100)
+              print("PROJECTS_STATUS",s,"count",len(projects),"err",json.dumps(err)[:200] if err else "")
+              out=[]
+              for p in projects:
+                  pid=p.get("id"); name=p.get("name")
+                  rec={"id":pid,"name":name}
+                  for kind in ["apps","products","entitlements","offerings"]:
+                      st,items,e=paged(f"/projects/{pid}/{kind}",100,5)
+                      rec[kind+"_status"]=st
+                      rec[kind+"_count"]=len(items)
+                      if kind=="apps":
+                          apps=[]
+                          for a in items:
+                              ps=a.get("play_store") or {}; asc=a.get("app_store") or {}
+                              apps.append({"id":a.get("id"),"name":a.get("name"),"type":a.get("type"),
+                                "package":ps.get("package_name"),"bundle":asc.get("bundle_id"),
+                                "play_sa":bool(ps.get("play_service_account_credentials_configured") or ps.get("service_account_credentials_configured")),
+                                "asc_key":bool(asc.get("app_store_connect_api_key_configured")),
+                                "sub_key":bool(asc.get("subscription_key_configured")),
+                                "vendor":asc.get("app_store_connect_vendor_number")})
+                          rec["apps"]=apps
+                      if kind=="products":
+                          rec["product_ids"]=[x.get("store_identifier") or x.get("identifier") or x.get("id") for x in items][:20]
+                  st,items,e=paged(f"/projects/{pid}/customers",5,1)
+                  rec["customers_status"]=st
+                  rec["customers_sample"]=len(items)
+                  rec["customers_more"]=bool(e and e.get("truncated")) or len(items)>=5
+                  out.append(rec)
+                  print("RCJSON",json.dumps(rec,ensure_ascii=False))
+                  time.sleep(0.05)
+              print("INVENTORY_DONE",len(out))
+              return out
+          if os.environ.get("MODE")=="delete":
+              ids=[x.strip() for x in os.environ.get("DELETE_IDS","").split(",") if x.strip()]
+              for pid in ids:
+                  # re-verify emptiness immediately before delete
+                  checks={}
+                  for kind in ["products","entitlements","offerings","customers"]:
+                      st,items,e=paged(f"/projects/{pid}/{kind}",5,1)
+                      checks[kind]=(st,len(items))
+                  print("PREDELETE",pid,json.dumps(checks))
+                  if any(v[0]>=400 or v[1]>0 for v in checks.values()):
+                      print("SKIP_NOT_EMPTY",pid); continue
+                  st,data=req("DELETE",f"/projects/{pid}")
+                  print("DELETE_RESULT",pid,st,json.dumps(data)[:300])
+                  st2,data2=req("GET",f"/projects/{pid}")
+                  print("VERIFY_GET",pid,st2,json.dumps(data2)[:200])
+          else:
+              inventory()
+          PY
