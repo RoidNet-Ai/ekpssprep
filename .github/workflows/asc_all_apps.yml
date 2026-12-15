@@ -1,0 +1,36 @@
+name: ASC all apps inventory (read-only)
+on: workflow_dispatch
+jobs:
+  inventory:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.12'}
+      - run: pip install -q PyJWT cryptography
+      - env:
+          ASC_KEY_P8: ${{ secrets.ASC_KEY_P8 }}
+          ASC_KEY_ID: XNCL6YSP92
+          ASC_ISSUER_ID: b2ce6a35-e81a-49bf-8d70-71266b8ae739
+        run: |
+          python3 - <<'PYEOF'
+          import os,time,json,urllib.request,urllib.parse,jwt
+          now=int(time.time())
+          token=jwt.encode({'iss':os.environ['ASC_ISSUER_ID'],'iat':now,'exp':now+900,'aud':'appstoreconnect-v1'},os.environ['ASC_KEY_P8'],algorithm='ES256',headers={'kid':os.environ['ASC_KEY_ID'],'typ':'JWT'})
+          def get(url):
+              req=urllib.request.Request(url,headers={'Authorization':'Bearer '+token})
+              with urllib.request.urlopen(req,timeout=60) as r: return json.load(r)
+          url='https://api.appstoreconnect.apple.com/v1/apps?limit=200&include=appStoreVersions&fields[apps]=name,bundleId,sku,primaryLocale&fields[appStoreVersions]=versionString,appStoreState,platform,createdDate'
+          apps=[]
+          while url:
+              d=get(url); inc={x['id']:x for x in d.get('included',[])}
+              for a in d.get('data',[]):
+                  vers=[]
+                  for rel in a.get('relationships',{}).get('appStoreVersions',{}).get('data',[]):
+                      v=inc.get(rel['id'],{}).get('attributes',{})
+                      vers.append(v)
+                  apps.append({'id':a['id'],**a.get('attributes',{}),'versions':vers})
+              url=d.get('links',{}).get('next')
+          print('ASC_TOTAL',len(apps))
+          for a in sorted(apps,key=lambda x:(x.get('bundleId') or '')):
+              print('ASC_APP',json.dumps(a,ensure_ascii=False,sort_keys=True))
+          PYEOF
