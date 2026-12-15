@@ -1,0 +1,61 @@
+name: RevenueCat delete except keep18 (manual)
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  rc:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Delete all RevenueCat projects except keep18
+        env:
+          RC_KEY: ${{ secrets.REVENUECAT_DEV_KEY }}
+        run: |
+          python3 - <<'PY'
+          import os,json,urllib.request,urllib.error,urllib.parse,time
+          KEY=os.environ["RC_KEY"].strip(); BASE="https://api.revenuecat.com/v2"
+          KEEP=set(['proj56fb58a2', 'proj887309d9', 'projabd73575', 'proj6304b707', 'proj5e0a52b7', 'proj70b3365c', 'projab50171a', 'proj33f1397c', 'proj07d65781', 'proj62082882', 'projc5d230a7', 'proj327a4ced', 'proj1c333b1a', 'proje0e35229', 'proj7ab04684', 'proj14eeb655', 'proj899eda79', 'projcc0dfba4'])
+          def req(method,path):
+              r=urllib.request.Request(BASE+path,method=method,headers={"Authorization":"Bearer "+KEY,"Accept":"application/json"})
+              try:
+                  with urllib.request.urlopen(r,timeout=60) as resp:
+                      raw=resp.read().decode(); return resp.status, json.loads(raw) if raw else {}
+              except urllib.error.HTTPError as e:
+                  raw=e.read().decode('utf-8','replace')
+                  try: return e.code,json.loads(raw)
+                  except: return e.code,{"raw":raw[:300]}
+          def projects():
+              items=[]; after=None
+              for _ in range(20):
+                  q="?limit=100"+(f"&starting_after={urllib.parse.quote(after)}" if after else "")
+                  s,d=req("GET","/projects"+q)
+                  print("LIST_STATUS",s)
+                  if s>=400: raise SystemExit(f"list failed {s} {d}")
+                  batch=d.get("items",[]); items.extend(batch)
+                  nxt=d.get("next_page")
+                  if not nxt or not batch: break
+                  after=urllib.parse.parse_qs(urllib.parse.urlparse(str(nxt)).query).get("starting_after",[batch[-1].get("id")])[0] if "starting_after=" in str(nxt) else batch[-1].get("id")
+              return items
+          before=projects(); ids=set(p["id"] for p in before)
+          print("BEFORE_COUNT",len(before))
+          missing=KEEP-ids
+          print("KEEP_MISSING",sorted(missing))
+          if missing: raise SystemExit("keep list not fully present, abort")
+          targets=[p for p in before if p["id"] not in KEEP]
+          print("TARGET_COUNT",len(targets))
+          deleted=[]; failed=[]
+          for p in targets:
+              pid=p["id"]
+              s,d=req("DELETE",f"/projects/{pid}")
+              print("DELETE_RESULT",pid,p.get("name"),s,json.dumps(d)[:200])
+              if s<400: deleted.append(pid)
+              else: failed.append((pid,p.get("name"),s,json.dumps(d)[:200]))
+              time.sleep(0.2)
+          after=projects(); aids=set(p["id"] for p in after)
+          print("AFTER_COUNT",len(after))
+          print("AFTER_IDS",json.dumps(sorted(aids)))
+          print("DELETED_COUNT",len(deleted))
+          print("FAILED",json.dumps(failed))
+          print("KEEP_ALL_PRESENT",KEEP.issubset(aids))
+          print("REMAINING_NONKEEP",json.dumps(sorted(aids-KEEP)))
+          PY
