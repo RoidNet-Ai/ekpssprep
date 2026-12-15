@@ -29,13 +29,13 @@ jobs:
                       v=inc.get(rel['id'],{}).get('attributes',{})
                       vers.append(v)
                   vd=get(f"https://api.appstoreconnect.apple.com/v1/apps/{a['id']}/appStoreVersions?limit=20&fields[appStoreVersions]=versionString,appStoreState,platform,createdDate")
-                vers=[x.get('attributes',{}) for x in vd.get('data',[])]
-                try:
-                    av=get(f"https://api.appstoreconnect.apple.com/v1/apps/{a['id']}/appAvailability")
-                    avail=av.get('data',{}).get('attributes',{})
-                except Exception as e:
-                    avail={'error':str(e)[:120]}
-                apps.append({'id':a['id'],**a.get('attributes',{}),'versions':vers,'availability':avail})
+                  vers=[x.get('attributes',{}) for x in vd.get('data',[])]
+                  try:
+                      av=get(f"https://api.appstoreconnect.apple.com/v1/apps/{a['id']}/appAvailability")
+                      avail=av.get('data',{}).get('attributes',{})
+                  except Exception as e:
+                      avail={'error':str(e)[:120]}
+                  apps.append({'id':a['id'],**a.get('attributes',{}),'versions':vers,'availability':avail})
               url=d.get('links',{}).get('next')
           print('ASC_TOTAL',len(apps))
           for a in sorted(apps,key=lambda x:(x.get('bundleId') or '')):
