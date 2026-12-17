@@ -274,9 +274,12 @@ void main() {
     // The paywall loads its offerings over the network; wait for it to be up
     // rather than for a fixed four seconds.
     await until(tester, find.byIcon(Icons.close));
-    await scrollTo(
-        tester, find.text('35% of each subject, up to 100'));
-    expect(find.text('35% of each subject, up to 100'), findsOneWidget,
+    // The compare card builds one string per row - "Free: 35% of each subject,
+    // up to 100 \u00b7 Pro: All" - so an exact find.text never matches it. Run
+    // 50012435893 failed here with the card on screen and the text in it.
+    final freeAllowance = find.textContaining('35% of each subject, up to 100');
+    await scrollTo(tester, freeAllowance);
+    expect(freeAllowance, findsWidgets,
         reason: 'paywall compare must state the free allowance');
     // Close paywall (welcome offer may replace it once).
     for (var i = 0; i < 2; i++) {
