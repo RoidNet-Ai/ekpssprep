@@ -2,12 +2,20 @@
 /// in RevenueCat by this code: product ids, entitlements and offerings are
 /// set up in the dashboards and read at runtime.
 ///
-/// SDK keys are public keys passed at build time:
-///   --dart-define=RC_ANDROID_KEY=goog_xxx --dart-define=RC_IOS_KEY=appl_xxx
-/// With no key the app runs normally and no purchase prompt can fail.
+/// SDK keys are this app's own RevenueCat public keys (read from the project
+/// on 2026-12-17). A public key is made to ship inside the app: it can only
+/// read this project's offerings, never the account. A build can still
+/// override them with `--dart-define=RC_ANDROID_KEY=goog_xxx`, and an empty
+/// define falls back to the built-in key instead of blanking it.
 class IAPConfig {
-  static const String rcAndroidKey = String.fromEnvironment('RC_ANDROID_KEY');
-  static const String rcIosKey = String.fromEnvironment('RC_IOS_KEY');
+  static const String _androidDefine = String.fromEnvironment('RC_ANDROID_KEY');
+  static const String _iosDefine = String.fromEnvironment('RC_IOS_KEY');
+  static const String _androidBuiltIn = 'goog_rOPkDvMpQOzSANqWyUPrjqHefJq';
+  static const String _iosBuiltIn = 'appl_nDftYQOXZxhoyhUmsbwSpQqPwLh';
+
+  static const String rcAndroidKey =
+      _androidDefine == '' ? _androidBuiltIn : _androidDefine;
+  static const String rcIosKey = _iosDefine == '' ? _iosBuiltIn : _iosDefine;
 
   // Store product ids: com.roidnet.<app>.<product>
   static const String proWeeklyId = 'com.roidnet.ekpssprep.pro_weekly';
