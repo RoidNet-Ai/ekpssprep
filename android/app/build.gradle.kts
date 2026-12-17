@@ -21,9 +21,16 @@ if (keystorePropertiesFile.exists()) {
 }
 
 // Use the same resolved ID for the release manifest and its build guard.
-val releaseAdmobAppId = providers.gradleProperty("ADMOB_APP_ID_ANDROID")
+//
+// A property that is missing, blank or whitespace resolves to null rather than
+// to an empty string: an empty placeholder would reach the merged manifest as
+// com.google.android.gms.ads.APPLICATION_ID="" and the Google Mobile Ads SDK
+// throws on first init, so a release would install and then die on the first ad.
+// The refusal below stops the build instead.
+val releaseAdmobAppId: String? = providers.gradleProperty("ADMOB_APP_ID_ANDROID")
     .map { it.trim() }
-    .orElse("")
+    .orNull
+    ?.takeIf { it.isNotEmpty() }
 
 android {
     namespace = "com.roidnet.ekpssprep"
@@ -69,7 +76,7 @@ android {
             manifestPlaceholders["admobApplicationId"] = "ca-app-pub-3940256099942544~3347511713"
         }
         release {
-            manifestPlaceholders["admobApplicationId"] = releaseAdmobAppId.get()
+            manifestPlaceholders["admobApplicationId"] = releaseAdmobAppId ?: ""
             isMinifyEnabled = true
             isShrinkResources = true
             proguardFiles(
@@ -88,14 +95,17 @@ android {
 
 // Refuse an invalid AdMob ID before processing or packaging a release.
 val requireAdmobAppIdForRelease by tasks.registering {
-    inputs.property("admobAppId", releaseAdmobAppId)
+    inputs.property("admobAppId", releaseAdmobAppId ?: "")
     doLast {
         val id = inputs.properties.getValue("admobAppId") as String
-        if (!id.matches(Regex("ca-app-pub-[0-9]{16}~[0-9]{10}")) ||
+        if (id.isEmpty() ||
+            !id.matches(Regex("ca-app-pub-[0-9]{16}~[0-9]{10}")) ||
             id.startsWith("ca-app-pub-3940256099942544~")
         ) {
             throw GradleException(
-                "Release build requires a real AdMob app ID via -PADMOB_APP_ID_ANDROID."
+                "Release build refused: a real AdMob app ID is required via " +
+                    "-PADMOB_APP_ID_ANDROID. An empty, malformed or test id " +
+                    "would ship a build whose ads crash on first init."
             )
         }
     }
