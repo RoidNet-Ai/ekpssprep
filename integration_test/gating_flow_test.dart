@@ -293,6 +293,18 @@ void main() {
     if (find.text('Not now').evaluate().isNotEmpty) {
       await tapFinder(tester, find.text('Not now'));
     }
+    // The paywall was opened from the locked question screen, so closing it
+    // leaves that screen up: run 50015109363 failed here looking for the bottom
+    // bar while the walk was still on "Question 547 of 1111". Come back to the
+    // list first, and say so if the bar never appears.
+    for (var i = 0; i < 3 && find.byType(NavigationBar).evaluate().isEmpty; i++) {
+      final back = find.byType(BackButton);
+      if (back.evaluate().isEmpty) break;
+      await tester.tap(back.first);
+      await settle(tester);
+    }
+    expect(find.byType(NavigationBar), findsOneWidget,
+        reason: 'the walk must be back on the practice list before the mock tab');
     final mockTab = find.descendant(
         of: find.byType(NavigationBar), matching: find.text('Mock exam'));
     expect(mockTab, findsOneWidget);
