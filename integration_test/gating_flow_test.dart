@@ -41,16 +41,40 @@ void main() {
           (w) => w is Scrollable && w.axisDirection == AxisDirection.down)
       .last;
 
-  // Manual drag loop instead of scrollUntilVisible/ensureVisible: those
-  // pumpAndSettle, which never settles while ads/progress animations run
-  // and hangs the test for minutes per call on a real device.
+  // Jump the position in steps smaller than the viewport, never drag.
+  //
+  // Two things went wrong with drags. scrollUntilVisible/ensureVisible
+  // pumpAndSettle, which never settles while ads and progress animations run,
+  // so they hang for minutes per call. And a 650px drag is a fling: it travels
+  // far past the row a step is looking for, so the row is never on screen at
+  // the moment the loop looks. Run 50009390116 ended with the Turkish list at
+  // rows 242-247 and the boundary row at 86 never seen, having scrolled past
+  // it. A jump of 60% of the viewport cannot skip a row, and a jump cannot be
+  // swallowed by a gesture, an overscroll or a fling.
+  //
+  // Both directions are searched, because the list can be left anywhere: the
+  // practice list keeps its offset when the module changes.
   Future<void> scrollTo(WidgetTester t, Finder f, {bool up = false}) async {
-    for (var i = 0; i < 70; i++) {
-      if (f.hitTestable().evaluate().isNotEmpty) return;
-      await t.drag(listScrollable(), Offset(0, up ? 650 : -650));
-      await settle(t, 350);
+    if (f.hitTestable().evaluate().isNotEmpty) return;
+    final p = t.state<ScrollableState>(listScrollable()).position;
+    final step = p.viewportDimension * 0.6;
+    debugPrint('scrollTo: from ${p.pixels.toStringAsFixed(0)} of '
+        '${p.maxScrollExtent.toStringAsFixed(0)}, step ${step.toStringAsFixed(0)}');
+    for (final dir in [1.0, -1.0]) {
+      var guard = 0;
+      while (guard++ < 200) {
+        if (f.hitTestable().evaluate().isNotEmpty) return;
+        final next = (p.pixels + dir * step)
+            .clamp(p.minScrollExtent, p.maxScrollExtent)
+            .toDouble();
+        if (next == p.pixels) break;
+        p.jumpTo(next);
+        await settle(t, 200);
+      }
     }
-    expect(f.hitTestable(), findsWidgets,
+    debugPrint('scrollTo: MISSED at ${p.pixels.toStringAsFixed(0)} of '
+        '${p.maxScrollExtent.toStringAsFixed(0)}');
+    expect(f, findsWidgets,
         reason: 'scroll target never became visible: $f');
   }
 
@@ -95,6 +119,9 @@ void main() {
     position.jumpTo(position.minScrollExtent);
     await settle(t, 300);
     debugPrint('toTop: now ${position.pixels}');
+    // Say so if it did not stick, rather than letting a later step fail with
+    // "row not found" while the list is somewhere else entirely.
+    expect(position.pixels, 0, reason: 'toTop must leave the list at the top');
   }
 
   // module name -> (free, total, locked) at 35% per module capped at 100.
@@ -185,6 +212,9 @@ void main() {
     debugPrint('TURKISH OPEN: ${onScreen()}');
     await toTop(tester);
     debugPrint('AFTER toTop: ${onScreen()}');
+    debugPrint('boundary row: onstage '
+        '${find.text('Free questions end here').evaluate().length}, in tree '
+        '${find.text('Free questions end here', skipOffstage: false).evaluate().length}');
     await scrollTo(tester, find.text('Free questions end here'));
     expect(find.text('86 of 247 questions are free, 161 locked.'),
         findsOneWidget,
