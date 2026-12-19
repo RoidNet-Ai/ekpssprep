@@ -2959,7 +2959,7 @@ const List<Question> questions = [
     choicesAr: ['297', '286', '324', '336'],
     correct: 0,
     expEn: '27 x 11 = 297.',
-    expAr: '27 x 11 = 297.',
+    expAr: '27 × 11 = 297.',
   ),
   Question(
     id: 'q143',
@@ -2970,7 +2970,7 @@ const List<Question> questions = [
     choicesAr: ['48', '30', '36', '12'],
     correct: 2,
     expEn: '6² = 6 x 6 = 36.',
-    expAr: '6² = 6 x 6 = 36.',
+    expAr: '6² = 6 × 6 = 36.',
   ),
   Question(
     id: 'q145',
@@ -2981,7 +2981,7 @@ const List<Question> questions = [
     choicesAr: ['3', '7', '15', '6'],
     correct: 3,
     expEn: '18 ÷ 3 = 6 elma.',
-    expAr: '18 ÷ 3 = 6 elma.',
+    expAr: '18 ÷ 3 = 6 تفاحات.',
   ),
   Question(
     id: 'q146',
@@ -2992,7 +2992,7 @@ const List<Question> questions = [
     choicesAr: ['44', '15', '22', '121'],
     correct: 0,
     expEn: 'Çevre = 4 x 11 = 44 cm.',
-    expAr: 'Çevre = 4 x 11 = 44 cm.',
+    expAr: 'المحيط = 4 × 11 = 44 سم.',
   ),
   Question(
     id: 'q147',
@@ -3003,7 +3003,7 @@ const List<Question> questions = [
     choicesAr: ['12', '10', '16', '22'],
     correct: 0,
     expEn: '40 - 28 = 12.',
-    expAr: '40 - 28 = 12.',
+    expAr: '40 − 28 = 12.',
   ),
   Question(
     id: 'q148',
@@ -3014,7 +3014,7 @@ const List<Question> questions = [
     choicesAr: ['6', '4', '2', '5'],
     correct: 3,
     expEn: '23 = 9 x 2 + 5; kalan 5.',
-    expAr: '23 = 9 x 2 + 5; kalan 5.',
+    expAr: '23 = 9 × 2 + 5؛ الباقي 5.',
   ),
   Question(
     id: 'q149',
@@ -3025,7 +3025,7 @@ const List<Question> questions = [
     choicesAr: ['90', '120', '60', '140'],
     correct: 2,
     expEn: 'İç açılar toplamı 180°; 180-(40+80) = 60°.',
-    expAr: 'İç açılar toplamı 180°; 180-(40+80) = 60°.',
+    expAr: 'مجموع الزوايا الداخلية 180°؛ 180 − (40 + 80) = 60°.',
   ),
   Question(
     id: 'q150',
@@ -3047,7 +3047,7 @@ const List<Question> questions = [
     choicesAr: ['56', '196', '18', '28'],
     correct: 0,
     expEn: 'Çevre = 4 x 14 = 56 cm.',
-    expAr: 'Çevre = 4 x 14 = 56 cm.',
+    expAr: 'المحيط = 4 × 14 = 56 سم.',
   ),
   Question(
     id: 'q152',
@@ -3058,7 +3058,7 @@ const List<Question> questions = [
     choicesAr: ['26', '52', '169', '17'],
     correct: 1,
     expEn: 'Çevre = 4 x 13 = 52 cm.',
-    expAr: 'Çevre = 4 x 13 = 52 cm.',
+    expAr: 'المحيط = 4 × 13 = 52 سم.',
   ),
   Question(
     id: 'q153',
@@ -3069,7 +3069,7 @@ const List<Question> questions = [
     choicesAr: ['10', '25', '35', '20'],
     correct: 1,
     expEn: '5² = 5 x 5 = 25.',
-    expAr: '5² = 5 x 5 = 25.',
+    expAr: '5² = 5 × 5 = 25.',
   ),
   Question(
     id: 'q154',
@@ -3080,7 +3080,7 @@ const List<Question> questions = [
     choicesAr: ['40', '120', '60', '240'],
     correct: 1,
     expEn: '160 x 75/100 = 120.',
-    expAr: '160 x 75/100 = 120.',
+    expAr: '160 × 75/100 = 120.',
   ),
   Question(
     id: 'q155',
@@ -3091,7 +3091,7 @@ const List<Question> questions = [
     choicesAr: ['47', '41', '53', '43'],
     correct: 3,
     expEn: '73 - 30 = 43.',
-    expAr: '73 - 30 = 43.',
+    expAr: '73 − 30 = 43.',
   ),
   Question(
     id: 'q156',
@@ -3102,7 +3102,7 @@ const List<Question> questions = [
     choicesAr: ['55', '57', '61', '67'],
     correct: 1,
     expEn: '89 - 32 = 57.',
-    expAr: '89 - 32 = 57.',
+    expAr: '89 − 32 = 57.',
   ),
   Question(
     id: 'q157',
@@ -3113,7 +3113,7 @@ const List<Question> questions = [
     choicesAr: ['60', '39', '42', '56'],
     correct: 2,
     expEn: '14 x 3 = 42.',
-    expAr: '14 x 3 = 42.',
+    expAr: '14 × 3 = 42.',
   ),
   Question(
     id: 'q158',
@@ -3135,7 +3135,7 @@ const List<Question> questions = [
     choicesAr: ['242', '210', '220', '253'],
     correct: 2,
     expEn: '22 x 10 = 220.',
-    expAr: '22 x 10 = 220.',
+    expAr: '22 × 10 = 220.',
   ),
   Question(
     id: 'q160',
@@ -3146,7 +3146,7 @@ const List<Question> questions = [
     choicesAr: ['20', '11', '10', '9'],
     correct: 2,
     expEn: '10² = 100 olduğundan √100 = 10.',
-    expAr: '10² = 100 olduğundan √100 = 10.',
+    expAr: 'بما أن 10² = 100 فإن √100 = 10.',
   ),
   Question(
     id: 'q161',
@@ -3157,7 +3157,7 @@ const List<Question> questions = [
     choicesAr: ['6', '5', '7', '12'],
     correct: 0,
     expEn: '6² = 36 olduğundan √36 = 6.',
-    expAr: '6² = 36 olduğundan √36 = 6.',
+    expAr: 'بما أن 6² = 36 فإن √36 = 6.',
   ),
   Question(
     id: 'q162',
@@ -3179,7 +3179,7 @@ const List<Question> questions = [
     choicesAr: ['252', '261', '126', '37'],
     correct: 0,
     expEn: '28 x 9 = 252 öğrenci.',
-    expAr: '28 x 9 = 252 öğrenci.',
+    expAr: '28 × 9 = 252 طالباً.',
   ),
   Question(
     id: 'q165',
@@ -3201,7 +3201,7 @@ const List<Question> questions = [
     choicesAr: ['48', '24', '50', '26'],
     correct: 0,
     expEn: '24 x 2 = 48 öğrenci.',
-    expAr: '24 x 2 = 48 öğrenci.',
+    expAr: '24 × 2 = 48 طالباً.',
   ),
   Question(
     id: 'q167',
@@ -3223,7 +3223,7 @@ const List<Question> questions = [
     choicesAr: ['15', '90', '60', '30'],
     correct: 3,
     expEn: '120 x 25/100 = 30.',
-    expAr: '120 x 25/100 = 30.',
+    expAr: '120 × 25/100 = 30.',
   ),
   Question(
     id: 'q169',
@@ -3234,7 +3234,7 @@ const List<Question> questions = [
     choicesAr: ['52', '46', '40', '42'],
     correct: 3,
     expEn: '70 - 28 = 42.',
-    expAr: '70 - 28 = 42.',
+    expAr: '70 − 28 = 42.',
   ),
   Question(
     id: 'q170',
