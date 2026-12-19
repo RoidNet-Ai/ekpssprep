@@ -59,7 +59,7 @@ const List<Question> questions = [
     ],
     correct: 0,
     expEn: '"Hiçbir" bitişik yazılır. "Her şey" ve "birkaç" için de doğru yazım sırasıyla ayrı ve bitişiktir.',
-    expAr: '"Hiçbir" bitişik yazılır. "Her şey" ve "birkaç" için de doğru yazım sırasıyla ayrı ve bitişiktir.',
+    expAr: '"Hiçbir" تُكتب متصلة. أما "Her şey" و"birkaç" فالصواب فيهما على الترتيب منفصلة ومتصلة.',
   ),
   Question(
     id: 'q1',
@@ -80,7 +80,7 @@ const List<Question> questions = [
     ],
     correct: 1,
     expEn: '"Evde" sözcüğündeki "-de" bulunma hâli ekidir ve bitişik yazılır. Diğerlerinde "de" bağlaçtır, ayrı yazılır.',
-    expAr: '"Evde" sözcüğündeki "-de" bulunma hâli ekidir ve bitişik yazılır. Diğerlerinde "de" bağlaçtır, ayrı yazılır.',
+    expAr: 'لاحقة "-de" في كلمة "Evde" هي لاحقة حالة المكان وتُكتب متصلة، أما في الباقي فـ"de" حرف عطف يُكتب منفصلاً.',
   ),
   Question(
     id: 'q2',
@@ -91,7 +91,7 @@ const List<Question> questions = [
     choicesAr: ['İsim', 'Zarf', 'Sıfat', 'Zamir'],
     correct: 2,
     expEn: '"Güzel", "kız" adını niteler. Adı niteleyen sözcük sıfattır.',
-    expAr: '"Güzel", "kız" adını niteler. Adı niteleyen sözcük sıfattır.',
+    expAr: 'كلمة "Güzel" تصف الاسم "kız"، والكلمة التي تصف الاسم صفة.',
   ),
   Question(
     id: 'q3',
@@ -112,7 +112,7 @@ const List<Question> questions = [
     ],
     correct: 3,
     expEn: 'Gel-miş-ti: "-miş" duyulan geçmiş zaman, "-ti" hikâye ekidir.',
-    expAr: 'Gel-miş-ti: "-miş" duyulan geçmiş zaman, "-ti" hikâye ekidir.',
+    expAr: 'Gel-miş-ti: "-miş" هو الماضي المنقول، و"-ti" لاحقة "hikâye" التي تحوّله إلى ماضٍ مروي.',
   ),
   Question(
     id: 'q4',
@@ -123,7 +123,7 @@ const List<Question> questions = [
     choicesAr: ['Önemli', 'Gereksiz', 'Geçici', 'Basit'],
     correct: 0,
     expEn: '"Mühim" Arapça kökenlidir ve "önemli" anlamına gelir.',
-    expAr: '"Mühim" Arapça kökenlidir ve "önemli" anlamına gelir.',
+    expAr: '"Mühim" أصلها عربي ومعناها "مهم".',
   ),
   Question(
     id: 'q5',
@@ -134,7 +134,7 @@ const List<Question> questions = [
     choicesAr: ['Tutumlu', 'Cimri', 'Zengin', 'Sakin'],
     correct: 1,
     expEn: 'Cömert, vermekten çekinmeyen kişidir. Zıt anlamlısı cimridir. Tutumlu sözcüğü farklı bir anlam taşır.',
-    expAr: 'Cömert, vermekten çekinmeyen kişidir. Zıt anlamlısı cimridir. Tutumlu sözcüğü farklı bir anlam taşır.',
+    expAr: '"Cömert" هو من لا يتردد في العطاء، وضده "cimri" أي البخيل. أما كلمة "tutumlu" فمعناها مختلف، وهو المقتصد.',
   ),
   Question(
     id: 'q6',
@@ -155,7 +155,7 @@ const List<Question> questions = [
     ],
     correct: 2,
     expEn: 'Kulak vermek: bir şeyi dikkatle dinlemek demektir.',
-    expAr: 'Kulak vermek: bir şeyi dikkatle dinlemek demektir.',
+    expAr: '"Kulak vermek": أن تُنصت إلى شيء باهتمام.',
   ),
   Question(
     id: 'q7',
@@ -176,7 +176,7 @@ const List<Question> questions = [
     ],
     correct: 3,
     expEn: 'Göz yummak: bir yanlışı ya da kusuru bilerek görmezden gelmektir.',
-    expAr: 'Göz yummak: bir yanlışı ya da kusuru bilerek görmezden gelmektir.',
+    expAr: '"Göz yummak": أن تتغاضى عن خطأ أو عيب عن قصد.',
   ),
   Question(
     id: 'q8',
@@ -197,7 +197,7 @@ const List<Question> questions = [
     ],
     correct: 0,
     expEn: 'Atasözü, az az biriken şeylerin zamanla büyük bir miktara ulaştığını anlatır.',
-    expAr: 'Atasözü, az az biriken şeylerin zamanla büyük bir miktara ulaştığını anlatır.',
+    expAr: 'يقول المثل إن الأشياء التي تتراكم قليلاً قليلاً تبلغ مع الوقت مقداراً كبيراً.',
   ),
   Question(
     id: 'q9',
@@ -208,7 +208,7 @@ const List<Question> questions = [
     choicesAr: ['kitabı', 'koydu', 'masaya', 'çocuk'],
     correct: 1,
     expEn: 'Yüklem, cümlede işi ya da oluşu bildiren sözcüktür: "koydu".',
-    expAr: 'Yüklem, cümlede işi ya da oluşu bildiren sözcüktür: "koydu".',
+    expAr: 'الخبر هو الكلمة التي تخبر عن العمل أو الحدث في الجملة: "koydu".',
   ),
   Question(
     id: 'q10',
@@ -229,7 +229,7 @@ const List<Question> questions = [
     ],
     correct: 2,
     expEn: 'Sert ünsüz "p", ünlüyle başlayan ek gelince yumuşak "b" olmuştur.',
-    expAr: 'Sert ünsüz "p", ünlüyle başlayan ek gelince yumuşak "b" olmuştur.',
+    expAr: 'تحوّل الصامت الشديد "p" إلى الصامت اللين "b" عند إضافة لاحقة تبدأ بمتحرك، وهذا تليين الصامت.',
   ),
   Question(
     id: 'q11',
@@ -240,7 +240,7 @@ const List<Question> questions = [
     choicesAr: ['Gözlük', 'Evler', 'Kalemlik', 'Hanımeli'],
     correct: 3,
     expEn: '"Hanımeli", "hanım" ve "eli" sözcüklerinin birleşmesiyle oluşmuş bitki adıdır. "Gözlük" ve "kalemlik" türemiştir.',
-    expAr: '"Hanımeli", "hanım" ve "eli" sözcüklerinin birleşmesiyle oluşmuş bitki adıdır. "Gözlük" ve "kalemlik" türemiştir.',
+    expAr: '"Hanımeli" اسم نبات تكوّن من دمج كلمتي "hanım" و"eli". أما "Gözlük" و"kalemlik" فكلمتان مشتقتان.',
   ),
   Question(
     id: 'q12',
@@ -261,7 +261,7 @@ const List<Question> questions = [
     ],
     correct: 0,
     expEn: 'Edilgen çatıda işi yapan belli değildir ya da önemli değildir. "Yazıldı" edilgendir.',
-    expAr: 'Edilgen çatıda işi yapan belli değildir ya da önemli değildir. "Yazıldı" edilgendir.',
+    expAr: 'في المبني للمجهول لا يكون فاعل العمل معروفاً أو لا يكون مهماً؛ و"Yazıldı" فعل مبني للمجهول.',
   ),
   Question(
     id: 'q13',
@@ -272,7 +272,7 @@ const List<Question> questions = [
     choicesAr: ['Evi', 'Ağzı', 'Kitabı', 'Sokağa'],
     correct: 1,
     expEn: '"Ağız" sözcüğü "-ı" ekini alınca ikinci hecedeki ünlü düşer ve "ağzı" olur.',
-    expAr: '"Ağız" sözcüğü "-ı" ekini alınca ikinci hecedeki ünlü düşer ve "ağzı" olur.',
+    expAr: 'عند إضافة اللاحقة "-ı" إلى كلمة "Ağız" يسقط متحرك المقطع الثاني فتصبح "ağzı"، وهذا سقوط المتحرك.',
   ),
   Question(
     id: 'q14',
@@ -293,7 +293,7 @@ const List<Question> questions = [
     ],
     correct: 2,
     expEn: 'Cümle, okumanın iki ayrı faydasını sayar ve genel olarak çok yönlü katkıdan söz eder.',
-    expAr: 'Cümle, okumanın iki ayrı faydasını sayar ve genel olarak çok yönlü katkıdan söz eder.',
+    expAr: 'تذكر الجملة فائدتين مختلفتين للقراءة، وتتحدث عموماً عن فائدة متعددة الجوانب.',
   ),
   Question(
     id: 'q15',
@@ -316,7 +316,7 @@ const List<Question> questions = [
     expEn:
         'Parçada açıkça "sakin bir kahvaltı için zaman bırakır" denmektedir.',
     expAr:
-        'Parçada açıkça "sakin bir kahvaltı için zaman bırakır" denmektedir.',
+        'تقول الفقرة صراحةً إنه "يترك وقتاً لفطور هادئ".',
   ),
   Question(
     id: 'q16',
@@ -337,7 +337,7 @@ const List<Question> questions = [
     ],
     correct: 0,
     expEn: 'Cümlede neden (yüksek fiyat) ve sonuç (az sayıda alıcı) ilişkisi vardır.',
-    expAr: 'Cümlede neden (yüksek fiyat) ve sonuç (az sayıda alıcı) ilişkisi vardır.',
+    expAr: 'في الجملة علاقة سبب (السعر المرتفع) بنتيجة (قلة المشترين).',
   ),
   Question(
     id: 'q17',
@@ -1944,7 +1944,7 @@ const List<Question> questions = [
     choicesAr: ['Meslek, iş yapan kişi', 'Küçültme anlamı taşıma', 'Bulunma durumu bildirme', 'Çokluk anlamı katma'],
     correct: 0,
     expEn: '"-cı/-ci/-cu/-cü" eki, yapım eki olarak ad kökünden meslek veya iş yapan kişi anlamı taşıyan sözcük türetir: kitapçı, yani kitap satan kişi.',
-    expAr: '"-cı/-ci/-cu/-cü" eki, yapım eki olarak ad kökünden meslek veya iş yapan kişi anlamı taşıyan sözcük türetir: kitapçı, yani kitap satan kişi.',
+    expAr: 'اللاحقة "-cı/-ci/-cu/-cü" لاحقة اشتقاق تُنشئ من جذر اسمي كلمة تدل على المهنة أو على من يقوم بالعمل: "kitapçı"، أي بائع الكتب.',
   ),
   Question(
     id: 'q135',
@@ -1955,7 +1955,7 @@ const List<Question> questions = [
     choicesAr: ['oynayan', 'bahçesinde', 'neşeliydi', 'çocuklar'],
     correct: 2,
     expEn: 'Cümleyi bitiren ve yargı bildiren sözcük yüklemdir: "neşeliydi". "Oynayan" sıfat-fiildir ve çocuklar sözcüğünü niteler.',
-    expAr: 'Cümleyi bitiren ve yargı bildiren sözcük yüklemdir: "neşeliydi". "Oynayan" sıfat-fiildir ve çocuklar sözcüğünü niteler.',
+    expAr: 'الخبر هو الكلمة التي تُنهي الجملة وتحمل الحكم: "neşeliydi". أما "Oynayan" فصيغة وصفية تصف كلمة "çocuklar".',
   ),
   Question(
     id: 'q136',
@@ -1976,7 +1976,7 @@ const List<Question> questions = [
     ],
     correct: 3,
     expEn: 'Soru anlamı taşıyan cümle soru işaretiyle biter. "Ne zaman geleceksin." cümlesinde nokta yerine soru işareti gerekir.',
-    expAr: 'Soru anlamı taşıyan cümle soru işaretiyle biter. "Ne zaman geleceksin." cümlesinde nokta yerine soru işareti gerekir.',
+    expAr: 'الجملة التي تحمل معنى السؤال تنتهي بعلامة استفهام. في جملة "Ne zaman geleceksin." تلزم علامة استفهام بدل النقطة.',
   ),
   Question(
     id: 'q137',
@@ -1987,7 +1987,7 @@ const List<Question> questions = [
     choicesAr: ['Neden-sonuç', 'Karşılaştırma', 'Koşul', 'Amaç'],
     correct: 0,
     expEn: 'Önce yapılan çalışma (neden), başarılı olma (sonuç) ile ilişkilidir; "sonuçta" sözcüğü de sonuç bildirir.',
-    expAr: 'Önce yapılan çalışma (neden), başarılı olma (sonuç) ile ilişkilidir; "sonuçta" sözcüğü de sonuç bildirir.',
+    expAr: 'العمل الذي سبق (السبب) مرتبط بالنجاح (النتيجة)، وكلمة "sonuçta" نفسها تدل على النتيجة.',
   ),
   Question(
     id: 'q300',
@@ -4587,7 +4587,7 @@ const List<Question> questions = [
     choicesAr: ['hiç bir', 'hıçbir', 'hiç bır', 'hiçbir'],
     correct: 3,
     expEn: '"Hiçbir" sözcüğü her zaman bitişik yazılır.',
-    expAr: '"Hiçbir" sözcüğü her zaman bitişik yazılır.',
+    expAr: 'كلمة "Hiçbir" تُكتب دائماً متصلة.',
   ),
   Question(
     id: 'q376',
@@ -4608,7 +4608,7 @@ const List<Question> questions = [
     ],
     correct: 0,
     expEn: 'Bağlaç olan "de" ayrı yazılır: "Sen de bizimle gel."',
-    expAr: 'Bağlaç olan "de" ayrı yazılır: "Sen de bizimle gel."',
+    expAr: '"de" حين تكون حرف عطف تُكتب منفصلة: "Sen de bizimle gel."',
   ),
   Question(
     id: 'q377',
@@ -4629,7 +4629,7 @@ const List<Question> questions = [
     ],
     correct: 0,
     expEn: '"Birkaç" sözcüğü bitişik yazılır, "gün" ise ayrı bir sözcüktür; doğru yazım "birkaç gün"dür. "Bir kaç gün" yanlış bölünmüştür, "birkaçgün" bitişik yazılmıştır, "birkac gün" ise ç yerine c yazıldığı için yanlıştır.',
-    expAr: '"Birkaç" sözcüğü bitişik yazılır, "gün" ise ayrı bir sözcüktür; doğru yazım "birkaç gün"dür. "Bir kaç gün" yanlış bölünmüştür, "birkaçgün" bitişik yazılmıştır, "birkac gün" ise ç yerine c yazıldığı için yanlıştır.',
+    expAr: 'كلمة "Birkaç" تُكتب متصلة، و"gün" كلمة مستقلة، فالصواب "birkaç gün". أما "Bir kaç gün" فقد فُصلت فيه الكلمة خطأً، و"birkaçgün" كُتبت متصلة، و"birkac gün" خطأ لأن فيها c بدل ç.',
   ),
   Question(
     id: 'q378',
@@ -4650,7 +4650,7 @@ const List<Question> questions = [
     ],
     correct: 3,
     expEn: 'Eş görevli sözcükler arasına virgül konur; "ve"den önce virgül kullanılmaz.',
-    expAr: 'Eş görevli sözcükler arasına virgül konur; "ve"den önce virgül kullanılmaz.',
+    expAr: 'تُوضع الفاصلة بين الكلمات ذات الوظيفة نفسها، ولا تُستخدم الفاصلة قبل "ve".',
   ),
   Question(
     id: 'q379',
@@ -4661,7 +4661,7 @@ const List<Question> questions = [
     choicesAr: ['kitapçı', 'okul', 'kalem', 'masa'],
     correct: 0,
     expEn: '"Kitap + çı -> kitapçı" örneğinde p ünsüzü ç\'ye benzer; buna ünsüz benzeşmesi denir.',
-    expAr: '"Kitap + çı -> kitapçı" örneğinde p ünsüzü ç\'ye benzer; buna ünsüz benzeşmesi denir.',
+    expAr: 'في مثال "Kitap + çı -> kitapçı" تحوّل الصامت p إلى ç تماثلاً معه، وهذا هو التماثل الصامت.',
   ),
   Question(
     id: 'q380',
@@ -4672,7 +4672,7 @@ const List<Question> questions = [
     choicesAr: ['Sır saklayan', 'Yavaş yemek yiyen biri', 'Çok fazla konuşan biri', 'Az gülen'],
     correct: 0,
     expEn: '"Ağzı sıkı" sır saklayan, ketum kişi anlamına gelir.',
-    expAr: '"Ağzı sıkı" sır saklayan, ketum kişi anlamına gelir.',
+    expAr: '"Ağzı sıkı" تعني الشخص الذي يحفظ السر ويكتمه.',
   ),
   Question(
     id: 'q381',
@@ -4693,7 +4693,7 @@ const List<Question> questions = [
     ],
     correct: 3,
     expEn: '"Hızlı" ve "çabuk" eş anlamlıdır; diğerleri karşıt anlamlıdır.',
-    expAr: '"Hızlı" ve "çabuk" eş anlamlıdır; diğerleri karşıt anlamlıdır.',
+    expAr: '"Hızlı" و"çabuk" مترادفتان، أما الباقي فمتضادات.',
   ),
   Question(
     id: 'q382',
@@ -4714,7 +4714,7 @@ const List<Question> questions = [
     ],
     correct: 0,
     expEn: 'Soru eki "mi" her zaman ayrı yazılır ve kendinden önceki sözcüğe ünlü uyumuyla bağlanır.',
-    expAr: 'Soru eki "mi" her zaman ayrı yazılır ve kendinden önceki sözcüğe ünlü uyumuyla bağlanır.',
+    expAr: 'أداة الاستفهام "mi" تُكتب دائماً منفصلة، وتتبع الكلمة التي قبلها في تناغم الحركات.',
   ),
   Question(
     id: 'q383',
