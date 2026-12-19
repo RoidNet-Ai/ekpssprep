@@ -17,7 +17,6 @@ class AdService {
   AdService._();
 
   static bool _initialized = false;
-  static bool _trackingDenied = true;
   static bool _canRequest = false;
   static Future<void>? _initFuture;
   static InterstitialAd? _interstitial;

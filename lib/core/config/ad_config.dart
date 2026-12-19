@@ -1,6 +1,5 @@
 import 'dart:io' show Platform;
 
-import 'package:flutter/foundation.dart';
 
 /// AdMob wiring. Muhammad creates this app's AdMob app and units and sends
 /// the IDs as a file; until they are pasted below, release builds keep
