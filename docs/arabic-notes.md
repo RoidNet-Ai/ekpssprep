@@ -32,14 +32,17 @@ the exam. In the Arabic interface, many questions also have Arabic
 translations" - but it also promises "Every question has a short explanation",
 which is false in English today.
 
-## Open items
+## Open items, and the ruling on them (20 December 2026)
 
-- 383 Arabic explanations need translating from Turkish.
-- 1,111 English explanations are Turkish and need either translating or the
-  listing promise correcting.
+- **383 Arabic explanations: translate them, all 383.** Arabic is the audience.
+- **1,111 English explanations: do not translate them now.** Instead the English
+  listing stops promising "every question has a short explanation" and says
+  plainly that the explanation is in Turkish. If English demand shows up in the
+  numbers, translate then. Shipping a true sentence beats a half-built feature.
+- Nothing to do about the stems: Turkish questions are what the exam is.
 
 Neither is an Arabic audit task; both are translation work and are tracked
-separately. Nothing in this app was changed by the audit.
+separately. Nothing in this app was changed by the audit itself.
 
 ## How the audit was done
 
