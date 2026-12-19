@@ -2671,7 +2671,7 @@ const List<Question> questions = [
     choicesAr: ['24', '12', '36', '144'],
     correct: 0,
     expEn: '48 = 2⁴·3 ve 72 = 2³·3²; EBOB = 2³·3 = 24.',
-    expAr: '48 = 2⁴·3 ve 72 = 2³·3²; EBOB = 2³·3 = 24.',
+    expAr: '48 = 2⁴·3 و72 = 2³·3²؛ القاسم المشترك الأكبر = 2³·3 = 24.',
   ),
   Question(
     id: 'qx2',
@@ -2682,7 +2682,7 @@ const List<Question> questions = [
     choicesAr: ['36', '6', '72', '216'],
     correct: 0,
     expEn: 'EKOK = 12·18 / EBOB = 216 / 6 = 36.',
-    expAr: 'EKOK = 12·18 / EBOB = 216 / 6 = 36.',
+    expAr: 'المضاعف المشترك الأصغر = 12·18 ÷ القاسم المشترك الأكبر = 216 ÷ 6 = 36.',
   ),
   Question(
     id: 'qx3',
@@ -2693,7 +2693,7 @@ const List<Question> questions = [
     choicesAr: ['300', '288', '280', '320'],
     correct: 0,
     expEn: 'İlk fiyatın %80\'i 240 TL ise ilk fiyat 240 / 0,8 = 300 TL.',
-    expAr: 'İlk fiyatın %80\'i 240 TL ise ilk fiyat 240 / 0,8 = 300 TL.',
+    expAr: 'إذا كان %80 من السعر الأول 240 ليرة فالسعر الأول 240 ÷ 0.8 = 300 ليرة.',
   ),
   Question(
     id: 'qx4',
@@ -2704,7 +2704,7 @@ const List<Question> questions = [
     choicesAr: ['18', '12', '15', '20'],
     correct: 0,
     expEn: 'Erkekler %60: 30 · 0,6 = 18.',
-    expAr: 'Erkekler %60: 30 · 0,6 = 18.',
+    expAr: 'الذكور %60: 30 · 0.6 = 18.',
   ),
   Question(
     id: 'qx5',
@@ -2715,7 +2715,7 @@ const List<Question> questions = [
     choicesAr: ['36', '12', '24', '32'],
     correct: 0,
     expEn: 'V + 3V = 48 ise V = 12 ve Ali 36 yaşındadır.',
-    expAr: 'V + 3V = 48 ise V = 12 ve Ali 36 yaşındadır.',
+    expAr: 'بما أن V + 3V = 48 فإن V = 12 وعمر علي 36 سنة.',
   ),
   Question(
     id: 'qx6',
@@ -2726,7 +2726,7 @@ const List<Question> questions = [
     choicesAr: ['225', '180', '200', '250'],
     correct: 0,
     expEn: 'Yol = hız · zaman = 90 · 2,5 = 225 km.',
-    expAr: 'Yol = hız · zaman = 90 · 2,5 = 225 km.',
+    expAr: 'المسافة = السرعة · الزمن = 90 · 2.5 = 225 كم.',
   ),
   Question(
     id: 'qx7',
@@ -2737,7 +2737,7 @@ const List<Question> questions = [
     choicesAr: ['19/12', '8/10', '4/3', '2'],
     correct: 0,
     expEn: 'Payda 12: 9/12 + 10/12 = 19/12.',
-    expAr: 'Payda 12: 9/12 + 10/12 = 19/12.',
+    expAr: 'المقام المشترك 12: 9/12 + 10/12 = 19/12.',
   ),
   Question(
     id: 'qx8',
@@ -2748,7 +2748,7 @@ const List<Question> questions = [
     choicesAr: ['8', '6', '7', '13'],
     correct: 0,
     expEn: '2x = 16 ve x = 8.',
-    expAr: '2x = 16 ve x = 8.',
+    expAr: '2x = 16 ومنه x = 8.',
   ),
   Question(
     id: 'qx9',
@@ -2759,7 +2759,7 @@ const List<Question> questions = [
     choicesAr: ['23', '19', '21', '25'],
     correct: 0,
     expEn: 'Ortadaki 63 / 3 = 21; en büyük 23.',
-    expAr: 'Ortadaki 63 / 3 = 21; en büyük 23.',
+    expAr: 'العدد الأوسط 63 ÷ 3 = 21؛ فالأكبر 23.',
   ),
   Question(
     id: 'qx10',
@@ -2770,7 +2770,7 @@ const List<Question> questions = [
     choicesAr: ['90', '21', '75', '60'],
     correct: 0,
     expEn: 'Toplam = ortalama · adet = 15 · 6 = 90.',
-    expAr: 'Toplam = ortalama · adet = 15 · 6 = 90.',
+    expAr: 'المجموع = المتوسط · العدد = 15 · 6 = 90.',
   ),
   Question(
     id: 'qx11',
@@ -2781,7 +2781,7 @@ const List<Question> questions = [
     choicesAr: ['4', '3', '5', '36'],
     correct: 0,
     expEn: 'Toplam iş 60 adam-gün; 60 / 15 = 4 gün.',
-    expAr: 'Toplam iş 60 adam-gün; 60 / 15 = 4 gün.',
+    expAr: 'مجموع العمل 60 يوم-رجل؛ 60 ÷ 15 = 4 أيام.',
   ),
   Question(
     id: 'qx12',
@@ -2792,7 +2792,7 @@ const List<Question> questions = [
     choicesAr: ['96', '64', '80', '160'],
     correct: 0,
     expEn: 'Uzun kenar 20 - 8 = 12; alan 8 · 12 = 96.',
-    expAr: 'Uzun kenar 20 - 8 = 12; alan 8 · 12 = 96.',
+    expAr: 'الضلع الطويل 20 − 8 = 12؛ والمساحة 8 · 12 = 96.',
   ),
   Question(
     id: 'qx13',
@@ -2803,7 +2803,7 @@ const List<Question> questions = [
     choicesAr: ['6√2', '6', '12', '3√2'],
     correct: 0,
     expEn: 'Köşegen = kenar · √2 = 6√2.',
-    expAr: 'Köşegen = kenar · √2 = 6√2.',
+    expAr: 'القطر = الضلع · √2 = 6√2.',
   ),
   Question(
     id: 'qx14',
@@ -2814,7 +2814,7 @@ const List<Question> questions = [
     choicesAr: ['72', '45', '54', '90'],
     correct: 0,
     expEn: '18 / 0,25 = 72.',
-    expAr: '18 / 0,25 = 72.',
+    expAr: '18 ÷ 0.25 = 72.',
   ),
   Question(
     id: 'qx15',
@@ -2825,7 +2825,7 @@ const List<Question> questions = [
     choicesAr: ['32', '10', '25', '16'],
     correct: 0,
     expEn: 'n elemanlı kümenin 2ⁿ alt kümesi vardır: 2⁵ = 32.',
-    expAr: 'n elemanlı kümenin 2ⁿ alt kümesi vardır: 2⁵ = 32.',
+    expAr: 'المجموعة ذات العناصر n لها 2ⁿ مجموعة جزئية: 2⁵ = 32.',
   ),
   Question(
     id: 'qx16',
@@ -2836,7 +2836,7 @@ const List<Question> questions = [
     choicesAr: ['10', '20', '5', '25'],
     correct: 0,
     expEn: 'C(5,2) = 5·4 / 2 = 10.',
-    expAr: 'C(5,2) = 5·4 / 2 = 10.',
+    expAr: 'C(5,2) = 5·4 ÷ 2 = 10.',
   ),
   Question(
     id: 'qx17',
@@ -2858,7 +2858,7 @@ const List<Question> questions = [
     choicesAr: ['300', '297', '310', '363'],
     correct: 0,
     expEn: '330 / 1,1 = 300.',
-    expAr: '330 / 1,1 = 300.',
+    expAr: '330 ÷ 1.1 = 300.',
   ),
   Question(
     id: 'qx19',
@@ -2869,7 +2869,7 @@ const List<Question> questions = [
     choicesAr: ['200', '120', '160', '240'],
     correct: 0,
     expEn: 'Kalan 2/5 = 80 ise kitap 80 · 5 / 2 = 200 sayfadır.',
-    expAr: 'Kalan 2/5 = 80 ise kitap 80 · 5 / 2 = 200 sayfadır.',
+    expAr: 'إذا كان الباقي 2/5 = 80 صفحة فالكتاب 80 · 5 ÷ 2 = 200 صفحة.',
   ),
   Question(
     id: 'qx20',
@@ -2880,7 +2880,7 @@ const List<Question> questions = [
     choicesAr: ['0,12', '1,2', '0,012', '0,7'],
     correct: 0,
     expEn: '3 · 4 = 12 ve iki ondalık basamak: 0,12.',
-    expAr: '3 · 4 = 12 ve iki ondalık basamak: 0,12.',
+    expAr: '3 · 4 = 12 مع خانتين عشريتين: 0.12.',
   ),
   Question(
     id: 'qx21',
@@ -2904,7 +2904,7 @@ const List<Question> questions = [
     choicesAr: ['150', '90', '120', '180'],
     correct: 0,
     expEn: '150 / 60 = 2,5 saat = 150 dakika.',
-    expAr: '150 / 60 = 2,5 saat = 150 dakika.',
+    expAr: '150 ÷ 60 = 2.5 ساعة = 150 دقيقة.',
   ),
   Question(
     id: 'qx23',
@@ -2915,7 +2915,7 @@ const List<Question> questions = [
     choicesAr: ['4', '3', '36', '6'],
     correct: 0,
     expEn: 'x = 3 · 12 / 9 = 4.',
-    expAr: 'x = 3 · 12 / 9 = 4.',
+    expAr: 'x = 3 · 12 ÷ 9 = 4.',
   ),
   Question(
     id: 'qx24',
@@ -2926,7 +2926,7 @@ const List<Question> questions = [
     choicesAr: ['8', '7', '9', '11'],
     correct: 0,
     expEn: '4x + 7 = 39 ise 4x = 32 ve x = 8.',
-    expAr: '4x + 7 = 39 ise 4x = 32 ve x = 8.',
+    expAr: 'بما أن 4x + 7 = 39 فإن 4x = 32 ومنه x = 8.',
   ),
   Question(
     id: 'q134',
@@ -2937,7 +2937,7 @@ const List<Question> questions = [
     choicesAr: ['53', '43', '41', '47'],
     correct: 1,
     expEn: '55 - 12 = 43.',
-    expAr: '55 - 12 = 43.',
+    expAr: '55 − 12 = 43.',
   ),
   Question(
     id: 'q140',
@@ -2948,7 +2948,7 @@ const List<Question> questions = [
     choicesAr: ['4', '16', '1', '0'],
     correct: 3,
     expEn: '64 = 4 x 16 + 0; kalan 0.',
-    expAr: '64 = 4 x 16 + 0; kalan 0.',
+    expAr: '64 = 4 × 16 + 0؛ الباقي 0.',
   ),
   Question(
     id: 'q142',
