@@ -66,9 +66,7 @@
 		<string>UIInterfaceOrientationLandscapeLeft</string>
 		<string>UIInterfaceOrientationLandscapeRight</string>
 	</array>
-	<key>NSUserTrackingUsageDescription</key>
-	<string>We ask permission to keep the free version supported by relevant ads.</string>
-	<key>GADApplicationIdentifier</key>
+<key>GADApplicationIdentifier</key>
 	<string>$(ADMOB_APPLICATION_ID)</string>
 	<key>SKAdNetworkItems</key>
 	<array>
