@@ -232,7 +232,7 @@ def main():
     hold(3.0)
     if not tap_from(els, "Next", settle=2.6, exact=True):
         tap_xy(220, 872, settle=2.6, what="Next fallback")
-    els = checkpoint("Every question explained", timeout=20)
+    els = checkpoint("Every question explained (in Turkish)", timeout=20)
     hold(3.2)
     if not tap_from(els, "Next", settle=2.6, exact=True):
         tap_xy(220, 872, settle=2.6, what="Next fallback 2")

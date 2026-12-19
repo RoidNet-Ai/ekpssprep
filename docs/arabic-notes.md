@@ -50,3 +50,30 @@ Stems, options and ~45 explanation pairs read by hand; the counts above are
 exact, from the source file. The structural detector's flags here were all
 ordinal-style false positives ("10. sınıf" rendered as "الصف العاشر", which is
 correct Arabic practice).
+
+## What was changed, 20 December 2026
+
+The 383 Arabic explanations were translated and merged (PR #59, main e89403e,
+14 commits, one per batch). Only `expAr` moved: a programmatic diff against the
+pre-change file shows `id`, `mod`, `qEn`, `qAr`, `choicesEn`, `choicesAr`,
+`correct` and `expEn` identical for all 1,111 questions.
+
+Two things to read before the next audit reports them as findings:
+
+- **`expEn` is still Turkish in all 1,111 questions. This is a decision, not an
+  oversight.** English is a real audience (the repo ships `store/listing_en.md`
+  and `fastlane/.../en-US/`), but the question text is Turkish because that is
+  what the exam is, so an English explanation of a Turkish sentence adds little
+  today. Instead of writing 1,111 English explanations, the English surfaces
+  now say what is true: the listing reads "Every question has a short
+  explanation, in Turkish like the question text", Google Play's full
+  description says the answers are explained in Turkish, and the English
+  onboarding bullet reads "Every question explained (in Turkish)". If English
+  demand shows up in the numbers, translate `expEn` then. Until then, do not
+  open it as a new defect.
+- **113 `expAr` values contain no Arabic characters, and that is correct.**
+  Their Turkish original was bare arithmetic ("7² + 24² = 625 = 25².",
+  "5! = 120."), which is the same sentence in every language. The honest
+  detector rule for this bank is *no Arabic characters AND no Turkish
+  characters* (ı ş ğ ç ö ü); under that rule the count is zero. A detector that
+  flags "5! = 120." as a missing translation teaches people to ignore it.

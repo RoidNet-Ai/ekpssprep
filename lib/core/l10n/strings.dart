@@ -125,7 +125,7 @@ const Map<String, String> enStrings = {
   'pwLimitSub': 'Pro opens every question in every subject and the mock exams.',
   'ob1Title': 'Study at your pace',
   'ob1Body': 'Bite-size practice by subject, with your progress always in view.',
-  'ob2Title': 'Every question explained',
+  'ob2Title': 'Every question explained (in Turkish)',
   'ob2Body': 'Turkish, math, history, citizenship and geography with clear answers. Start free, open everything with Pro.',
   'ob3Title': 'Mock exams',
   'ob3Body': 'Pro mock exams with extra-time options.',

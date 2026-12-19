@@ -43,7 +43,7 @@ void main() {
 
     await tester.tap(find.byType(FilledButton));
     await settle(tester);
-    expect(find.text('Every question explained'), findsOneWidget,
+    expect(find.text('Every question explained (in Turkish)'), findsOneWidget,
         reason: 'tapping Next on page 1 must show page 2');
 
     await tester.tap(find.byType(FilledButton));
