@@ -3245,7 +3245,7 @@ const List<Question> questions = [
     choicesAr: ['49', '42', '63', '14'],
     correct: 0,
     expEn: '7² = 7 x 7 = 49.',
-    expAr: '7² = 7 x 7 = 49.',
+    expAr: '7² = 7 × 7 = 49.',
   ),
   Question(
     id: 'q171',
@@ -3256,7 +3256,7 @@ const List<Question> questions = [
     choicesAr: ['24', '128', '136', '64'],
     correct: 1,
     expEn: '16 x 8 = 128 öğrenci.',
-    expAr: '16 x 8 = 128 öğrenci.',
+    expAr: '16 × 8 = 128 طالباً.',
   ),
   Question(
     id: 'q172',
@@ -3278,7 +3278,7 @@ const List<Question> questions = [
     choicesAr: ['24', '12', '36', '10'],
     correct: 0,
     expEn: 'Çevre = 4 x 6 = 24 cm.',
-    expAr: 'Çevre = 4 x 6 = 24 cm.',
+    expAr: 'المحيط = 4 × 6 = 24 سم.',
   ),
   Question(
     id: 'q174',
@@ -3289,7 +3289,7 @@ const List<Question> questions = [
     choicesAr: ['72', '18', '81', '99'],
     correct: 2,
     expEn: '9² = 9 x 9 = 81.',
-    expAr: '9² = 9 x 9 = 81.',
+    expAr: '9² = 9 × 9 = 81.',
   ),
   Question(
     id: 'q175',
@@ -3300,7 +3300,7 @@ const List<Question> questions = [
     choicesAr: ['90', '100', '80', '140'],
     correct: 2,
     expEn: 'İç açılar toplamı 180°; 180-(40+60) = 80°.',
-    expAr: 'İç açılar toplamı 180°; 180-(40+60) = 80°.',
+    expAr: 'مجموع الزوايا الداخلية 180°؛ 180 − (40 + 60) = 80°.',
   ),
   Question(
     id: 'q177',
@@ -3311,7 +3311,7 @@ const List<Question> questions = [
     choicesAr: ['32', '15', '16', '17'],
     correct: 2,
     expEn: '16² = 256 olduğundan √256 = 16.',
-    expAr: '16² = 256 olduğundan √256 = 16.',
+    expAr: 'بما أن 16² = 256 فإن √256 = 16.',
   ),
   Question(
     id: 'q178',
@@ -3322,7 +3322,7 @@ const List<Question> questions = [
     choicesAr: ['120', '100', '20', '90'],
     correct: 1,
     expEn: '10² = 10 x 10 = 100.',
-    expAr: '10² = 10 x 10 = 100.',
+    expAr: '10² = 10 × 10 = 100.',
   ),
   Question(
     id: 'q179',
@@ -3333,7 +3333,7 @@ const List<Question> questions = [
     choicesAr: ['80', '100', '90', '130'],
     correct: 1,
     expEn: 'İç açılar toplamı 180°; 180-(50+30) = 100°.',
-    expAr: 'İç açılar toplamı 180°; 180-(50+30) = 100°.',
+    expAr: 'مجموع الزوايا الداخلية 180°؛ 180 − (50 + 30) = 100°.',
   ),
   Question(
     id: 'q180',
@@ -3344,7 +3344,7 @@ const List<Question> questions = [
     choicesAr: ['130', '108', '120', '99'],
     correct: 1,
     expEn: '12 x 9 = 108.',
-    expAr: '12 x 9 = 108.',
+    expAr: '12 × 9 = 108.',
   ),
   Question(
     id: 'q181',
@@ -3355,7 +3355,7 @@ const List<Question> questions = [
     choicesAr: ['450', '125', '375', '750'],
     correct: 2,
     expEn: '500 x 75/100 = 375.',
-    expAr: '500 x 75/100 = 375.',
+    expAr: '500 × 75/100 = 375.',
   ),
   Question(
     id: 'q185',
@@ -3366,7 +3366,7 @@ const List<Question> questions = [
     choicesAr: ['152', '180', '189', '160'],
     correct: 3,
     expEn: '20 x 8 = 160.',
-    expAr: '20 x 8 = 160.',
+    expAr: '20 × 8 = 160.',
   ),
   Question(
     id: 'q186',
@@ -3377,7 +3377,7 @@ const List<Question> questions = [
     choicesAr: ['16', '64', '56', '80'],
     correct: 1,
     expEn: '8² = 8 x 8 = 64.',
-    expAr: '8² = 8 x 8 = 64.',
+    expAr: '8² = 8 × 8 = 64.',
   ),
   Question(
     id: 'q187',
@@ -3388,7 +3388,7 @@ const List<Question> questions = [
     choicesAr: ['6', '55', '7', '11'],
     correct: 0,
     expEn: '66 ÷ 11 = 6 elma.',
-    expAr: '66 ÷ 11 = 6 elma.',
+    expAr: '66 ÷ 11 = 6 تفاحات.',
   ),
   Question(
     id: 'q188',
@@ -3399,7 +3399,7 @@ const List<Question> questions = [
     choicesAr: ['48', '60', '54', '50'],
     correct: 3,
     expEn: '69 - 19 = 50.',
-    expAr: '69 - 19 = 50.',
+    expAr: '69 − 19 = 50.',
   ),
   Question(
     id: 'q190',
@@ -3410,7 +3410,7 @@ const List<Question> questions = [
     choicesAr: ['24', '48', '16', '144'],
     correct: 1,
     expEn: 'Çevre = 4 x 12 = 48 cm.',
-    expAr: 'Çevre = 4 x 12 = 48 cm.',
+    expAr: 'المحيط = 4 × 12 = 48 سم.',
   ),
   Question(
     id: 'q191',
@@ -3421,7 +3421,7 @@ const List<Question> questions = [
     choicesAr: ['70', '74', '68', '80'],
     correct: 0,
     expEn: '97 - 27 = 70.',
-    expAr: '97 - 27 = 70.',
+    expAr: '97 − 27 = 70.',
   ),
   Question(
     id: 'q192',
@@ -3443,7 +3443,7 @@ const List<Question> questions = [
     choicesAr: ['23', '25', '29', '35'],
     correct: 1,
     expEn: '62 - 37 = 25.',
-    expAr: '62 - 37 = 25.',
+    expAr: '62 − 37 = 25.',
   ),
   Question(
     id: 'q195',
@@ -3454,7 +3454,7 @@ const List<Question> questions = [
     choicesAr: ['180', '90', '189', '29'],
     correct: 0,
     expEn: '20 x 9 = 180 öğrenci.',
-    expAr: '20 x 9 = 180 öğrenci.',
+    expAr: '20 × 9 = 180 طالباً.',
   ),
   Question(
     id: 'q196',
@@ -3465,7 +3465,7 @@ const List<Question> questions = [
     choicesAr: ['24', '26', '30', '36'],
     correct: 1,
     expEn: '48 - 22 = 26.',
-    expAr: '48 - 22 = 26.',
+    expAr: '48 − 22 = 26.',
   ),
   Question(
     id: 'q197',
@@ -3476,7 +3476,7 @@ const List<Question> questions = [
     choicesAr: ['5', '6', '7', '25'],
     correct: 1,
     expEn: '30 ÷ 5 = 6 elma.',
-    expAr: '30 ÷ 5 = 6 elma.',
+    expAr: '30 ÷ 5 = 6 تفاحات.',
   ),
   Question(
     id: 'q198',
@@ -3487,7 +3487,7 @@ const List<Question> questions = [
     choicesAr: ['70', '48', '52', '65'],
     correct: 2,
     expEn: '13 x 4 = 52.',
-    expAr: '13 x 4 = 52.',
+    expAr: '13 × 4 = 52.',
   ),
   Question(
     id: 'q199',
@@ -3498,7 +3498,7 @@ const List<Question> questions = [
     choicesAr: ['5', '2', '6', '4'],
     correct: 0,
     expEn: '33 = 7 x 4 + 5; kalan 5.',
-    expAr: '33 = 7 x 4 + 5; kalan 5.',
+    expAr: '33 = 7 × 4 + 5؛ الباقي 5.',
   ),
   Question(
     id: 'q200',
@@ -3509,7 +3509,7 @@ const List<Question> questions = [
     choicesAr: ['81', '36', '13', '18'],
     correct: 1,
     expEn: 'Çevre = 4 x 9 = 36 cm.',
-    expAr: 'Çevre = 4 x 9 = 36 cm.',
+    expAr: 'المحيط = 4 × 9 = 36 سم.',
   ),
   Question(
     id: 'q201',
