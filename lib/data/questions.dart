@@ -59,7 +59,7 @@ const List<Question> questions = [
     ],
     correct: 0,
     expEn: '"Hiçbir" bitişik yazılır. "Her şey" ve "birkaç" için de doğru yazım sırasıyla ayrı ve bitişiktir.',
-    expAr: '"Hiçbir" bitişik yazılır. "Her şey" ve "birkaç" için de doğru yazım sırasıyla ayrı ve bitişiktir.',
+    expAr: '"Hiçbir" تُكتب متصلة. أما "Her şey" و"birkaç" فالصواب فيهما على الترتيب منفصلة ومتصلة.',
   ),
   Question(
     id: 'q1',
@@ -80,7 +80,7 @@ const List<Question> questions = [
     ],
     correct: 1,
     expEn: '"Evde" sözcüğündeki "-de" bulunma hâli ekidir ve bitişik yazılır. Diğerlerinde "de" bağlaçtır, ayrı yazılır.',
-    expAr: '"Evde" sözcüğündeki "-de" bulunma hâli ekidir ve bitişik yazılır. Diğerlerinde "de" bağlaçtır, ayrı yazılır.',
+    expAr: 'لاحقة "-de" في كلمة "Evde" هي لاحقة حالة المكان وتُكتب متصلة، أما في الباقي فـ"de" حرف عطف يُكتب منفصلاً.',
   ),
   Question(
     id: 'q2',
@@ -91,7 +91,7 @@ const List<Question> questions = [
     choicesAr: ['İsim', 'Zarf', 'Sıfat', 'Zamir'],
     correct: 2,
     expEn: '"Güzel", "kız" adını niteler. Adı niteleyen sözcük sıfattır.',
-    expAr: '"Güzel", "kız" adını niteler. Adı niteleyen sözcük sıfattır.',
+    expAr: 'كلمة "Güzel" تصف الاسم "kız"، والكلمة التي تصف الاسم صفة.',
   ),
   Question(
     id: 'q3',
@@ -112,7 +112,7 @@ const List<Question> questions = [
     ],
     correct: 3,
     expEn: 'Gel-miş-ti: "-miş" duyulan geçmiş zaman, "-ti" hikâye ekidir.',
-    expAr: 'Gel-miş-ti: "-miş" duyulan geçmiş zaman, "-ti" hikâye ekidir.',
+    expAr: 'Gel-miş-ti: "-miş" هو الماضي المنقول، و"-ti" لاحقة "hikâye" التي تحوّله إلى ماضٍ مروي.',
   ),
   Question(
     id: 'q4',
@@ -123,7 +123,7 @@ const List<Question> questions = [
     choicesAr: ['Önemli', 'Gereksiz', 'Geçici', 'Basit'],
     correct: 0,
     expEn: '"Mühim" Arapça kökenlidir ve "önemli" anlamına gelir.',
-    expAr: '"Mühim" Arapça kökenlidir ve "önemli" anlamına gelir.',
+    expAr: '"Mühim" أصلها عربي ومعناها "مهم".',
   ),
   Question(
     id: 'q5',
@@ -134,7 +134,7 @@ const List<Question> questions = [
     choicesAr: ['Tutumlu', 'Cimri', 'Zengin', 'Sakin'],
     correct: 1,
     expEn: 'Cömert, vermekten çekinmeyen kişidir. Zıt anlamlısı cimridir. Tutumlu sözcüğü farklı bir anlam taşır.',
-    expAr: 'Cömert, vermekten çekinmeyen kişidir. Zıt anlamlısı cimridir. Tutumlu sözcüğü farklı bir anlam taşır.',
+    expAr: '"Cömert" هو من لا يتردد في العطاء، وضده "cimri" أي البخيل. أما كلمة "tutumlu" فمعناها مختلف، وهو المقتصد.',
   ),
   Question(
     id: 'q6',
@@ -155,7 +155,7 @@ const List<Question> questions = [
     ],
     correct: 2,
     expEn: 'Kulak vermek: bir şeyi dikkatle dinlemek demektir.',
-    expAr: 'Kulak vermek: bir şeyi dikkatle dinlemek demektir.',
+    expAr: '"Kulak vermek": أن تُنصت إلى شيء باهتمام.',
   ),
   Question(
     id: 'q7',
@@ -176,7 +176,7 @@ const List<Question> questions = [
     ],
     correct: 3,
     expEn: 'Göz yummak: bir yanlışı ya da kusuru bilerek görmezden gelmektir.',
-    expAr: 'Göz yummak: bir yanlışı ya da kusuru bilerek görmezden gelmektir.',
+    expAr: '"Göz yummak": أن تتغاضى عن خطأ أو عيب عن قصد.',
   ),
   Question(
     id: 'q8',
@@ -197,7 +197,7 @@ const List<Question> questions = [
     ],
     correct: 0,
     expEn: 'Atasözü, az az biriken şeylerin zamanla büyük bir miktara ulaştığını anlatır.',
-    expAr: 'Atasözü, az az biriken şeylerin zamanla büyük bir miktara ulaştığını anlatır.',
+    expAr: 'يقول المثل إن الأشياء التي تتراكم قليلاً قليلاً تبلغ مع الوقت مقداراً كبيراً.',
   ),
   Question(
     id: 'q9',
@@ -208,7 +208,7 @@ const List<Question> questions = [
     choicesAr: ['kitabı', 'koydu', 'masaya', 'çocuk'],
     correct: 1,
     expEn: 'Yüklem, cümlede işi ya da oluşu bildiren sözcüktür: "koydu".',
-    expAr: 'Yüklem, cümlede işi ya da oluşu bildiren sözcüktür: "koydu".',
+    expAr: 'الخبر هو الكلمة التي تخبر عن العمل أو الحدث في الجملة: "koydu".',
   ),
   Question(
     id: 'q10',
@@ -229,7 +229,7 @@ const List<Question> questions = [
     ],
     correct: 2,
     expEn: 'Sert ünsüz "p", ünlüyle başlayan ek gelince yumuşak "b" olmuştur.',
-    expAr: 'Sert ünsüz "p", ünlüyle başlayan ek gelince yumuşak "b" olmuştur.',
+    expAr: 'تحوّل الصامت الشديد "p" إلى الصامت اللين "b" عند إضافة لاحقة تبدأ بمتحرك، وهذا تليين الصامت.',
   ),
   Question(
     id: 'q11',
@@ -240,7 +240,7 @@ const List<Question> questions = [
     choicesAr: ['Gözlük', 'Evler', 'Kalemlik', 'Hanımeli'],
     correct: 3,
     expEn: '"Hanımeli", "hanım" ve "eli" sözcüklerinin birleşmesiyle oluşmuş bitki adıdır. "Gözlük" ve "kalemlik" türemiştir.',
-    expAr: '"Hanımeli", "hanım" ve "eli" sözcüklerinin birleşmesiyle oluşmuş bitki adıdır. "Gözlük" ve "kalemlik" türemiştir.',
+    expAr: '"Hanımeli" اسم نبات تكوّن من دمج كلمتي "hanım" و"eli". أما "Gözlük" و"kalemlik" فكلمتان مشتقتان.',
   ),
   Question(
     id: 'q12',
@@ -261,7 +261,7 @@ const List<Question> questions = [
     ],
     correct: 0,
     expEn: 'Edilgen çatıda işi yapan belli değildir ya da önemli değildir. "Yazıldı" edilgendir.',
-    expAr: 'Edilgen çatıda işi yapan belli değildir ya da önemli değildir. "Yazıldı" edilgendir.',
+    expAr: 'في المبني للمجهول لا يكون فاعل العمل معروفاً أو لا يكون مهماً؛ و"Yazıldı" فعل مبني للمجهول.',
   ),
   Question(
     id: 'q13',
@@ -272,7 +272,7 @@ const List<Question> questions = [
     choicesAr: ['Evi', 'Ağzı', 'Kitabı', 'Sokağa'],
     correct: 1,
     expEn: '"Ağız" sözcüğü "-ı" ekini alınca ikinci hecedeki ünlü düşer ve "ağzı" olur.',
-    expAr: '"Ağız" sözcüğü "-ı" ekini alınca ikinci hecedeki ünlü düşer ve "ağzı" olur.',
+    expAr: 'عند إضافة اللاحقة "-ı" إلى كلمة "Ağız" يسقط متحرك المقطع الثاني فتصبح "ağzı"، وهذا سقوط المتحرك.',
   ),
   Question(
     id: 'q14',
@@ -293,7 +293,7 @@ const List<Question> questions = [
     ],
     correct: 2,
     expEn: 'Cümle, okumanın iki ayrı faydasını sayar ve genel olarak çok yönlü katkıdan söz eder.',
-    expAr: 'Cümle, okumanın iki ayrı faydasını sayar ve genel olarak çok yönlü katkıdan söz eder.',
+    expAr: 'تذكر الجملة فائدتين مختلفتين للقراءة، وتتحدث عموماً عن فائدة متعددة الجوانب.',
   ),
   Question(
     id: 'q15',
@@ -316,7 +316,7 @@ const List<Question> questions = [
     expEn:
         'Parçada açıkça "sakin bir kahvaltı için zaman bırakır" denmektedir.',
     expAr:
-        'Parçada açıkça "sakin bir kahvaltı için zaman bırakır" denmektedir.',
+        'تقول الفقرة صراحةً إنه "يترك وقتاً لفطور هادئ".',
   ),
   Question(
     id: 'q16',
@@ -337,7 +337,7 @@ const List<Question> questions = [
     ],
     correct: 0,
     expEn: 'Cümlede neden (yüksek fiyat) ve sonuç (az sayıda alıcı) ilişkisi vardır.',
-    expAr: 'Cümlede neden (yüksek fiyat) ve sonuç (az sayıda alıcı) ilişkisi vardır.',
+    expAr: 'في الجملة علاقة سبب (السعر المرتفع) بنتيجة (قلة المشترين).',
   ),
   Question(
     id: 'q17',
@@ -348,7 +348,7 @@ const List<Question> questions = [
     choicesAr: ['72', '180', '144', '216'],
     correct: 1,
     expEn: 'Sayı x ise 0,20·x = 36 ve x = 180 olur.',
-    expAr: 'Sayı x ise 0,20·x = 36 ve x = 180 olur.',
+    expAr: 'إذا كان العدد x فإن 0.20·x = 36 ومنه x = 180.',
   ),
   Question(
     id: 'q18',
@@ -359,7 +359,7 @@ const List<Question> questions = [
     choicesAr: ['4', '15', '5', '25'],
     correct: 2,
     expEn: '3x = 15 ve x = 5 bulunur.',
-    expAr: '3x = 15 ve x = 5 bulunur.',
+    expAr: '3x = 15 ومنه x = 5.',
   ),
   Question(
     id: 'q19',
@@ -370,7 +370,7 @@ const List<Question> questions = [
     choicesAr: ['9', '5', '11', '7 (aranan sayı)'],
     correct: 3,
     expEn: '3x + 4 = 25 olduğundan 3x = 21 ve x = 7 olur.',
-    expAr: '3x + 4 = 25 olduğundan 3x = 21 ve x = 7 olur.',
+    expAr: 'بما أن 3x + 4 = 25 فإن 3x = 21 ومنه x = 7.',
   ),
   Question(
     id: 'q20',
@@ -383,7 +383,7 @@ const List<Question> questions = [
     choicesAr: ['60', '45', '30', '75'],
     correct: 0,
     expEn: 'Toplam = ortalama · terim sayısı = 15 · 4 = 60.',
-    expAr: 'Toplam = ortalama · terim sayısı = 15 · 4 = 60.',
+    expAr: 'المجموع = المتوسط · عدد الحدود = 15 · 4 = 60.',
   ),
   Question(
     id: 'q21',
@@ -394,7 +394,7 @@ const List<Question> questions = [
     choicesAr: ['9', '4', '3', '8'],
     correct: 1,
     expEn: 'Günlük iş: 1/6 + 1/12 = 3/12 = 1/4. İş 4 günde biter.',
-    expAr: 'Günlük iş: 1/6 + 1/12 = 3/12 = 1/4. İş 4 günde biter.',
+    expAr: 'العمل في اليوم: 1/6 + 1/12 = 3/12 = 1/4؛ فينتهي العمل في 4 أيام.',
   ),
   Question(
     id: 'q22',
@@ -405,7 +405,7 @@ const List<Question> questions = [
     choicesAr: ['20', '25', '30', '35'],
     correct: 2,
     expEn: 'Toplam 5 parçadır, bir parça 10 yaşa denk gelir. Büyük kardeş 3 · 10 = 30 yaşındadır.',
-    expAr: 'Toplam 5 parçadır, bir parça 10 yaşa denk gelir. Büyük kardeş 3 · 10 = 30 yaşındadır.',
+    expAr: 'المجموع 5 أجزاء، فالجزء الواحد 10 سنوات، وعمر الأخ الأكبر 3 · 10 = 30 سنة.',
   ),
   Question(
     id: 'q23',
@@ -416,7 +416,7 @@ const List<Question> questions = [
     choicesAr: ['6', '72', '24', '12'],
     correct: 3,
     expEn: '24 = 2³·3 ve 36 = 2²·3². Ortak çarpanların en küçük üsleri: 2²·3 = 12.',
-    expAr: '24 = 2³·3 ve 36 = 2²·3². Ortak çarpanların en küçük üsleri: 2²·3 = 12.',
+    expAr: '24 = 2³·3 و36 = 2²·3²؛ نأخذ أصغر أس لكل عامل مشترك: 2²·3 = 12.',
   ),
   Question(
     id: 'q24',
@@ -427,7 +427,7 @@ const List<Question> questions = [
     choicesAr: ['24', '12', '48', '14'],
     correct: 0,
     expEn: '6 = 2·3 ve 8 = 2³. EKOK = 2³·3 = 24.',
-    expAr: '6 = 2·3 ve 8 = 2³. EKOK = 2³·3 = 24.',
+    expAr: '6 = 2·3 و8 = 2³؛ المضاعف المشترك الأصغر = 2³·3 = 24.',
   ),
   Question(
     id: 'q25',
@@ -440,7 +440,7 @@ const List<Question> questions = [
     choicesAr: ['40', '26', '13', '18'],
     correct: 1,
     expEn: 'Çevre = 2·(8 + 5) = 26 cm.',
-    expAr: 'Çevre = 2·(8 + 5) = 26 cm.',
+    expAr: 'المحيط = 2·(8 + 5) = 26 سم.',
   ),
   Question(
     id: 'q26',
@@ -451,7 +451,7 @@ const List<Question> questions = [
     choicesAr: ['80', '60', '70 (üçüncü açı)', '110'],
     correct: 2,
     expEn: 'İç açıların toplamı 180°. 180 − 110 = 70°.',
-    expAr: 'İç açıların toplamı 180°. 180 − 110 = 70°.',
+    expAr: 'مجموع الزوايا الداخلية 180°؛ 180 − 110 = 70°.',
   ),
   Question(
     id: 'q27',
@@ -462,7 +462,7 @@ const List<Question> questions = [
     choicesAr: ['200', '2400', '420', '400 (toplam faiz)'],
     correct: 3,
     expEn: 'Faiz = 2000 · 0,10 · 2 = 400 TL.',
-    expAr: 'Faiz = 2000 · 0,10 · 2 = 400 TL.',
+    expAr: 'الفائدة = 2000 · 0.10 · 2 = 400 ليرة.',
   ),
   Question(
     id: 'q28',
@@ -473,7 +473,7 @@ const List<Question> questions = [
     choicesAr: ['150', '120', '130', '180'],
     correct: 0,
     expEn: 'Yol = hız · zaman = 60 · 2,5 = 150 km.',
-    expAr: 'Yol = hız · zaman = 60 · 2,5 = 150 km.',
+    expAr: 'المسافة = السرعة · الزمن = 60 · 2.5 = 150 كم.',
   ),
   Question(
     id: 'q29',
@@ -484,7 +484,7 @@ const List<Question> questions = [
     choicesAr: ['16', '32', '64', '10'],
     correct: 1,
     expEn: 'Tabanlar aynı olduğundan üsler toplanır: 2⁵ = 32.',
-    expAr: 'Tabanlar aynı olduğundan üsler toplanır: 2⁵ = 32.',
+    expAr: 'الأساسات متساوية فتُجمع الأسس: 2⁵ = 32.',
   ),
   Question(
     id: 'q30',
@@ -495,7 +495,7 @@ const List<Question> questions = [
     choicesAr: ['4', '−4', '10 (mutlak değerler toplamı)', '−10'],
     correct: 2,
     expEn: 'Mutlak değer her zaman pozitiftir: 7 + 3 = 10.',
-    expAr: 'Mutlak değer her zaman pozitiftir: 7 + 3 = 10.',
+    expAr: 'القيمة المطلقة موجبة دائماً: 7 + 3 = 10.',
   ),
   Question(
     id: 'q31',
@@ -506,7 +506,7 @@ const List<Question> questions = [
     choicesAr: ['2/5', '1/3', '3/2', '3/5'],
     correct: 3,
     expEn: 'Olasılık = istenen durum / tüm durum = 3/5.',
-    expAr: 'Olasılık = istenen durum / tüm durum = 3/5.',
+    expAr: 'الاحتمال = الحالات المطلوبة ÷ جميع الحالات = 3/5.',
   ),
   Question(
     id: 'q32',
@@ -517,7 +517,7 @@ const List<Question> questions = [
     choicesAr: ['150', '175', '125', '50'],
     correct: 0,
     expEn: 'İndirim 200 · 0,25 = 50 TL. Yeni fiyat 200 − 50 = 150 TL.',
-    expAr: 'İndirim 200 · 0,25 = 50 TL. Yeni fiyat 200 − 50 = 150 TL.',
+    expAr: 'الخصم 200 · 0.25 = 50 ليرة، فالسعر الجديد 200 − 50 = 150 ليرة.',
   ),
   Question(
     id: 'q33',
@@ -528,7 +528,7 @@ const List<Question> questions = [
     choicesAr: ['21', '29', '27', '33'],
     correct: 1,
     expEn: '29 yalnızca 1 ve kendisine bölünür. 21, 27 ve 33 sayıları 3\'e bölünür.',
-    expAr: '29 yalnızca 1 ve kendisine bölünür. 21, 27 ve 33 sayıları 3\'e bölünür.',
+    expAr: '29 لا تُقسم إلا على 1 وعلى نفسها، أما 21 و27 و33 فتُقسم على 3.',
   ),
   Question(
     id: 'q34',
@@ -539,7 +539,7 @@ const List<Question> questions = [
     choicesAr: ['4/12', '1', '7/8 (sekizde yedi)', '5/8'],
     correct: 2,
     expEn: '3/4 = 6/8 olduğundan 6/8 + 1/8 = 7/8.',
-    expAr: '3/4 = 6/8 olduğundan 6/8 + 1/8 = 7/8.',
+    expAr: 'بما أن 3/4 = 6/8 فإن 6/8 + 1/8 = 7/8.',
   ),
   Question(
     id: 'q35',
@@ -560,7 +560,7 @@ const List<Question> questions = [
     ],
     correct: 3,
     expEn: 'Atatürk 19 Mayıs 1919\'da Samsun\'a çıktı. Bu tarih Kurtuluş Savaşı\'nın başlangıcı sayılır.',
-    expAr: 'Atatürk 19 Mayıs 1919\'da Samsun\'a çıktı. Bu tarih Kurtuluş Savaşı\'nın başlangıcı sayılır.',
+    expAr: 'نزل أتاتورك في سامسون في 19 مايو 1919، ويُعد هذا التاريخ بداية حرب الاستقلال.',
   ),
   Question(
     id: 'q36',
@@ -581,7 +581,7 @@ const List<Question> questions = [
     ],
     correct: 0,
     expEn: 'Bu ifade 22 Haziran 1919 tarihli Amasya Genelgesi\'nde yer alır.',
-    expAr: 'Bu ifade 22 Haziran 1919 tarihli Amasya Genelgesi\'nde yer alır.',
+    expAr: 'ترد هذه العبارة في تعميم أماسيا المؤرخ 22 يونيو 1919.',
   ),
   Question(
     id: 'q37',
@@ -602,7 +602,7 @@ const List<Question> questions = [
     ],
     correct: 1,
     expEn: 'Sivas Kongresi 4 Eylül 1919\'da toplandı. Erzurum Kongresi Temmuz 1919\'da yapıldı.',
-    expAr: 'Sivas Kongresi 4 Eylül 1919\'da toplandı. Erzurum Kongresi Temmuz 1919\'da yapıldı.',
+    expAr: 'انعقد مؤتمر سيواس في 4 سبتمبر 1919، أما مؤتمر أرضروم فقد عُقد في يوليو 1919.',
   ),
   Question(
     id: 'q38',
@@ -623,7 +623,7 @@ const List<Question> questions = [
     ],
     correct: 2,
     expEn: 'TBMM 23 Nisan 1920\'de Ankara\'da açıldı.',
-    expAr: 'TBMM 23 Nisan 1920\'de Ankara\'da açıldı.',
+    expAr: 'افتُتح المجلس الوطني الكبير التركي في أنقرة في 23 أبريل 1920.',
   ),
   Question(
     id: 'q39',
@@ -644,7 +644,7 @@ const List<Question> questions = [
     ],
     correct: 3,
     expEn: 'Bu söz, 1921\'de yapılan Sakarya Meydan Muharebesi öncesinde söylenmiştir.',
-    expAr: 'Bu söz, 1921\'de yapılan Sakarya Meydan Muharebesi öncesinde söylenmiştir.',
+    expAr: 'قيلت هذه العبارة قبل معركة ساكاريا الميدانية التي جرت عام 1921.',
   ),
   Question(
     id: 'q40',
@@ -665,7 +665,7 @@ const List<Question> questions = [
     ],
     correct: 0,
     expEn: 'Büyük Taarruz 26 Ağustos 1922\'de başladı. 30 Ağustos Başkomutanlık Meydan Muharebesi\'dir.',
-    expAr: 'Büyük Taarruz 26 Ağustos 1922\'de başladı. 30 Ağustos Başkomutanlık Meydan Muharebesi\'dir.',
+    expAr: 'بدأ الهجوم الكبير في 26 أغسطس 1922، أما 30 أغسطس فهو معركة القيادة العليا الميدانية.',
   ),
   Question(
     id: 'q41',
@@ -676,7 +676,7 @@ const List<Question> questions = [
     choicesAr: ['1920', '1923', '1921', '1924'],
     correct: 1,
     expEn: 'Lozan Antlaşması 24 Temmuz 1923\'te imzalandı.',
-    expAr: 'Lozan Antlaşması 24 Temmuz 1923\'te imzalandı.',
+    expAr: 'وُقّعت معاهدة لوزان في 24 يوليو 1923.',
   ),
   Question(
     id: 'q42',
@@ -697,7 +697,7 @@ const List<Question> questions = [
     ],
     correct: 2,
     expEn: 'Cumhuriyet 29 Ekim 1923\'te ilan edildi ve Mustafa Kemal ilk Cumhurbaşkanı seçildi.',
-    expAr: 'Cumhuriyet 29 Ekim 1923\'te ilan edildi ve Mustafa Kemal ilk Cumhurbaşkanı seçildi.',
+    expAr: 'أُعلنت الجمهورية في 29 أكتوبر 1923 وانتُخب مصطفى كمال أول رئيس للجمهورية.',
   ),
   Question(
     id: 'q43',
@@ -708,7 +708,7 @@ const List<Question> questions = [
     choicesAr: ['3 Mart 1924', '29 Ekim 1923', '23 Nisan 1920', '1 Kasım 1922'],
     correct: 3,
     expEn: 'Saltanat 1 Kasım 1922\'de kaldırıldı.',
-    expAr: 'Saltanat 1 Kasım 1922\'de kaldırıldı.',
+    expAr: 'أُلغيت السلطنة في 1 نوفمبر 1922.',
   ),
   Question(
     id: 'q44',
@@ -729,7 +729,7 @@ const List<Question> questions = [
     ],
     correct: 0,
     expEn: '3 Mart 1924\'te çıkan kanunla bütün okullar Maarif Vekâleti\'ne (Millî Eğitim) bağlandı.',
-    expAr: '3 Mart 1924\'te çıkan kanunla bütün okullar Maarif Vekâleti\'ne (Millî Eğitim) bağlandı.',
+    expAr: 'بموجب القانون الصادر في 3 مارس 1924 أُلحقت جميع المدارس بوزارة المعارف (التربية الوطنية).',
   ),
   Question(
     id: 'q45',
@@ -740,7 +740,7 @@ const List<Question> questions = [
     choicesAr: ['1925', '1928', '1934', '1923'],
     correct: 1,
     expEn: 'Yeni Türk harfleri 1928\'de kabul edildi.',
-    expAr: 'Yeni Türk harfleri 1928\'de kabul edildi.',
+    expAr: 'اعتُمدت الحروف التركية الجديدة في 1928.',
   ),
   Question(
     id: 'q46',
@@ -751,7 +751,7 @@ const List<Question> questions = [
     choicesAr: ['1926', '1930', '1934', '1928'],
     correct: 2,
     expEn: 'Kadınlar 1934\'te milletvekili seçme ve seçilme hakkını kazandı.',
-    expAr: 'Kadınlar 1934\'te milletvekili seçme ve seçilme hakkını kazandı.',
+    expAr: 'نالت النساء حق انتخاب النواب والترشح له في 1934.',
   ),
   Question(
     id: 'q47',
@@ -762,7 +762,7 @@ const List<Question> questions = [
     choicesAr: ['1924', '1928', '1934', '1926'],
     correct: 3,
     expEn: 'Medeni Kanun 1926\'da kabul edildi. Aile hukuku alanında önemli değişiklikler getirdi.',
-    expAr: 'Medeni Kanun 1926\'da kabul edildi. Aile hukuku alanında önemli değişiklikler getirdi.',
+    expAr: 'اعتُمد القانون المدني في 1926، وأدخل تغييرات مهمة في قانون الأسرة.',
   ),
   Question(
     id: 'q48',
@@ -773,7 +773,7 @@ const List<Question> questions = [
     choicesAr: ['Federalizm', 'Laiklik', 'Halkçılık', 'Devletçilik'],
     correct: 0,
     expEn: 'Atatürk ilkeleri: Cumhuriyetçilik, Milliyetçilik, Halkçılık, Devletçilik, Laiklik ve İnkılapçılıktır.',
-    expAr: 'Atatürk ilkeleri: Cumhuriyetçilik, Milliyetçilik, Halkçılık, Devletçilik, Laiklik ve İnkılapçılıktır.',
+    expAr: 'مبادئ أتاتورك هي: الجمهورية، والقومية، والشعبية، والدولتية، والعلمانية، والثورية.',
   ),
   Question(
     id: 'q49',
@@ -784,7 +784,7 @@ const List<Question> questions = [
     choicesAr: ['1923', '1931', '1928', '1938'],
     correct: 1,
     expEn: 'Türk Tarih Kurumu 1931\'de, Türk Dil Kurumu 1932\'de kuruldu.',
-    expAr: 'Türk Tarih Kurumu 1931\'de, Türk Dil Kurumu 1932\'de kuruldu.',
+    expAr: 'تأسس مجمع التاريخ التركي في 1931، ومجمع اللغة التركية في 1932.',
   ),
   Question(
     id: 'q50',
@@ -795,7 +795,7 @@ const List<Question> questions = [
     choicesAr: ['1928', '1925', '1934', '1938'],
     correct: 2,
     expEn: 'Soyadı Kanunu 1934\'te çıkarıldı. Mustafa Kemal\'e "Atatürk" soyadı verildi.',
-    expAr: 'Soyadı Kanunu 1934\'te çıkarıldı. Mustafa Kemal\'e "Atatürk" soyadı verildi.',
+    expAr: 'صدر قانون الكنية في 1934، ومُنح مصطفى كمال لقب "أتاتورك".',
   ),
   Question(
     id: 'q51',
@@ -806,7 +806,7 @@ const List<Question> questions = [
     choicesAr: ['1923', '1928', '1934', '1925'],
     correct: 3,
     expEn: 'Şapka Kanunu 1925\'te kabul edilmiştir.',
-    expAr: 'Şapka Kanunu 1925\'te kabul edilmiştir.',
+    expAr: 'اعتُمد قانون القبعة في 1925.',
   ),
   Question(
     id: 'q52',
@@ -817,7 +817,7 @@ const List<Question> questions = [
     choicesAr: ['1920', '1918', '1923', '1919'],
     correct: 0,
     expEn: 'Sevr Antlaşması 10 Ağustos 1920\'de imzalandı. TBMM hükûmeti bu antlaşmayı tanımadı.',
-    expAr: 'Sevr Antlaşması 10 Ağustos 1920\'de imzalandı. TBMM hükûmeti bu antlaşmayı tanımadı.',
+    expAr: 'وُقّعت معاهدة سيفر في 10 أغسطس 1920، ولم تعترف بها حكومة المجلس الوطني الكبير.',
   ),
   Question(
     id: 'q53',
@@ -850,7 +850,7 @@ const List<Question> questions = [
     choicesAr: ['İstanbul', 'İzmir', 'Ankara', 'Bursa'],
     correct: 2,
     expEn: 'Anayasa\'nın 3. maddesi: başkenti Ankara\'dır.',
-    expAr: 'Anayasa\'nın 3. maddesi: başkenti Ankara\'dır.',
+    expAr: 'المادة 3 من الدستور: عاصمتها أنقرة.',
   ),
   Question(
     id: 'q55',
@@ -871,7 +871,7 @@ const List<Question> questions = [
     ],
     correct: 3,
     expEn: 'Anayasa\'nın 4. maddesi, ilk üç maddenin değiştirilemeyeceğini ve değiştirilmesinin teklif edilemeyeceğini belirtir.',
-    expAr: 'Anayasa\'nın 4. maddesi, ilk üç maddenin değiştirilemeyeceğini ve değiştirilmesinin teklif edilemeyeceğini belirtir.',
+    expAr: 'المادة 4 من الدستور تنص على أن المواد الثلاث الأولى لا تُعدَّل ولا يُقترح تعديلها.',
   ),
   Question(
     id: 'q56',
@@ -882,7 +882,7 @@ const List<Question> questions = [
     choicesAr: ['600', '550', '450', '400'],
     correct: 0,
     expEn: '2017 anayasa değişikliğiyle TBMM üye sayısı 600 olmuştur.',
-    expAr: '2017 anayasa değişikliğiyle TBMM üye sayısı 600 olmuştur.',
+    expAr: 'بالتعديل الدستوري لعام 2017 أصبح عدد أعضاء المجلس الوطني الكبير 600.',
   ),
   Question(
     id: 'q57',
@@ -893,7 +893,7 @@ const List<Question> questions = [
     choicesAr: ['4', '5', '6', '7'],
     correct: 1,
     expEn: 'Cumhurbaşkanı beş yıllık süre için seçilir ve en fazla iki kez seçilebilir.',
-    expAr: 'Cumhurbaşkanı beş yıllık süre için seçilir ve en fazla iki kez seçilebilir.',
+    expAr: 'يُنتخب رئيس الجمهورية لمدة خمس سنوات، ولا يُنتخب أكثر من مرتين.',
   ),
   Question(
     id: 'q58',
@@ -904,7 +904,7 @@ const List<Question> questions = [
     choicesAr: ['21', '16', '18', '25'],
     correct: 2,
     expEn: 'Anayasa\'ya göre seçme hakkı on sekiz yaşını dolduran her vatandaşa tanınmıştır.',
-    expAr: 'Anayasa\'ya göre seçme hakkı on sekiz yaşını dolduran her vatandaşa tanınmıştır.',
+    expAr: 'وفق الدستور، حق الانتخاب مكفول لكل مواطن أتم الثامنة عشرة.',
   ),
   Question(
     id: 'q59',
@@ -915,7 +915,7 @@ const List<Question> questions = [
     choicesAr: ['Anayasa Mahkemesi', 'Yargıtay', 'Danıştay', 'Sayıştay'],
     correct: 3,
     expEn: 'Anayasa Mahkemesi, Yargıtay ve Danıştay yüksek mahkemelerdir. Sayıştay denetim kurumudur.',
-    expAr: 'Anayasa Mahkemesi, Yargıtay ve Danıştay yüksek mahkemelerdir. Sayıştay denetim kurumudur.',
+    expAr: 'المحكمة الدستورية ومحكمة التمييز ومجلس الدولة محاكم عليا، أما ديوان المحاسبة فمؤسسة رقابة.',
   ),
   Question(
     id: 'q60',
@@ -936,7 +936,7 @@ const List<Question> questions = [
     ],
     correct: 0,
     expEn: 'Kanunlar Resmî Gazete\'de yayımlanarak yürürlüğe girer.',
-    expAr: 'Kanunlar Resmî Gazete\'de yayımlanarak yürürlüğe girer.',
+    expAr: 'تُنشر القوانين في الجريدة الرسمية لتدخل حيز التنفيذ.',
   ),
   Question(
     id: 'q61',
@@ -947,7 +947,7 @@ const List<Question> questions = [
     choicesAr: ['Mahkeme kararı', 'Kanun', 'Vergi', 'Meclis'],
     correct: 1,
     expEn: 'Madde 10: Herkes, dil, ırk, renk, cinsiyet, siyasi düşünce, felsefi inanç, din, mezhep gibi ayrım gözetilmeksizin kanun önünde eşittir.',
-    expAr: 'Madde 10: Herkes, dil, ırk, renk, cinsiyet, siyasi düşünce, felsefi inanç, din, mezhep gibi ayrım gözetilmeksizin kanun önünde eşittir.',
+    expAr: 'المادة 10: الجميع متساوون أمام القانون دون تمييز بسبب اللغة أو العرق أو اللون أو الجنس أو الفكر السياسي أو الاعتقاد الفلسفي أو الدين أو المذهب.',
   ),
   Question(
     id: 'q62',
@@ -958,7 +958,7 @@ const List<Question> questions = [
     choicesAr: ['5018', '4857', '657', '2547'],
     correct: 2,
     expEn: 'Devlet Memurları Kanunu\'nun numarası 657\'dir.',
-    expAr: 'Devlet Memurları Kanunu\'nun numarası 657\'dir.',
+    expAr: 'رقم قانون موظفي الدولة هو 657.',
   ),
   Question(
     id: 'q63',
@@ -969,7 +969,7 @@ const List<Question> questions = [
     choicesAr: ['11', '17', '9', '15'],
     correct: 3,
     expEn: '2017 değişikliğinden sonra Anayasa Mahkemesi on beş üyeden oluşur.',
-    expAr: '2017 değişikliğinden sonra Anayasa Mahkemesi on beş üyeden oluşur.',
+    expAr: 'بعد تعديل 2017 تتكون المحكمة الدستورية من خمسة عشر عضواً.',
   ),
   Question(
     id: 'q64',
@@ -980,7 +980,7 @@ const List<Question> questions = [
     choicesAr: ['40', '35', '30', '45'],
     correct: 0,
     expEn: 'Cumhurbaşkanı adayının kırk yaşını doldurmuş olması gerekir.',
-    expAr: 'Cumhurbaşkanı adayının kırk yaşını doldurmuş olması gerekir.',
+    expAr: 'يجب أن يكون المرشح لرئاسة الجمهورية قد أتم الأربعين من عمره.',
   ),
   Question(
     id: 'q65',
@@ -1013,7 +1013,7 @@ const List<Question> questions = [
     choicesAr: ['4', '6', '5', '7'],
     correct: 2,
     expEn: 'TBMM seçimleri beş yılda bir yapılır.',
-    expAr: 'TBMM seçimleri beş yılda bir yapılır.',
+    expAr: 'تُجرى انتخابات المجلس الوطني الكبير كل خمس سنوات.',
   ),
   Question(
     id: 'q67',
@@ -1036,7 +1036,7 @@ const List<Question> questions = [
     ],
     correct: 3,
     expEn: 'Anayasa\'nın 3. maddesi: Millî marşı İstiklal Marşı\'dır.',
-    expAr: 'Anayasa\'nın 3. maddesi: Millî marşı İstiklal Marşı\'dır.',
+    expAr: 'المادة 3 من الدستور: نشيدها الوطني هو "İstiklal Marşı".',
   ),
   Question(
     id: 'q68',
@@ -1047,7 +1047,7 @@ const List<Question> questions = [
     choicesAr: ['Ağrı Dağı', 'Erciyes Dağı', 'Uludağ', 'Kaçkar Dağı'],
     correct: 0,
     expEn: 'Ağrı Dağı 5137 m yüksekliğiyle Türkiye\'nin en yüksek dağıdır.',
-    expAr: 'Ağrı Dağı 5137 m yüksekliğiyle Türkiye\'nin en yüksek dağıdır.',
+    expAr: 'جبل أغري، بارتفاع 5137 م، هو أعلى جبل في تركيا.',
   ),
   Question(
     id: 'q69',
@@ -1058,7 +1058,7 @@ const List<Question> questions = [
     choicesAr: ['Tuz Gölü', 'Van Gölü', 'Beyşehir Gölü', 'Eğirdir Gölü'],
     correct: 1,
     expEn: 'Van Gölü yüzölçümü bakımından Türkiye\'nin en büyük gölüdür.',
-    expAr: 'Van Gölü yüzölçümü bakımından Türkiye\'nin en büyük gölüdür.',
+    expAr: 'بحيرة فان هي أكبر بحيرة في تركيا من حيث المساحة.',
   ),
   Question(
     id: 'q70',
@@ -1069,7 +1069,7 @@ const List<Question> questions = [
     choicesAr: ['5', '8', '7', '9'],
     correct: 2,
     expEn: 'Türkiye 7 coğrafi bölgeye ayrılır: Marmara, Ege, Akdeniz, Karadeniz, İç Anadolu, Doğu Anadolu ve Güneydoğu Anadolu.',
-    expAr: 'Türkiye 7 coğrafi bölgeye ayrılır: Marmara, Ege, Akdeniz, Karadeniz, İç Anadolu, Doğu Anadolu ve Güneydoğu Anadolu.',
+    expAr: 'تنقسم تركيا إلى 7 مناطق جغرافية: مرمرة، وإيجه، والمتوسط، والأسود، والأناضول الوسطى، والأناضول الشرقي، وجنوب شرق الأناضول.',
   ),
   Question(
     id: 'q71',
@@ -1080,7 +1080,7 @@ const List<Question> questions = [
     choicesAr: ['Fırat', 'Dicle', 'Sakarya', 'Kızılırmak'],
     correct: 3,
     expEn: 'Kızılırmak, tamamı Türkiye topraklarında akan en uzun nehirdir. Fırat ve Dicle sınırı aşar.',
-    expAr: 'Kızılırmak, tamamı Türkiye topraklarında akan en uzun nehirdir. Fırat ve Dicle sınırı aşar.',
+    expAr: 'قيزيل إرماق هو أطول نهر يجري كله داخل الأراضي التركية، أما الفرات ودجلة فيتجاوزان الحدود.',
   ),
   Question(
     id: 'q72',
@@ -1091,7 +1091,7 @@ const List<Question> questions = [
     choicesAr: ['İstanbul', 'Ankara', 'İzmir', 'Bursa'],
     correct: 0,
     expEn: 'İstanbul, nüfus bakımından Türkiye\'nin en kalabalık ilidir.',
-    expAr: 'İstanbul, nüfus bakımından Türkiye\'nin en kalabalık ilidir.',
+    expAr: 'إسطنبول هي أكثر مدن تركيا سكاناً.',
   ),
   Question(
     id: 'q73',
@@ -1114,7 +1114,7 @@ const List<Question> questions = [
     expEn:
         'Akdeniz ikliminde yazlar sıcak ve kurak, kışlar ılık ve yağışlıdır.',
     expAr:
-        'Akdeniz ikliminde yazlar sıcak ve kurak, kışlar ılık ve yağışlıdır.',
+        'في مناخ البحر المتوسط تكون الصيفات حارة وجافة والشتاءات دافئة وممطرة.',
   ),
   Question(
     id: 'q74',
@@ -1125,7 +1125,7 @@ const List<Question> questions = [
     choicesAr: ['Ege', 'İç Anadolu', 'Karadeniz', 'Güneydoğu Anadolu'],
     correct: 2,
     expEn: 'Çay, bol yağışlı ve nemli Karadeniz kıyılarında (özellikle Rize) yetiştirilir.',
-    expAr: 'Çay, bol yağışlı ve nemli Karadeniz kıyılarında (özellikle Rize) yetiştirilir.',
+    expAr: 'يُزرع الشاي على سواحل البحر الأسود الغزيرة الأمطار والرطبة، وخصوصاً في ريزه.',
   ),
   Question(
     id: 'q75',
@@ -1146,7 +1146,7 @@ const List<Question> questions = [
     ],
     correct: 3,
     expEn: 'Türk Boğazları: İstanbul Boğazı ve Çanakkale Boğazı\'dır.',
-    expAr: 'Türk Boğazları: İstanbul Boğazı ve Çanakkale Boğazı\'dır.',
+    expAr: 'المضائق التركية هي مضيق إسطنبول ومضيق جناق قلعة.',
   ),
   Question(
     id: 'q76',
@@ -1157,7 +1157,7 @@ const List<Question> questions = [
     choicesAr: ['Fırat', 'Dicle', 'Kızılırmak', 'Seyhan'],
     correct: 0,
     expEn: 'Atatürk Barajı Fırat Nehri üzerindedir.',
-    expAr: 'Atatürk Barajı Fırat Nehri üzerindedir.',
+    expAr: 'يقع سد أتاتورك على نهر الفرات.',
   ),
   Question(
     id: 'q77',
@@ -1168,7 +1168,7 @@ const List<Question> questions = [
     choicesAr: ['6', '8', '7', '9'],
     correct: 1,
     expEn: 'Komşuları: Yunanistan, Bulgaristan, Gürcistan, Ermenistan, Azerbaycan (Nahçıvan), İran, Irak ve Suriye.',
-    expAr: 'Komşuları: Yunanistan, Bulgaristan, Gürcistan, Ermenistan, Azerbaycan (Nahçıvan), İran, Irak ve Suriye.',
+    expAr: 'جيرانها: اليونان، وبلغاريا، وجورجيا، وأرمينيا، وأذربيجان (نخجوان)، وإيران، والعراق، وسوريا.',
   ),
   Question(
     id: 'q78',
@@ -1189,7 +1189,7 @@ const List<Question> questions = [
     ],
     correct: 2,
     expEn: 'Karadeniz ikliminde yağış her mevsim görülür.',
-    expAr: 'Karadeniz ikliminde yağış her mevsim görülür.',
+    expAr: 'في مناخ البحر الأسود يهطل المطر في كل الفصول.',
   ),
   Question(
     id: 'q79',
@@ -1210,7 +1210,7 @@ const List<Question> questions = [
     ],
     correct: 3,
     expEn: 'Kuzey Anadolu Fay Hattı, Türkiye\'nin en etkin fay hatlarından biridir.',
-    expAr: 'Kuzey Anadolu Fay Hattı, Türkiye\'nin en etkin fay hatlarından biridir.',
+    expAr: 'صدع شمال الأناضول من أنشط الصدوع في تركيا.',
   ),
   Question(
     id: 'q80',
@@ -1221,7 +1221,7 @@ const List<Question> questions = [
     choicesAr: ['Nevşehir', 'Edirne', 'Rize', 'Muğla'],
     correct: 0,
     expEn: 'Kapadokya\'nın merkezi Nevşehir\'dedir. Bölge volkanik kayaçlarıyla ünlüdür.',
-    expAr: 'Kapadokya\'nın merkezi Nevşehir\'dedir. Bölge volkanik kayaçlarıyla ünlüdür.',
+    expAr: 'مركز كابادوكيا في نوشهير، وتشتهر المنطقة بصخورها البركانية.',
   ),
   Question(
     id: 'q81',
@@ -1242,7 +1242,7 @@ const List<Question> questions = [
     ],
     correct: 1,
     expEn: 'Türkiye yaklaşık 36° ve 42° kuzey enlemleri ile 26° ve 45° doğu boylamları arasındadır.',
-    expAr: 'Türkiye yaklaşık 36° ve 42° kuzey enlemleri ile 26° ve 45° doğu boylamları arasındadır.',
+    expAr: 'تمتد تركيا تقريباً بين خطي عرض 36° و42° شمالاً وخطي طول 26° و45° شرقاً.',
   ),
   Question(
     id: 'q82',
@@ -1253,7 +1253,7 @@ const List<Question> questions = [
     choicesAr: ['Marmara', 'Ege', 'İç Anadolu', 'Karadeniz'],
     correct: 2,
     expEn: 'Ankara, İç Anadolu Bölgesi\'ndedir.',
-    expAr: 'Ankara, İç Anadolu Bölgesi\'ndedir.',
+    expAr: 'تقع أنقرة في منطقة الأناضول الوسطى.',
   ),
   Question(
     id: 'q83',
@@ -1275,7 +1275,7 @@ const List<Question> questions = [
     choicesAr: ['3', '14', '17', '15'],
     correct: 1,
     expEn: 'Denklemler toplanırsa 2x = 28; x = 14.',
-    expAr: 'Denklemler toplanırsa 2x = 28; x = 14.',
+    expAr: 'بجمع المعادلتين: 2x = 28 ومنه x = 14.',
   ),
   Question(
     id: 'q85',
@@ -1286,7 +1286,7 @@ const List<Question> questions = [
     choicesAr: ['42', '84', '48', '54'],
     correct: 2,
     expEn: 'Toplam 15 paydır; bir pay 6 olduğundan büyük sayı 8 × 6 = 48.',
-    expAr: 'Toplam 15 paydır; bir pay 6 olduğundan büyük sayı 8 × 6 = 48.',
+    expAr: 'المجموع 15 جزءاً، والجزء الواحد 6، فالعدد الأكبر 8 × 6 = 48.',
   ),
   Question(
     id: 'q86',
@@ -1330,7 +1330,7 @@ const List<Question> questions = [
     choicesAr: ['19', '39', '35', '20'],
     correct: 2,
     expEn: 'Yeni toplam 5 × 19 = 95, eski toplam 60; fark 35.',
-    expAr: 'Yeni toplam 5 × 19 = 95, eski toplam 60; fark 35.',
+    expAr: 'المجموع الجديد 5 × 19 = 95 والمجموع القديم 60، فالفرق 35.',
   ),
   Question(
     id: 'q90',
@@ -1341,7 +1341,7 @@ const List<Question> questions = [
     choicesAr: ['3', '11', '9', '8 (x\'in değeri)'],
     correct: 3,
     expEn: 'Denklemler toplanırsa 2x = 16; x = 8.',
-    expAr: 'Denklemler toplanırsa 2x = 16; x = 8.',
+    expAr: 'بجمع المعادلتين: 2x = 16 ومنه x = 8.',
   ),
   Question(
     id: 'q91',
@@ -1352,7 +1352,7 @@ const List<Question> questions = [
     choicesAr: ['1', '3', '2', '7'],
     correct: 0,
     expEn: '29 = 4 × 7 + 1; kalan 1.',
-    expAr: '29 = 4 × 7 + 1; kalan 1.',
+    expAr: '29 = 4 × 7 + 1؛ الباقي 1.',
   ),
   Question(
     id: 'q92',
@@ -1374,7 +1374,7 @@ const List<Question> questions = [
     choicesAr: ['22', '57', '50', '32'],
     correct: 2,
     expEn: 'Yeni toplam 8 × 22 = 176, eski toplam 126; fark 50.',
-    expAr: 'Yeni toplam 8 × 22 = 176, eski toplam 126; fark 50.',
+    expAr: 'المجموع الجديد 8 × 22 = 176 والمجموع القديم 126، فالفرق 50.',
   ),
   Question(
     id: 'q94',
@@ -1385,7 +1385,7 @@ const List<Question> questions = [
     choicesAr: ['7', '8', '30', '6 (x\'in değeri)'],
     correct: 3,
     expEn: '5x = 36 − 6 = 30; x = 6.',
-    expAr: '5x = 36 − 6 = 30; x = 6.',
+    expAr: '5x = 36 − 6 = 30؛ x = 6.',
   ),
   Question(
     id: 'q95',
@@ -1396,7 +1396,7 @@ const List<Question> questions = [
     choicesAr: ['10', '15', '20', '6'],
     correct: 0,
     expEn: 'İndirim 6 TL; 6/60 = %10.',
-    expAr: 'İndirim 6 TL; 6/60 = %10.',
+    expAr: 'الخصم 6 ليرات؛ 6/60 = %10.',
   ),
   Question(
     id: 'q96',
@@ -1407,7 +1407,7 @@ const List<Question> questions = [
     choicesAr: ['2', '5', '6', '3'],
     correct: 1,
     expEn: '26 = 7 × 3 + 5; kalan 5.',
-    expAr: '26 = 7 × 3 + 5; kalan 5.',
+    expAr: '26 = 7 × 3 + 5؛ الباقي 5.',
   ),
   Question(
     id: 'q97',
@@ -1418,7 +1418,7 @@ const List<Question> questions = [
     choicesAr: ['3', '1', '0', '8'],
     correct: 2,
     expEn: '24 = 3 × 8 + 0; kalan 0.',
-    expAr: '24 = 3 × 8 + 0; kalan 0.',
+    expAr: '24 = 3 × 8 + 0؛ الباقي 0.',
   ),
   Question(
     id: 'q98',
@@ -1429,7 +1429,7 @@ const List<Question> questions = [
     choicesAr: ['84', '182', '126', '112'],
     correct: 3,
     expEn: 'Toplam 14 paydır; bir pay 14 olduğundan büyük sayı 8 × 14 = 112.',
-    expAr: 'Toplam 14 paydır; bir pay 14 olduğundan büyük sayı 8 × 14 = 112.',
+    expAr: 'المجموع 14 جزءاً، والجزء الواحد 14، فالعدد الأكبر 8 × 14 = 112.',
   ),
   Question(
     id: 'q99',
@@ -1440,7 +1440,7 @@ const List<Question> questions = [
     choicesAr: ['40', '30', '65', '45'],
     correct: 0,
     expEn: 'Toplam 14 paydır; bir pay 5 olduğundan büyük sayı 8 × 5 = 40.',
-    expAr: 'Toplam 14 paydır; bir pay 5 olduğundan büyük sayı 8 × 5 = 40.',
+    expAr: 'المجموع 14 جزءاً، والجزء الواحد 5، فالعدد الأكبر 8 × 5 = 40.',
   ),
   Question(
     id: 'q100',
@@ -1451,7 +1451,7 @@ const List<Question> questions = [
     choicesAr: ['9', '8 (saat)', '16', '3'],
     correct: 1,
     expEn: 'Hız 110 km/sa; süre 880 ÷ 110 = 8 saattir.',
-    expAr: 'Hız 110 km/sa; süre 880 ÷ 110 = 8 saattir.',
+    expAr: 'السرعة 110 كم/سا؛ الزمن 880 ÷ 110 = 8 ساعات.',
   ),
   Question(
     id: 'q101',
@@ -1462,7 +1462,7 @@ const List<Question> questions = [
     choicesAr: ['7', '2', '1', '3'],
     correct: 2,
     expEn: '25 = 8 × 3 + 1; kalan 1.',
-    expAr: '25 = 8 × 3 + 1; kalan 1.',
+    expAr: '25 = 8 × 3 + 1؛ الباقي 1.',
   ),
   Question(
     id: 'q102',
@@ -1473,7 +1473,7 @@ const List<Question> questions = [
     choicesAr: ['3', '1', '9', '0'],
     correct: 3,
     expEn: '27 = 3 × 9 + 0; kalan 0.',
-    expAr: '27 = 3 × 9 + 0; kalan 0.',
+    expAr: '27 = 3 × 9 + 0؛ الباقي 0.',
   ),
   Question(
     id: 'q103',
@@ -1484,7 +1484,7 @@ const List<Question> questions = [
     choicesAr: ['3 (x\'in değeri)', '4', '5', '18'],
     correct: 0,
     expEn: '6x = 29 − 11 = 18; x = 3.',
-    expAr: '6x = 29 − 11 = 18; x = 3.',
+    expAr: '6x = 29 − 11 = 18؛ x = 3.',
   ),
   Question(
     id: 'q104',
@@ -1506,7 +1506,7 @@ const List<Question> questions = [
     choicesAr: ['9', '7', '8 (tam bölen sayısı)', '15'],
     correct: 2,
     expEn: '30 sayısının bölenleri: 1, 2, 3, 5, 6, 10, 15, 30; toplam 8.',
-    expAr: '30 sayısının bölenleri: 1, 2, 3, 5, 6, 10, 15, 30; toplam 8.',
+    expAr: 'قواسم العدد 30 هي: 1، 2، 3، 5، 6، 10، 15، 30؛ أي 8 قواسم.',
   ),
   Question(
     id: 'q106',
@@ -1517,7 +1517,7 @@ const List<Question> questions = [
     choicesAr: ['21', '70', '63', '56'],
     correct: 3,
     expEn: 'Toplam 11 paydır; bir pay 7 olduğundan büyük sayı 8 × 7 = 56.',
-    expAr: 'Toplam 11 paydır; bir pay 7 olduğundan büyük sayı 8 × 7 = 56.',
+    expAr: 'المجموع 11 جزءاً، والجزء الواحد 7، فالعدد الأكبر 8 × 7 = 56.',
   ),
   Question(
     id: 'q107',
@@ -1539,7 +1539,7 @@ const List<Question> questions = [
     choicesAr: ['126', '46', '23', '252'],
     correct: 1,
     expEn: 'Çevre = 2 × (14 + 9) = 46.',
-    expAr: 'Çevre = 2 × (14 + 9) = 46.',
+    expAr: 'المحيط = 2 × (14 + 9) = 46.',
   ),
   Question(
     id: 'q109',
@@ -1550,7 +1550,7 @@ const List<Question> questions = [
     choicesAr: ['24', '1', '20', '9'],
     correct: 2,
     expEn: 'EBOB = 1; EKOK = 4 × 5 / 1 = 20.',
-    expAr: 'EBOB = 1; EKOK = 4 × 5 / 1 = 20.',
+    expAr: 'القاسم المشترك الأكبر = 1؛ المضاعف المشترك الأصغر = 4 × 5 ÷ 1 = 20.',
   ),
   Question(
     id: 'q110',
@@ -1598,7 +1598,7 @@ const List<Question> questions = [
     choicesAr: ['35', '12', '24', '70'],
     correct: 2,
     expEn: 'Çevre = 2 × (7 + 5) = 24.',
-    expAr: 'Çevre = 2 × (7 + 5) = 24.',
+    expAr: 'المحيط = 2 × (7 + 5) = 24.',
   ),
   Question(
     id: 'q114',
@@ -1609,7 +1609,7 @@ const List<Question> questions = [
     choicesAr: ['42', '90', '60', '54'],
     correct: 3,
     expEn: 'Toplam 16 paydır; bir pay 6 olduğundan büyük sayı 9 × 6 = 54.',
-    expAr: 'Toplam 16 paydır; bir pay 6 olduğundan büyük sayı 9 × 6 = 54.',
+    expAr: 'المجموع 16 جزءاً، والجزء الواحد 6، فالعدد الأكبر 9 × 6 = 54.',
   ),
   Question(
     id: 'q115',
@@ -1620,7 +1620,7 @@ const List<Question> questions = [
     choicesAr: ['3', '4', '6', '5'],
     correct: 0,
     expEn: 'Hız 70 km/sa; süre 210 ÷ 70 = 3 saattir.',
-    expAr: 'Hız 70 km/sa; süre 210 ÷ 70 = 3 saattir.',
+    expAr: 'السرعة 70 كم/سا؛ الزمن 210 ÷ 70 = 3 ساعات.',
   ),
   Question(
     id: 'q116',
@@ -1644,7 +1644,7 @@ const List<Question> questions = [
     choicesAr: ['Cumhuriyet', 'Krallık', 'Federasyon', 'Konfederasyon'],
     correct: 0,
     expEn: 'Anayasa madde 1: "Türkiye Devleti bir Cumhuriyettir."',
-    expAr: 'Anayasa madde 1: "Türkiye Devleti bir Cumhuriyettir."',
+    expAr: 'المادة 1 من الدستور: "الدولة التركية جمهورية".',
   ),
   Question(
     id: 'q118',
@@ -1667,7 +1667,7 @@ const List<Question> questions = [
     ],
     correct: 1,
     expEn: 'Madde 2: Türkiye Cumhuriyeti, demokratik, lâik ve sosyal bir hukuk Devletidir.',
-    expAr: 'Madde 2: Türkiye Cumhuriyeti, demokratik, lâik ve sosyal bir hukuk Devletidir.',
+    expAr: 'المادة 2: الجمهورية التركية دولة ديمقراطية وعلمانية واجتماعية تحترم سيادة القانون.',
   ),
   Question(
     id: 'q119',
@@ -1678,7 +1678,7 @@ const List<Question> questions = [
     choicesAr: ['İstanbul', 'İzmir', 'Ankara', 'Bursa'],
     correct: 2,
     expEn: 'Madde 3: Başkenti Ankara\'dır.',
-    expAr: 'Madde 3: Başkenti Ankara\'dır.',
+    expAr: 'المادة 3: عاصمتها أنقرة.',
   ),
   Question(
     id: 'q120',
@@ -1699,7 +1699,7 @@ const List<Question> questions = [
     ],
     correct: 3,
     expEn: 'Madde 3: Millî marşı "İstiklal Marşı"dır.',
-    expAr: 'Madde 3: Millî marşı "İstiklal Marşı"dır.',
+    expAr: 'المادة 3: نشيدها الوطني هو "İstiklal Marşı".',
   ),
   Question(
     id: 'q121',
@@ -1720,7 +1720,7 @@ const List<Question> questions = [
     ],
     correct: 0,
     expEn: 'Madde 3: Dili Türkçedir.',
-    expAr: 'Madde 3: Dili Türkçedir.',
+    expAr: 'المادة 3: لغتها التركية.',
   ),
   Question(
     id: 'q122',
@@ -1741,7 +1741,7 @@ const List<Question> questions = [
     ],
     correct: 1,
     expEn: 'Madde 3: Bayrağı, şekli kanununda belirtilen, beyaz ay yıldızlı al bayraktır.',
-    expAr: 'Madde 3: Bayrağı, şekli kanununda belirtilen, beyaz ay yıldızlı al bayraktır.',
+    expAr: 'المادة 3: علمها هو العلم الأحمر ذو الهلال والنجمة البيضاء، ويحدد القانون شكله.',
   ),
   Question(
     id: 'q123',
@@ -1762,7 +1762,7 @@ const List<Question> questions = [
     ],
     correct: 2,
     expEn: 'Madde 4: 1. maddedeki Cumhuriyet hükmü, 2. maddedeki nitelikler ve 3. madde değiştirilemez ve değiştirilmesi teklif edilemez.',
-    expAr: 'Madde 4: 1. maddedeki Cumhuriyet hükmü, 2. maddedeki nitelikler ve 3. madde değiştirilemez ve değiştirilmesi teklif edilemez.',
+    expAr: 'المادة 4: حكم الجمهورية في المادة 1، وخصائص المادة 2، والمادة 3 لا تُعدَّل ولا يُقترح تعديلها.',
   ),
   Question(
     id: 'q124',
@@ -1827,7 +1827,7 @@ const List<Question> questions = [
     ],
     correct: 1,
     expEn: 'Madde 35: Mülkiyet ve miras hakları ancak kamu yararı amacıyla, kanunla sınırlanabilir.',
-    expAr: 'Madde 35: Mülkiyet ve miras hakları ancak kamu yararı amacıyla, kanunla sınırlanabilir.',
+    expAr: 'المادة 35: لا تُقيَّد حقوق الملكية والإرث إلا بقانون ولأجل المصلحة العامة.',
   ),
   Question(
     id: 'q127',
@@ -1848,7 +1848,7 @@ const List<Question> questions = [
     ],
     correct: 2,
     expEn: 'Madde 38: Kimse, işlendiği zaman yürürlükte bulunan kanunun suç saymadığı bir fiilden dolayı cezalandırılamaz.',
-    expAr: 'Madde 38: Kimse, işlendiği zaman yürürlükte bulunan kanunun suç saymadığı bir fiilden dolayı cezalandırılamaz.',
+    expAr: 'المادة 38: لا يُعاقب أحد على فعل لم يجعله القانون النافذ وقت ارتكابه جريمة.',
   ),
   Question(
     id: 'q128',
@@ -1869,7 +1869,7 @@ const List<Question> questions = [
     ],
     correct: 3,
     expEn: 'Madde 42: Kimse, eğitim ve öğrenim hakkından yoksun bırakılamaz.',
-    expAr: 'Madde 42: Kimse, eğitim ve öğrenim hakkından yoksun bırakılamaz.',
+    expAr: 'المادة 42: لا يجوز حرمان أحد من حق التعليم والتعلّم.',
   ),
   Question(
     id: 'q129',
@@ -1880,7 +1880,7 @@ const List<Question> questions = [
     choicesAr: ['Kırksekiz saat', 'Yirmi dört saat', 'Yedi gün', 'On beş gün'],
     correct: 0,
     expEn: 'Madde 19: Yakalanan veya tutuklanan kişi, tutulma yerine en yakın mahkemeye gönderilmesi için gerekli süre hariç en geç kırksekiz saat içinde hâkim önüne çıkarılır; toplu suçlarda bu süre en çok dört gündür.',
-    expAr: 'Madde 19: Yakalanan veya tutuklanan kişi, tutulma yerine en yakın mahkemeye gönderilmesi için gerekli süre hariç en geç kırksekiz saat içinde hâkim önüne çıkarılır; toplu suçlarda bu süre en çok dört gündür.',
+    expAr: 'المادة 19: يُقدَّم الموقوف أو المحبوس إلى القاضي خلال ثمانٍ وأربعين ساعة على الأكثر، عدا المدة اللازمة لإيصاله إلى أقرب محكمة؛ وفي الجرائم الجماعية تكون هذه المدة أربعة أيام على الأكثر.',
   ),
   Question(
     id: 'q130',
@@ -1891,7 +1891,7 @@ const List<Question> questions = [
     choicesAr: ['Okul', 'Aile', 'Belediye', 'Meslek odası'],
     correct: 1,
     expEn: 'Madde 41: Aile, Türk toplumunun temelidir ve eşler arasında eşitliğe dayanır.',
-    expAr: 'Madde 41: Aile, Türk toplumunun temelidir ve eşler arasında eşitliğe dayanır.',
+    expAr: 'المادة 41: الأسرة أساس المجتمع التركي وتقوم على المساواة بين الزوجين.',
   ),
   Question(
     id: 'q131',
@@ -1912,7 +1912,7 @@ const List<Question> questions = [
     ],
     correct: 2,
     expEn: 'Madde 23: Herkes, yerleşme ve seyahat hürriyetine sahiptir.',
-    expAr: 'Madde 23: Herkes, yerleşme ve seyahat hürriyetine sahiptir.',
+    expAr: 'المادة 23: لكل شخص حرية الإقامة والسفر.',
   ),
   Question(
     id: 'q132',
@@ -1933,7 +1933,7 @@ const List<Question> questions = [
     ],
     correct: 3,
     expEn: 'Madde 28: Basın hürdür, sansür edilemez.',
-    expAr: 'Madde 28: Basın hürdür, sansür edilemez.',
+    expAr: 'المادة 28: الصحافة حرة ولا تُفرض عليها رقابة.',
   ),
   Question(
     id: 'q133',
@@ -1944,7 +1944,7 @@ const List<Question> questions = [
     choicesAr: ['Meslek, iş yapan kişi', 'Küçültme anlamı taşıma', 'Bulunma durumu bildirme', 'Çokluk anlamı katma'],
     correct: 0,
     expEn: '"-cı/-ci/-cu/-cü" eki, yapım eki olarak ad kökünden meslek veya iş yapan kişi anlamı taşıyan sözcük türetir: kitapçı, yani kitap satan kişi.',
-    expAr: '"-cı/-ci/-cu/-cü" eki, yapım eki olarak ad kökünden meslek veya iş yapan kişi anlamı taşıyan sözcük türetir: kitapçı, yani kitap satan kişi.',
+    expAr: 'اللاحقة "-cı/-ci/-cu/-cü" لاحقة اشتقاق تُنشئ من جذر اسمي كلمة تدل على المهنة أو على من يقوم بالعمل: "kitapçı"، أي بائع الكتب.',
   ),
   Question(
     id: 'q135',
@@ -1955,7 +1955,7 @@ const List<Question> questions = [
     choicesAr: ['oynayan', 'bahçesinde', 'neşeliydi', 'çocuklar'],
     correct: 2,
     expEn: 'Cümleyi bitiren ve yargı bildiren sözcük yüklemdir: "neşeliydi". "Oynayan" sıfat-fiildir ve çocuklar sözcüğünü niteler.',
-    expAr: 'Cümleyi bitiren ve yargı bildiren sözcük yüklemdir: "neşeliydi". "Oynayan" sıfat-fiildir ve çocuklar sözcüğünü niteler.',
+    expAr: 'الخبر هو الكلمة التي تُنهي الجملة وتحمل الحكم: "neşeliydi". أما "Oynayan" فصيغة وصفية تصف كلمة "çocuklar".',
   ),
   Question(
     id: 'q136',
@@ -1976,7 +1976,7 @@ const List<Question> questions = [
     ],
     correct: 3,
     expEn: 'Soru anlamı taşıyan cümle soru işaretiyle biter. "Ne zaman geleceksin." cümlesinde nokta yerine soru işareti gerekir.',
-    expAr: 'Soru anlamı taşıyan cümle soru işaretiyle biter. "Ne zaman geleceksin." cümlesinde nokta yerine soru işareti gerekir.',
+    expAr: 'الجملة التي تحمل معنى السؤال تنتهي بعلامة استفهام. في جملة "Ne zaman geleceksin." تلزم علامة استفهام بدل النقطة.',
   ),
   Question(
     id: 'q137',
@@ -1987,7 +1987,7 @@ const List<Question> questions = [
     choicesAr: ['Neden-sonuç', 'Karşılaştırma', 'Koşul', 'Amaç'],
     correct: 0,
     expEn: 'Önce yapılan çalışma (neden), başarılı olma (sonuç) ile ilişkilidir; "sonuçta" sözcüğü de sonuç bildirir.',
-    expAr: 'Önce yapılan çalışma (neden), başarılı olma (sonuç) ile ilişkilidir; "sonuçta" sözcüğü de sonuç bildirir.',
+    expAr: 'العمل الذي سبق (السبب) مرتبط بالنجاح (النتيجة)، وكلمة "sonuçta" نفسها تدل على النتيجة.',
   ),
   Question(
     id: 'q300',
@@ -2008,7 +2008,7 @@ const List<Question> questions = [
     ],
     correct: 1,
     expEn: '19 Mayıs 1919\'da Mustafa Kemal, Bandırma Vapuru ile Samsun\'a çıktı. (Kaynak: MEB Atatürk Kronolojisi)',
-    expAr: '19 Mayıs 1919\'da Mustafa Kemal, Bandırma Vapuru ile Samsun\'a çıktı. (Kaynak: MEB Atatürk Kronolojisi)',
+    expAr: 'نزل مصطفى كمال في سامسون في 19 مايو 1919 على متن سفينة بندرمة. (المصدر: التسلسل الزمني لأتاتورك، وزارة التربية)',
   ),
   Question(
     id: 'q301',
@@ -2019,7 +2019,7 @@ const List<Question> questions = [
     choicesAr: ['Karadeniz', 'Gülcemal', 'Bandırma', 'İstanbul'],
     correct: 2,
     expEn: '16 Mayıs 1919\'da Bandırma Vapuru\'yla İstanbul\'dan Samsun\'a hareket etti. (Kaynak: MEB Atatürk Kronolojisi)',
-    expAr: '16 Mayıs 1919\'da Bandırma Vapuru\'yla İstanbul\'dan Samsun\'a hareket etti. (Kaynak: MEB Atatürk Kronolojisi)',
+    expAr: 'أبحر من إسطنبول إلى سامسون في 16 مايو 1919 على متن سفينة بندرمة. (المصدر: التسلسل الزمني لأتاتورك، وزارة التربية)',
   ),
   Question(
     id: 'q302',
@@ -2040,7 +2040,7 @@ const List<Question> questions = [
     ],
     correct: 3,
     expEn: '21/22 Haziran 1919\'da Amasya\'da "Amasya Genelgesi" yayımlandı. (Kaynak: MEB Atatürk Kronolojisi)',
-    expAr: '21/22 Haziran 1919\'da Amasya\'da "Amasya Genelgesi" yayımlandı. (Kaynak: MEB Atatürk Kronolojisi)',
+    expAr: 'صدر تعميم أماسيا في أماسيا في 21/22 يونيو 1919. (المصدر: التسلسل الزمني لأتاتورك، وزارة التربية)',
   ),
   Question(
     id: 'q303',
@@ -2061,7 +2061,7 @@ const List<Question> questions = [
     ],
     correct: 0,
     expEn: '23 Temmuz 1919\'da Erzurum Kongresi\'nde Temsil Heyeti Başkanlığına seçildi. (Kaynak: MEB Atatürk Kronolojisi)',
-    expAr: '23 Temmuz 1919\'da Erzurum Kongresi\'nde Temsil Heyeti Başkanlığına seçildi. (Kaynak: MEB Atatürk Kronolojisi)',
+    expAr: 'انتُخب رئيساً للهيئة التمثيلية في مؤتمر أرضروم في 23 يوليو 1919. (المصدر: التسلسل الزمني لأتاتورك، وزارة التربية)',
   ),
   Question(
     id: 'q304',
@@ -2082,7 +2082,7 @@ const List<Question> questions = [
     ],
     correct: 1,
     expEn: '28 Ocak 1920\'de Misak-ı Millî, Meclis-i Mebusan\'ın İstanbul\'daki gizli toplantısında kabul edildi. (Kaynak: MEB Atatürk Kronolojisi)',
-    expAr: '28 Ocak 1920\'de Misak-ı Millî, Meclis-i Mebusan\'ın İstanbul\'daki gizli toplantısında kabul edildi. (Kaynak: MEB Atatürk Kronolojisi)',
+    expAr: 'اعتُمد الميثاق الوطني في 28 يناير 1920 في الاجتماع السري لمجلس المبعوثان في إسطنبول. (المصدر: التسلسل الزمني لأتاتورك، وزارة التربية)',
   ),
   Question(
     id: 'q305',
@@ -2103,7 +2103,7 @@ const List<Question> questions = [
     ],
     correct: 3,
     expEn: '24 Nisan 1920\'de Mustafa Kemal Paşa TBMM Başkanlığına seçildi. (Kaynak: MEB Atatürk Kronolojisi)',
-    expAr: '24 Nisan 1920\'de Mustafa Kemal Paşa TBMM Başkanlığına seçildi. (Kaynak: MEB Atatürk Kronolojisi)',
+    expAr: 'انتُخب مصطفى كمال رئيساً للمجلس الوطني الكبير التركي في 24 أبريل 1920. (المصدر: التسلسل الزمني لأتاتورك، وزارة التربية)',
   ),
   Question(
     id: 'q306',
@@ -2124,7 +2124,7 @@ const List<Question> questions = [
     ],
     correct: 0,
     expEn: '10 Ağustos 1920\'de İstanbul Hükümeti ile İtilâf Devletleri arasında Sevr Antlaşması imzalandı. (Kaynak: MEB Atatürk Kronolojisi)',
-    expAr: '10 Ağustos 1920\'de İstanbul Hükümeti ile İtilâf Devletleri arasında Sevr Antlaşması imzalandı. (Kaynak: MEB Atatürk Kronolojisi)',
+    expAr: 'وُقّعت معاهدة سيفر في 10 أغسطس 1920 بين حكومة إسطنبول ودول الحلفاء. (المصدر: التسلسل الزمني لأتاتورك، وزارة التربية)',
   ),
   Question(
     id: 'q307',
@@ -2145,7 +2145,7 @@ const List<Question> questions = [
     ],
     correct: 1,
     expEn: '24 Temmuz 1923\'te Lozan Barış Antlaşması imzalandı. (Kaynak: MEB Atatürk Kronolojisi)',
-    expAr: '24 Temmuz 1923\'te Lozan Barış Antlaşması imzalandı. (Kaynak: MEB Atatürk Kronolojisi)',
+    expAr: 'وُقّعت معاهدة لوزان للسلام في 24 يوليو 1923. (المصدر: التسلسل الزمني لأتاتورك، وزارة التربية)',
   ),
   Question(
     id: 'q308',
@@ -2156,7 +2156,7 @@ const List<Question> questions = [
     choicesAr: ['23 Nisan 1920', '29 Ekim 1923', '13 Ekim 1923', '3 Mart 1924'],
     correct: 2,
     expEn: '13 Ekim 1923\'te çıkarılan yasayla Ankara hükümet merkezi yapıldı. (Kaynak: MEB Atatürk Kronolojisi)',
-    expAr: '13 Ekim 1923\'te çıkarılan yasayla Ankara hükümet merkezi yapıldı. (Kaynak: MEB Atatürk Kronolojisi)',
+    expAr: 'بموجب القانون الصادر في 13 أكتوبر 1923 أصبحت أنقرة مركز الحكومة. (المصدر: التسلسل الزمني لأتاتورك، وزارة التربية)',
   ),
   Question(
     id: 'q309',
@@ -2177,7 +2177,7 @@ const List<Question> questions = [
     ],
     correct: 3,
     expEn: '29 Ekim 1923\'te Anayasa değişikliğiyle Cumhuriyet ilân edildi ve Mustafa Kemal oybirliğiyle Cumhurbaşkanı seçildi. (Kaynak: MEB Atatürk Kronolojisi)',
-    expAr: '29 Ekim 1923\'te Anayasa değişikliğiyle Cumhuriyet ilân edildi ve Mustafa Kemal oybirliğiyle Cumhurbaşkanı seçildi. (Kaynak: MEB Atatürk Kronolojisi)',
+    expAr: 'أُعلنت الجمهورية في 29 أكتوبر 1923 بتعديل دستوري، وانتُخب مصطفى كمال رئيساً للجمهورية بالإجماع. (المصدر: التسلسل الزمني لأتاتورك، وزارة التربية)',
   ),
   Question(
     id: 'q310',
@@ -2198,7 +2198,7 @@ const List<Question> questions = [
     ],
     correct: 0,
     expEn: '3 Mart 1924\'te eğitimi birleştiren yasa (Tevhid-i Tedrisat) kabul edildi ve Halifelik kaldırıldı. (Kaynak: MEB Atatürk Kronolojisi)',
-    expAr: '3 Mart 1924\'te eğitimi birleştiren yasa (Tevhid-i Tedrisat) kabul edildi ve Halifelik kaldırıldı. (Kaynak: MEB Atatürk Kronolojisi)',
+    expAr: 'في 3 مارس 1924 اعتُمد قانون توحيد التعليم وأُلغيت الخلافة. (المصدر: التسلسل الزمني لأتاتورك، وزارة التربية)',
   ),
   Question(
     id: 'q311',
@@ -2209,7 +2209,7 @@ const List<Question> questions = [
     choicesAr: ['1923', '1925', '1928', '1934'],
     correct: 1,
     expEn: '25 Kasım 1925\'te Şapka Kanunu onaylanarak yürürlüğe girdi. (Kaynak: MEB Atatürk Kronolojisi)',
-    expAr: '25 Kasım 1925\'te Şapka Kanunu onaylanarak yürürlüğe girdi. (Kaynak: MEB Atatürk Kronolojisi)',
+    expAr: 'أُقرّ قانون القبعة في 25 نوفمبر 1925 ودخل حيز التنفيذ. (المصدر: التسلسل الزمني لأتاتورك، وزارة التربية)',
   ),
   Question(
     id: 'q312',
@@ -2220,7 +2220,7 @@ const List<Question> questions = [
     choicesAr: ['1923', '1928', '1925', '1934'],
     correct: 2,
     expEn: '26 Aralık 1925\'te bir yasayla uluslararası saat ve takvim kabul edildi. (Kaynak: MEB Atatürk Kronolojisi)',
-    expAr: '26 Aralık 1925\'te bir yasayla uluslararası saat ve takvim kabul edildi. (Kaynak: MEB Atatürk Kronolojisi)',
+    expAr: 'اعتُمد الساعة والتقويم الدوليان بقانون في 26 ديسمبر 1925. (المصدر: التسلسل الزمني لأتاتورك، وزارة التربية)',
   ),
   Question(
     id: 'q313',
@@ -2241,7 +2241,7 @@ const List<Question> questions = [
     ],
     correct: 3,
     expEn: '17 Şubat 1926\'da Medenî Kanun kabul edildi; Türk kadını medenî haklara kavuştu ve çok evlilik yasaklandı. (Kaynak: MEB Atatürk Kronolojisi)',
-    expAr: '17 Şubat 1926\'da Medenî Kanun kabul edildi; Türk kadını medenî haklara kavuştu ve çok evlilik yasaklandı. (Kaynak: MEB Atatürk Kronolojisi)',
+    expAr: 'اعتُمد القانون المدني في 17 فبراير 1926، فنالت المرأة التركية حقوقها المدنية وحُرّم تعدد الزوجات. (المصدر: التسلسل الزمني لأتاتورك، وزارة التربية)',
   ),
   Question(
     id: 'q314',
@@ -2262,7 +2262,7 @@ const List<Question> questions = [
     ],
     correct: 0,
     expEn: '1 Kasım 1928\'de yeni Türk harflerinin kabul ve uygulanmasına ilişkin yasa yürürlüğe girdi. (Kaynak: MEB Atatürk Kronolojisi)',
-    expAr: '1 Kasım 1928\'de yeni Türk harflerinin kabul ve uygulanmasına ilişkin yasa yürürlüğe girdi. (Kaynak: MEB Atatürk Kronolojisi)',
+    expAr: 'دخل القانون الخاص بقبول الحروف التركية الجديدة حيز التنفيذ في 1 نوفمبر 1928. (المصدر: التسلسل الزمني لأتاتورك، وزارة التربية)',
   ),
   Question(
     id: 'q315',
@@ -2273,7 +2273,7 @@ const List<Question> questions = [
     choicesAr: ['1924', '1928', '1931', '1937'],
     correct: 1,
     expEn: '10 Nisan 1928\'de yapılan Anayasa değişikliğiyle Devlet lâik hale getirildi. (Kaynak: MEB Atatürk Kronolojisi)',
-    expAr: '10 Nisan 1928\'de yapılan Anayasa değişikliğiyle Devlet lâik hale getirildi. (Kaynak: MEB Atatürk Kronolojisi)',
+    expAr: 'بالتعديل الدستوري الذي جرى في 10 أبريل 1928 أصبحت الدولة علمانية. (المصدر: التسلسل الزمني لأتاتورك، وزارة التربية)',
   ),
   Question(
     id: 'q316',
@@ -2294,7 +2294,7 @@ const List<Question> questions = [
     ],
     correct: 3,
     expEn: '21 Haziran 1934\'te Soyadı Yasası kabul edildi. (Kaynak: MEB Atatürk Kronolojisi)',
-    expAr: '21 Haziran 1934\'te Soyadı Yasası kabul edildi. (Kaynak: MEB Atatürk Kronolojisi)',
+    expAr: 'اعتُمد قانون الكنية في 21 يونيو 1934. (المصدر: التسلسل الزمني لأتاتورك، وزارة التربية)',
   ),
   Question(
     id: 'q317',
@@ -2315,7 +2315,7 @@ const List<Question> questions = [
     ],
     correct: 0,
     expEn: '5 Aralık 1934\'te Anayasa değişikliğiyle Türk kadınlarına milletvekili seçme ve seçilme hakkı verildi. (Kaynak: MEB Atatürk Kronolojisi)',
-    expAr: '5 Aralık 1934\'te Anayasa değişikliğiyle Türk kadınlarına milletvekili seçme ve seçilme hakkı verildi. (Kaynak: MEB Atatürk Kronolojisi)',
+    expAr: 'بالتعديل الدستوري في 5 ديسمبر 1934 مُنحت المرأة التركية حق انتخاب النواب والترشح له. (المصدر: التسلسل الزمني لأتاتورك، وزارة التربية)',
   ),
   Question(
     id: 'q318',
@@ -2336,7 +2336,7 @@ const List<Question> questions = [
     ],
     correct: 1,
     expEn: '24 Kasım 1934\'te TBMM\'nin çıkardığı yasayla Gazi Mustafa Kemal\'e "ATATÜRK" soyadı verildi. (Kaynak: MEB Atatürk Kronolojisi)',
-    expAr: '24 Kasım 1934\'te TBMM\'nin çıkardığı yasayla Gazi Mustafa Kemal\'e "ATATÜRK" soyadı verildi. (Kaynak: MEB Atatürk Kronolojisi)',
+    expAr: 'بموجب قانون أصدره المجلس الوطني الكبير في 24 نوفمبر 1934 مُنح غازي مصطفى كمال لقب "أتاتورك". (المصدر: التسلسل الزمني لأتاتورك، وزارة التربية)',
   ),
   Question(
     id: 'q319',
@@ -2349,7 +2349,7 @@ const List<Question> questions = [
     expEn:
         'TÜBİTAK Ansiklopedi\'ye göre Türkiye\'nin yüzölçümü 780.576 km²\'dir.',
     expAr:
-        'TÜBİTAK Ansiklopedi\'ye göre Türkiye\'nin yüzölçümü 780.576 km²\'dir.',
+        'وفق موسوعة توبيتاك تبلغ مساحة تركيا 780.576 كم².',
   ),
   Question(
     id: 'q320',
@@ -2360,7 +2360,7 @@ const List<Question> questions = [
     choicesAr: ['-30,2 °C', '-45,6 °C', '-52,0 °C', '-38,4 °C'],
     correct: 1,
     expEn: 'TÜBİTAK Ansiklopedi\'ye göre termometre 20 Ocak 1972\'de Ağrı\'da -45,6 °C\'ye kadar düşmüştür.',
-    expAr: 'TÜBİTAK Ansiklopedi\'ye göre termometre 20 Ocak 1972\'de Ağrı\'da -45,6 °C\'ye kadar düşmüştür.',
+    expAr: 'وفق موسوعة توبيتاك انخفض الترمومتر في أغري في 20 يناير 1972 إلى -45.6 °C.',
   ),
   Question(
     id: 'q321',
@@ -2371,7 +2371,7 @@ const List<Question> questions = [
     choicesAr: ['Silifke', 'Cizre', 'Dalaman', 'Aydın'],
     correct: 2,
     expEn: 'TÜBİTAK Ansiklopedi\'ye göre 48,5 °C\'ye 19 Temmuz 1973\'te Dalaman\'da ulaşılmıştır.',
-    expAr: 'TÜBİTAK Ansiklopedi\'ye göre 48,5 °C\'ye 19 Temmuz 1973\'te Dalaman\'da ulaşılmıştır.',
+    expAr: 'وفق موسوعة توبيتاك بلغت الحرارة 48.5 °C في دالامان في 19 يوليو 1973.',
   ),
   Question(
     id: 'q322',
@@ -2382,7 +2382,7 @@ const List<Question> questions = [
     choicesAr: ['623', '1131', '1750', '880'],
     correct: 1,
     expEn: 'TÜBİTAK Ansiklopedi\'ye göre ortalama yükseklik 1131 m\'dir; bu, Avrupa\'nın ortalamasının yaklaşık 3,5 katıdır.',
-    expAr: 'TÜBİTAK Ansiklopedi\'ye göre ortalama yükseklik 1131 m\'dir; bu, Avrupa\'nın ortalamasının yaklaşık 3,5 katıdır.',
+    expAr: 'وفق موسوعة توبيتاك يبلغ متوسط الارتفاع 1131 م، وهو نحو 3.5 أضعاف متوسط أوروبا.',
   ),
   Question(
     id: 'q323',
@@ -2393,7 +2393,7 @@ const List<Question> questions = [
     choicesAr: ['3000 km\'den kısa', '8000 km\'yi aşan', '1500 km', '5000 km'],
     correct: 1,
     expEn: 'TÜBİTAK Ansiklopedi\'ye göre Türkiye 8000 km\'yi aşan bir kıyı şeridine sahiptir.',
-    expAr: 'TÜBİTAK Ansiklopedi\'ye göre Türkiye 8000 km\'yi aşan bir kıyı şeridine sahiptir.',
+    expAr: 'وفق موسوعة توبيتاك تمتلك تركيا ساحلاً يتجاوز 8000 كم.',
   ),
   Question(
     id: 'q324',
@@ -2404,7 +2404,7 @@ const List<Question> questions = [
     choicesAr: ['Pamukkale', 'Kapadokya', 'Salda Gölü', 'Ihlara Vadisi'],
     correct: 0,
     expEn: 'TÜBİTAK Ansiklopedi, kireçli suların biriktirme şekillerine en güzel örnek olarak Pamukkale\'yi verir.',
-    expAr: 'TÜBİTAK Ansiklopedi, kireçli suların biriktirme şekillerine en güzel örnek olarak Pamukkale\'yi verir.',
+    expAr: 'وفق موسوعة توبيتاك تذكر باموق قلعة مثالاً على أجمل أشكال الترسيب التي تصنعها المياه الكلسية.',
   ),
   Question(
     id: 'q325',
@@ -2417,7 +2417,7 @@ const List<Question> questions = [
     expEn:
         'TÜBİTAK Ansiklopedi\'ye göre Çukurpınar Düdeni Anamur yöresindedir.',
     expAr:
-        'TÜBİTAK Ansiklopedi\'ye göre Çukurpınar Düdeni Anamur yöresindedir.',
+        'وفق موسوعة توبيتاك يقع دودن تشوكوربينار في منطقة أنامور.',
   ),
   Question(
     id: 'q326',
@@ -2428,7 +2428,7 @@ const List<Question> questions = [
     choicesAr: ['1938', '1950', '1923', '1926'],
     correct: 3,
     expEn: 'TÜBİTAK Ansiklopedi\'ye göre ülkeye şeker endüstrisi 1926\'da girmiş ve şeker pancarı üretimi o zaman başlamıştır.',
-    expAr: 'TÜBİTAK Ansiklopedi\'ye göre ülkeye şeker endüstrisi 1926\'da girmiş ve şeker pancarı üretimi o zaman başlamıştır.',
+    expAr: 'وفق موسوعة توبيتاك دخلت صناعة السكر البلاد عام 1926، وبدأ حينها إنتاج بنجر السكر.',
   ),
   Question(
     id: 'q327',
@@ -2439,7 +2439,7 @@ const List<Question> questions = [
     choicesAr: ['Konya Ovası', 'Iğdır Ovası', 'Adana Ovası', 'Çarşamba Ovası'],
     correct: 2,
     expEn: 'TÜBİTAK Ansiklopedi\'ye göre pamuk Adana ovasında ve Ege bölgesinin Gediz, Küçük Menderes ve Büyük Menderes ovalarında yetiştirilir.',
-    expAr: 'TÜBİTAK Ansiklopedi\'ye göre pamuk Adana ovasında ve Ege bölgesinin Gediz, Küçük Menderes ve Büyük Menderes ovalarında yetiştirilir.',
+    expAr: 'وفق موسوعة توبيتاك يُزرع القطن في سهل أضنة وفي سهول غيديز ومندريس الصغير ومندريس الكبير في منطقة إيجه.',
   ),
   Question(
     id: 'q328',
@@ -2450,7 +2450,7 @@ const List<Question> questions = [
     choicesAr: ['Karadeniz', 'Akdeniz', 'Ege', 'İç Anadolu'],
     correct: 0,
     expEn: 'TÜBİTAK Ansiklopedi\'ye göre fındık ağacının başlıca yetişme alanı Karadeniz bölgesidir.',
-    expAr: 'TÜBİTAK Ansiklopedi\'ye göre fındık ağacının başlıca yetişme alanı Karadeniz bölgesidir.',
+    expAr: 'وفق موسوعة توبيتاك المنطقة الرئيسية لنمو شجرة البندق هي منطقة البحر الأسود.',
   ),
   Question(
     id: 'q329',
@@ -2461,7 +2461,7 @@ const List<Question> questions = [
     choicesAr: ['Doğu Anadolu', 'Marmara', 'Karadeniz', 'Ege'],
     correct: 3,
     expEn: 'TÜBİTAK Ansiklopedi\'ye göre çekirdeksiz kuru üzümün başlıca yetiştirme alanı Ege bölgesidir.',
-    expAr: 'TÜBİTAK Ansiklopedi\'ye göre çekirdeksiz kuru üzümün başlıca yetiştirme alanı Ege bölgesidir.',
+    expAr: 'وفق موسوعة توبيتاك المنطقة الرئيسية لزراعة الزبيب بلا بذور هي منطقة إيجه.',
   ),
   Question(
     id: 'q330',
@@ -2472,7 +2472,7 @@ const List<Question> questions = [
     choicesAr: ['Bakır', 'Krom', 'Demir', 'Linyit'],
     correct: 1,
     expEn: 'TÜBİTAK Ansiklopedi\'ye göre krom, Türkiye\'nin maden ihracatında birinci sırayı alır.',
-    expAr: 'TÜBİTAK Ansiklopedi\'ye göre krom, Türkiye\'nin maden ihracatında birinci sırayı alır.',
+    expAr: 'وفق موسوعة توبيتاك يحتل الكروم المرتبة الأولى في صادرات تركيا المعدنية.',
   ),
   Question(
     id: 'q331',
@@ -2549,7 +2549,7 @@ const List<Question> questions = [
     choicesAr: ['Volkan konisi', 'Horst', 'Delta', 'Kıvrım'],
     correct: 1,
     expEn: 'MEB Coğrafya 10 ders kitabına göre faylanmayla çöken grabenlerin çevresinde yüksekte kalan kütlelere horst denir. Doğru cevap: Horst.',
-    expAr: 'MEB Coğrafya 10 ders kitabına göre faylanmayla çöken grabenlerin çevresinde yüksekte kalan kütlelere horst denir. Doğru cevap: Horst.',
+    expAr: 'وفق كتاب الجغرافيا للصف العاشر لوزارة التربية تُسمى الكتل المرتفعة حول الأخاديد الهابطة بفعل الصدوع "هورست". الجواب الصحيح: هورست.',
   ),
   Question(
     id: 'q335',
@@ -2562,7 +2562,7 @@ const List<Question> questions = [
     choicesAr: ['Süphan Dağı', 'Erciyes Dağı', 'Hasan Dağı', 'Bozdağlar'],
     correct: 3,
     expEn: 'MEB Coğrafya 10 ders kitabı, Yunt Dağı, Bozdağlar ve Aydın Dağları\'nı horst örnekleri olarak verir. Doğru cevap: Bozdağlar.',
-    expAr: 'MEB Coğrafya 10 ders kitabı, Yunt Dağı, Bozdağlar ve Aydın Dağları\'nı horst örnekleri olarak verir. Doğru cevap: Bozdağlar.',
+    expAr: 'يذكر كتاب الجغرافيا للصف العاشر جبل يونط وجبال بوز وجبال أيدن أمثلة على الهورست. الجواب الصحيح: جبال بوز.',
   ),
   Question(
     id: 'q336',
@@ -2573,7 +2573,7 @@ const List<Question> questions = [
     choicesAr: ['Tendürek', 'Nemrut', 'Süphan', 'Erciyes'],
     correct: 3,
     expEn: 'MEB Coğrafya 10 ders kitabına göre Erciyes, Melendiz, Hasan dağları ile Karadağ ve Karacadağ İç Anadolu\'daki volkanik dağlardır. Doğru cevap: Erciyes.',
-    expAr: 'MEB Coğrafya 10 ders kitabına göre Erciyes, Melendiz, Hasan dağları ile Karadağ ve Karacadağ İç Anadolu\'daki volkanik dağlardır. Doğru cevap: Erciyes.',
+    expAr: 'وفق كتاب الجغرافيا للصف العاشر لوزارة التربية جبال إرجييس وميلنديز وحسن وقره داغ وقره جة داغ جبال بركانية في الأناضول الوسطى. الجواب الصحيح: إرجييس.',
   ),
   Question(
     id: 'q337',
@@ -2618,7 +2618,7 @@ const List<Question> questions = [
     ],
     correct: 1,
     expEn: 'MEB Coğrafya 10 ders kitabı listesinde Kaçkar Dağı 3932 m, Erciyes Dağı 3917 m\'dir; Kaçkar 15 m daha yüksektir. Doğru cevap: Kaçkar daha yüksektir.',
-    expAr: 'MEB Coğrafya 10 ders kitabı listesinde Kaçkar Dağı 3932 m, Erciyes Dağı 3917 m\'dir; Kaçkar 15 m daha yüksektir. Doğru cevap: Kaçkar daha yüksektir.',
+    expAr: 'في قائمة كتاب الجغرافيا للصف العاشر يأتي جبل كاتشكار بارتفاع 3932 م وجبل إرجييس بارتفاع 3917 م، فكاتشكار أعلى بـ 15 م. الجواب الصحيح: كاتشكار أعلى.',
   ),
   Question(
     id: 'q339',
@@ -2639,7 +2639,7 @@ const List<Question> questions = [
     ],
     correct: 0,
     expEn: 'MEB Coğrafya 10 ders kitabına göre Çanakkale Boğazı\'nın en dar yeri 1200 m ile Çanakkale-Kilitbahir arasıdır. Doğru cevap: Çanakkale-Kilitbahir arası, 1200 m.',
-    expAr: 'MEB Coğrafya 10 ders kitabına göre Çanakkale Boğazı\'nın en dar yeri 1200 m ile Çanakkale-Kilitbahir arasıdır. Doğru cevap: Çanakkale-Kilitbahir arası, 1200 m.',
+    expAr: 'وفق كتاب الجغرافيا للصف العاشر لوزارة التربية أضيق موضع في مضيق جناق قلعة هو بين جناق قلعة وكيليتباهير بعرض 1200 م. الجواب الصحيح: بين جناق قلعة وكيليتباهير، 1200 م.',
   ),
   Question(
     id: 'q340',
@@ -2660,7 +2660,7 @@ const List<Question> questions = [
     ],
     correct: 3,
     expEn: 'MEB Coğrafya 10 ders kitabına göre Türkiye\'nin en uzun kıyı şeridi 2805 km ile Ege Denizi\'ndedir. Doğru cevap: Ege Denizi, 2805 km.',
-    expAr: 'MEB Coğrafya 10 ders kitabına göre Türkiye\'nin en uzun kıyı şeridi 2805 km ile Ege Denizi\'ndedir. Doğru cevap: Ege Denizi, 2805 km.',
+    expAr: 'وفق كتاب الجغرافيا للصف العاشر لوزارة التربية أطول ساحل لتركيا هو ساحل بحر إيجه بطول 2805 كم. الجواب الصحيح: بحر إيجه، 2805 كم.',
   ),
   Question(
     id: 'qx1',
@@ -2671,7 +2671,7 @@ const List<Question> questions = [
     choicesAr: ['24', '12', '36', '144'],
     correct: 0,
     expEn: '48 = 2⁴·3 ve 72 = 2³·3²; EBOB = 2³·3 = 24.',
-    expAr: '48 = 2⁴·3 ve 72 = 2³·3²; EBOB = 2³·3 = 24.',
+    expAr: '48 = 2⁴·3 و72 = 2³·3²؛ القاسم المشترك الأكبر = 2³·3 = 24.',
   ),
   Question(
     id: 'qx2',
@@ -2682,7 +2682,7 @@ const List<Question> questions = [
     choicesAr: ['36', '6', '72', '216'],
     correct: 0,
     expEn: 'EKOK = 12·18 / EBOB = 216 / 6 = 36.',
-    expAr: 'EKOK = 12·18 / EBOB = 216 / 6 = 36.',
+    expAr: 'المضاعف المشترك الأصغر = 12·18 ÷ القاسم المشترك الأكبر = 216 ÷ 6 = 36.',
   ),
   Question(
     id: 'qx3',
@@ -2693,7 +2693,7 @@ const List<Question> questions = [
     choicesAr: ['300', '288', '280', '320'],
     correct: 0,
     expEn: 'İlk fiyatın %80\'i 240 TL ise ilk fiyat 240 / 0,8 = 300 TL.',
-    expAr: 'İlk fiyatın %80\'i 240 TL ise ilk fiyat 240 / 0,8 = 300 TL.',
+    expAr: 'إذا كان %80 من السعر الأول 240 ليرة فالسعر الأول 240 ÷ 0.8 = 300 ليرة.',
   ),
   Question(
     id: 'qx4',
@@ -2704,7 +2704,7 @@ const List<Question> questions = [
     choicesAr: ['18', '12', '15', '20'],
     correct: 0,
     expEn: 'Erkekler %60: 30 · 0,6 = 18.',
-    expAr: 'Erkekler %60: 30 · 0,6 = 18.',
+    expAr: 'الذكور %60: 30 · 0.6 = 18.',
   ),
   Question(
     id: 'qx5',
@@ -2715,7 +2715,7 @@ const List<Question> questions = [
     choicesAr: ['36', '12', '24', '32'],
     correct: 0,
     expEn: 'V + 3V = 48 ise V = 12 ve Ali 36 yaşındadır.',
-    expAr: 'V + 3V = 48 ise V = 12 ve Ali 36 yaşındadır.',
+    expAr: 'بما أن V + 3V = 48 فإن V = 12 وعمر علي 36 سنة.',
   ),
   Question(
     id: 'qx6',
@@ -2726,7 +2726,7 @@ const List<Question> questions = [
     choicesAr: ['225', '180', '200', '250'],
     correct: 0,
     expEn: 'Yol = hız · zaman = 90 · 2,5 = 225 km.',
-    expAr: 'Yol = hız · zaman = 90 · 2,5 = 225 km.',
+    expAr: 'المسافة = السرعة · الزمن = 90 · 2.5 = 225 كم.',
   ),
   Question(
     id: 'qx7',
@@ -2737,7 +2737,7 @@ const List<Question> questions = [
     choicesAr: ['19/12', '8/10', '4/3', '2'],
     correct: 0,
     expEn: 'Payda 12: 9/12 + 10/12 = 19/12.',
-    expAr: 'Payda 12: 9/12 + 10/12 = 19/12.',
+    expAr: 'المقام المشترك 12: 9/12 + 10/12 = 19/12.',
   ),
   Question(
     id: 'qx8',
@@ -2748,7 +2748,7 @@ const List<Question> questions = [
     choicesAr: ['8', '6', '7', '13'],
     correct: 0,
     expEn: '2x = 16 ve x = 8.',
-    expAr: '2x = 16 ve x = 8.',
+    expAr: '2x = 16 ومنه x = 8.',
   ),
   Question(
     id: 'qx9',
@@ -2759,7 +2759,7 @@ const List<Question> questions = [
     choicesAr: ['23', '19', '21', '25'],
     correct: 0,
     expEn: 'Ortadaki 63 / 3 = 21; en büyük 23.',
-    expAr: 'Ortadaki 63 / 3 = 21; en büyük 23.',
+    expAr: 'العدد الأوسط 63 ÷ 3 = 21؛ فالأكبر 23.',
   ),
   Question(
     id: 'qx10',
@@ -2770,7 +2770,7 @@ const List<Question> questions = [
     choicesAr: ['90', '21', '75', '60'],
     correct: 0,
     expEn: 'Toplam = ortalama · adet = 15 · 6 = 90.',
-    expAr: 'Toplam = ortalama · adet = 15 · 6 = 90.',
+    expAr: 'المجموع = المتوسط · العدد = 15 · 6 = 90.',
   ),
   Question(
     id: 'qx11',
@@ -2781,7 +2781,7 @@ const List<Question> questions = [
     choicesAr: ['4', '3', '5', '36'],
     correct: 0,
     expEn: 'Toplam iş 60 adam-gün; 60 / 15 = 4 gün.',
-    expAr: 'Toplam iş 60 adam-gün; 60 / 15 = 4 gün.',
+    expAr: 'مجموع العمل 60 يوم-رجل؛ 60 ÷ 15 = 4 أيام.',
   ),
   Question(
     id: 'qx12',
@@ -2792,7 +2792,7 @@ const List<Question> questions = [
     choicesAr: ['96', '64', '80', '160'],
     correct: 0,
     expEn: 'Uzun kenar 20 - 8 = 12; alan 8 · 12 = 96.',
-    expAr: 'Uzun kenar 20 - 8 = 12; alan 8 · 12 = 96.',
+    expAr: 'الضلع الطويل 20 − 8 = 12؛ والمساحة 8 · 12 = 96.',
   ),
   Question(
     id: 'qx13',
@@ -2803,7 +2803,7 @@ const List<Question> questions = [
     choicesAr: ['6√2', '6', '12', '3√2'],
     correct: 0,
     expEn: 'Köşegen = kenar · √2 = 6√2.',
-    expAr: 'Köşegen = kenar · √2 = 6√2.',
+    expAr: 'القطر = الضلع · √2 = 6√2.',
   ),
   Question(
     id: 'qx14',
@@ -2814,7 +2814,7 @@ const List<Question> questions = [
     choicesAr: ['72', '45', '54', '90'],
     correct: 0,
     expEn: '18 / 0,25 = 72.',
-    expAr: '18 / 0,25 = 72.',
+    expAr: '18 ÷ 0.25 = 72.',
   ),
   Question(
     id: 'qx15',
@@ -2825,7 +2825,7 @@ const List<Question> questions = [
     choicesAr: ['32', '10', '25', '16'],
     correct: 0,
     expEn: 'n elemanlı kümenin 2ⁿ alt kümesi vardır: 2⁵ = 32.',
-    expAr: 'n elemanlı kümenin 2ⁿ alt kümesi vardır: 2⁵ = 32.',
+    expAr: 'المجموعة ذات العناصر n لها 2ⁿ مجموعة جزئية: 2⁵ = 32.',
   ),
   Question(
     id: 'qx16',
@@ -2836,7 +2836,7 @@ const List<Question> questions = [
     choicesAr: ['10', '20', '5', '25'],
     correct: 0,
     expEn: 'C(5,2) = 5·4 / 2 = 10.',
-    expAr: 'C(5,2) = 5·4 / 2 = 10.',
+    expAr: 'C(5,2) = 5·4 ÷ 2 = 10.',
   ),
   Question(
     id: 'qx17',
@@ -2858,7 +2858,7 @@ const List<Question> questions = [
     choicesAr: ['300', '297', '310', '363'],
     correct: 0,
     expEn: '330 / 1,1 = 300.',
-    expAr: '330 / 1,1 = 300.',
+    expAr: '330 ÷ 1.1 = 300.',
   ),
   Question(
     id: 'qx19',
@@ -2869,7 +2869,7 @@ const List<Question> questions = [
     choicesAr: ['200', '120', '160', '240'],
     correct: 0,
     expEn: 'Kalan 2/5 = 80 ise kitap 80 · 5 / 2 = 200 sayfadır.',
-    expAr: 'Kalan 2/5 = 80 ise kitap 80 · 5 / 2 = 200 sayfadır.',
+    expAr: 'إذا كان الباقي 2/5 = 80 صفحة فالكتاب 80 · 5 ÷ 2 = 200 صفحة.',
   ),
   Question(
     id: 'qx20',
@@ -2880,7 +2880,7 @@ const List<Question> questions = [
     choicesAr: ['0,12', '1,2', '0,012', '0,7'],
     correct: 0,
     expEn: '3 · 4 = 12 ve iki ondalık basamak: 0,12.',
-    expAr: '3 · 4 = 12 ve iki ondalık basamak: 0,12.',
+    expAr: '3 · 4 = 12 مع خانتين عشريتين: 0.12.',
   ),
   Question(
     id: 'qx21',
@@ -2904,7 +2904,7 @@ const List<Question> questions = [
     choicesAr: ['150', '90', '120', '180'],
     correct: 0,
     expEn: '150 / 60 = 2,5 saat = 150 dakika.',
-    expAr: '150 / 60 = 2,5 saat = 150 dakika.',
+    expAr: '150 ÷ 60 = 2.5 ساعة = 150 دقيقة.',
   ),
   Question(
     id: 'qx23',
@@ -2915,7 +2915,7 @@ const List<Question> questions = [
     choicesAr: ['4', '3', '36', '6'],
     correct: 0,
     expEn: 'x = 3 · 12 / 9 = 4.',
-    expAr: 'x = 3 · 12 / 9 = 4.',
+    expAr: 'x = 3 · 12 ÷ 9 = 4.',
   ),
   Question(
     id: 'qx24',
@@ -2926,7 +2926,7 @@ const List<Question> questions = [
     choicesAr: ['8', '7', '9', '11'],
     correct: 0,
     expEn: '4x + 7 = 39 ise 4x = 32 ve x = 8.',
-    expAr: '4x + 7 = 39 ise 4x = 32 ve x = 8.',
+    expAr: 'بما أن 4x + 7 = 39 فإن 4x = 32 ومنه x = 8.',
   ),
   Question(
     id: 'q134',
@@ -2937,7 +2937,7 @@ const List<Question> questions = [
     choicesAr: ['53', '43', '41', '47'],
     correct: 1,
     expEn: '55 - 12 = 43.',
-    expAr: '55 - 12 = 43.',
+    expAr: '55 − 12 = 43.',
   ),
   Question(
     id: 'q140',
@@ -2948,7 +2948,7 @@ const List<Question> questions = [
     choicesAr: ['4', '16', '1', '0'],
     correct: 3,
     expEn: '64 = 4 x 16 + 0; kalan 0.',
-    expAr: '64 = 4 x 16 + 0; kalan 0.',
+    expAr: '64 = 4 × 16 + 0؛ الباقي 0.',
   ),
   Question(
     id: 'q142',
@@ -2959,7 +2959,7 @@ const List<Question> questions = [
     choicesAr: ['297', '286', '324', '336'],
     correct: 0,
     expEn: '27 x 11 = 297.',
-    expAr: '27 x 11 = 297.',
+    expAr: '27 × 11 = 297.',
   ),
   Question(
     id: 'q143',
@@ -2970,7 +2970,7 @@ const List<Question> questions = [
     choicesAr: ['48', '30', '36', '12'],
     correct: 2,
     expEn: '6² = 6 x 6 = 36.',
-    expAr: '6² = 6 x 6 = 36.',
+    expAr: '6² = 6 × 6 = 36.',
   ),
   Question(
     id: 'q145',
@@ -2981,7 +2981,7 @@ const List<Question> questions = [
     choicesAr: ['3', '7', '15', '6'],
     correct: 3,
     expEn: '18 ÷ 3 = 6 elma.',
-    expAr: '18 ÷ 3 = 6 elma.',
+    expAr: '18 ÷ 3 = 6 تفاحات.',
   ),
   Question(
     id: 'q146',
@@ -2992,7 +2992,7 @@ const List<Question> questions = [
     choicesAr: ['44', '15', '22', '121'],
     correct: 0,
     expEn: 'Çevre = 4 x 11 = 44 cm.',
-    expAr: 'Çevre = 4 x 11 = 44 cm.',
+    expAr: 'المحيط = 4 × 11 = 44 سم.',
   ),
   Question(
     id: 'q147',
@@ -3003,7 +3003,7 @@ const List<Question> questions = [
     choicesAr: ['12', '10', '16', '22'],
     correct: 0,
     expEn: '40 - 28 = 12.',
-    expAr: '40 - 28 = 12.',
+    expAr: '40 − 28 = 12.',
   ),
   Question(
     id: 'q148',
@@ -3014,7 +3014,7 @@ const List<Question> questions = [
     choicesAr: ['6', '4', '2', '5'],
     correct: 3,
     expEn: '23 = 9 x 2 + 5; kalan 5.',
-    expAr: '23 = 9 x 2 + 5; kalan 5.',
+    expAr: '23 = 9 × 2 + 5؛ الباقي 5.',
   ),
   Question(
     id: 'q149',
@@ -3025,7 +3025,7 @@ const List<Question> questions = [
     choicesAr: ['90', '120', '60', '140'],
     correct: 2,
     expEn: 'İç açılar toplamı 180°; 180-(40+80) = 60°.',
-    expAr: 'İç açılar toplamı 180°; 180-(40+80) = 60°.',
+    expAr: 'مجموع الزوايا الداخلية 180°؛ 180 − (40 + 80) = 60°.',
   ),
   Question(
     id: 'q150',
@@ -3047,7 +3047,7 @@ const List<Question> questions = [
     choicesAr: ['56', '196', '18', '28'],
     correct: 0,
     expEn: 'Çevre = 4 x 14 = 56 cm.',
-    expAr: 'Çevre = 4 x 14 = 56 cm.',
+    expAr: 'المحيط = 4 × 14 = 56 سم.',
   ),
   Question(
     id: 'q152',
@@ -3058,7 +3058,7 @@ const List<Question> questions = [
     choicesAr: ['26', '52', '169', '17'],
     correct: 1,
     expEn: 'Çevre = 4 x 13 = 52 cm.',
-    expAr: 'Çevre = 4 x 13 = 52 cm.',
+    expAr: 'المحيط = 4 × 13 = 52 سم.',
   ),
   Question(
     id: 'q153',
@@ -3069,7 +3069,7 @@ const List<Question> questions = [
     choicesAr: ['10', '25', '35', '20'],
     correct: 1,
     expEn: '5² = 5 x 5 = 25.',
-    expAr: '5² = 5 x 5 = 25.',
+    expAr: '5² = 5 × 5 = 25.',
   ),
   Question(
     id: 'q154',
@@ -3080,7 +3080,7 @@ const List<Question> questions = [
     choicesAr: ['40', '120', '60', '240'],
     correct: 1,
     expEn: '160 x 75/100 = 120.',
-    expAr: '160 x 75/100 = 120.',
+    expAr: '160 × 75/100 = 120.',
   ),
   Question(
     id: 'q155',
@@ -3091,7 +3091,7 @@ const List<Question> questions = [
     choicesAr: ['47', '41', '53', '43'],
     correct: 3,
     expEn: '73 - 30 = 43.',
-    expAr: '73 - 30 = 43.',
+    expAr: '73 − 30 = 43.',
   ),
   Question(
     id: 'q156',
@@ -3102,7 +3102,7 @@ const List<Question> questions = [
     choicesAr: ['55', '57', '61', '67'],
     correct: 1,
     expEn: '89 - 32 = 57.',
-    expAr: '89 - 32 = 57.',
+    expAr: '89 − 32 = 57.',
   ),
   Question(
     id: 'q157',
@@ -3113,7 +3113,7 @@ const List<Question> questions = [
     choicesAr: ['60', '39', '42', '56'],
     correct: 2,
     expEn: '14 x 3 = 42.',
-    expAr: '14 x 3 = 42.',
+    expAr: '14 × 3 = 42.',
   ),
   Question(
     id: 'q158',
@@ -3135,7 +3135,7 @@ const List<Question> questions = [
     choicesAr: ['242', '210', '220', '253'],
     correct: 2,
     expEn: '22 x 10 = 220.',
-    expAr: '22 x 10 = 220.',
+    expAr: '22 × 10 = 220.',
   ),
   Question(
     id: 'q160',
@@ -3146,7 +3146,7 @@ const List<Question> questions = [
     choicesAr: ['20', '11', '10', '9'],
     correct: 2,
     expEn: '10² = 100 olduğundan √100 = 10.',
-    expAr: '10² = 100 olduğundan √100 = 10.',
+    expAr: 'بما أن 10² = 100 فإن √100 = 10.',
   ),
   Question(
     id: 'q161',
@@ -3157,7 +3157,7 @@ const List<Question> questions = [
     choicesAr: ['6', '5', '7', '12'],
     correct: 0,
     expEn: '6² = 36 olduğundan √36 = 6.',
-    expAr: '6² = 36 olduğundan √36 = 6.',
+    expAr: 'بما أن 6² = 36 فإن √36 = 6.',
   ),
   Question(
     id: 'q162',
@@ -3179,7 +3179,7 @@ const List<Question> questions = [
     choicesAr: ['252', '261', '126', '37'],
     correct: 0,
     expEn: '28 x 9 = 252 öğrenci.',
-    expAr: '28 x 9 = 252 öğrenci.',
+    expAr: '28 × 9 = 252 طالباً.',
   ),
   Question(
     id: 'q165',
@@ -3201,7 +3201,7 @@ const List<Question> questions = [
     choicesAr: ['48', '24', '50', '26'],
     correct: 0,
     expEn: '24 x 2 = 48 öğrenci.',
-    expAr: '24 x 2 = 48 öğrenci.',
+    expAr: '24 × 2 = 48 طالباً.',
   ),
   Question(
     id: 'q167',
@@ -3223,7 +3223,7 @@ const List<Question> questions = [
     choicesAr: ['15', '90', '60', '30'],
     correct: 3,
     expEn: '120 x 25/100 = 30.',
-    expAr: '120 x 25/100 = 30.',
+    expAr: '120 × 25/100 = 30.',
   ),
   Question(
     id: 'q169',
@@ -3234,7 +3234,7 @@ const List<Question> questions = [
     choicesAr: ['52', '46', '40', '42'],
     correct: 3,
     expEn: '70 - 28 = 42.',
-    expAr: '70 - 28 = 42.',
+    expAr: '70 − 28 = 42.',
   ),
   Question(
     id: 'q170',
@@ -3245,7 +3245,7 @@ const List<Question> questions = [
     choicesAr: ['49', '42', '63', '14'],
     correct: 0,
     expEn: '7² = 7 x 7 = 49.',
-    expAr: '7² = 7 x 7 = 49.',
+    expAr: '7² = 7 × 7 = 49.',
   ),
   Question(
     id: 'q171',
@@ -3256,7 +3256,7 @@ const List<Question> questions = [
     choicesAr: ['24', '128', '136', '64'],
     correct: 1,
     expEn: '16 x 8 = 128 öğrenci.',
-    expAr: '16 x 8 = 128 öğrenci.',
+    expAr: '16 × 8 = 128 طالباً.',
   ),
   Question(
     id: 'q172',
@@ -3278,7 +3278,7 @@ const List<Question> questions = [
     choicesAr: ['24', '12', '36', '10'],
     correct: 0,
     expEn: 'Çevre = 4 x 6 = 24 cm.',
-    expAr: 'Çevre = 4 x 6 = 24 cm.',
+    expAr: 'المحيط = 4 × 6 = 24 سم.',
   ),
   Question(
     id: 'q174',
@@ -3289,7 +3289,7 @@ const List<Question> questions = [
     choicesAr: ['72', '18', '81', '99'],
     correct: 2,
     expEn: '9² = 9 x 9 = 81.',
-    expAr: '9² = 9 x 9 = 81.',
+    expAr: '9² = 9 × 9 = 81.',
   ),
   Question(
     id: 'q175',
@@ -3300,7 +3300,7 @@ const List<Question> questions = [
     choicesAr: ['90', '100', '80', '140'],
     correct: 2,
     expEn: 'İç açılar toplamı 180°; 180-(40+60) = 80°.',
-    expAr: 'İç açılar toplamı 180°; 180-(40+60) = 80°.',
+    expAr: 'مجموع الزوايا الداخلية 180°؛ 180 − (40 + 60) = 80°.',
   ),
   Question(
     id: 'q177',
@@ -3311,7 +3311,7 @@ const List<Question> questions = [
     choicesAr: ['32', '15', '16', '17'],
     correct: 2,
     expEn: '16² = 256 olduğundan √256 = 16.',
-    expAr: '16² = 256 olduğundan √256 = 16.',
+    expAr: 'بما أن 16² = 256 فإن √256 = 16.',
   ),
   Question(
     id: 'q178',
@@ -3322,7 +3322,7 @@ const List<Question> questions = [
     choicesAr: ['120', '100', '20', '90'],
     correct: 1,
     expEn: '10² = 10 x 10 = 100.',
-    expAr: '10² = 10 x 10 = 100.',
+    expAr: '10² = 10 × 10 = 100.',
   ),
   Question(
     id: 'q179',
@@ -3333,7 +3333,7 @@ const List<Question> questions = [
     choicesAr: ['80', '100', '90', '130'],
     correct: 1,
     expEn: 'İç açılar toplamı 180°; 180-(50+30) = 100°.',
-    expAr: 'İç açılar toplamı 180°; 180-(50+30) = 100°.',
+    expAr: 'مجموع الزوايا الداخلية 180°؛ 180 − (50 + 30) = 100°.',
   ),
   Question(
     id: 'q180',
@@ -3344,7 +3344,7 @@ const List<Question> questions = [
     choicesAr: ['130', '108', '120', '99'],
     correct: 1,
     expEn: '12 x 9 = 108.',
-    expAr: '12 x 9 = 108.',
+    expAr: '12 × 9 = 108.',
   ),
   Question(
     id: 'q181',
@@ -3355,7 +3355,7 @@ const List<Question> questions = [
     choicesAr: ['450', '125', '375', '750'],
     correct: 2,
     expEn: '500 x 75/100 = 375.',
-    expAr: '500 x 75/100 = 375.',
+    expAr: '500 × 75/100 = 375.',
   ),
   Question(
     id: 'q185',
@@ -3366,7 +3366,7 @@ const List<Question> questions = [
     choicesAr: ['152', '180', '189', '160'],
     correct: 3,
     expEn: '20 x 8 = 160.',
-    expAr: '20 x 8 = 160.',
+    expAr: '20 × 8 = 160.',
   ),
   Question(
     id: 'q186',
@@ -3377,7 +3377,7 @@ const List<Question> questions = [
     choicesAr: ['16', '64', '56', '80'],
     correct: 1,
     expEn: '8² = 8 x 8 = 64.',
-    expAr: '8² = 8 x 8 = 64.',
+    expAr: '8² = 8 × 8 = 64.',
   ),
   Question(
     id: 'q187',
@@ -3388,7 +3388,7 @@ const List<Question> questions = [
     choicesAr: ['6', '55', '7', '11'],
     correct: 0,
     expEn: '66 ÷ 11 = 6 elma.',
-    expAr: '66 ÷ 11 = 6 elma.',
+    expAr: '66 ÷ 11 = 6 تفاحات.',
   ),
   Question(
     id: 'q188',
@@ -3399,7 +3399,7 @@ const List<Question> questions = [
     choicesAr: ['48', '60', '54', '50'],
     correct: 3,
     expEn: '69 - 19 = 50.',
-    expAr: '69 - 19 = 50.',
+    expAr: '69 − 19 = 50.',
   ),
   Question(
     id: 'q190',
@@ -3410,7 +3410,7 @@ const List<Question> questions = [
     choicesAr: ['24', '48', '16', '144'],
     correct: 1,
     expEn: 'Çevre = 4 x 12 = 48 cm.',
-    expAr: 'Çevre = 4 x 12 = 48 cm.',
+    expAr: 'المحيط = 4 × 12 = 48 سم.',
   ),
   Question(
     id: 'q191',
@@ -3421,7 +3421,7 @@ const List<Question> questions = [
     choicesAr: ['70', '74', '68', '80'],
     correct: 0,
     expEn: '97 - 27 = 70.',
-    expAr: '97 - 27 = 70.',
+    expAr: '97 − 27 = 70.',
   ),
   Question(
     id: 'q192',
@@ -3443,7 +3443,7 @@ const List<Question> questions = [
     choicesAr: ['23', '25', '29', '35'],
     correct: 1,
     expEn: '62 - 37 = 25.',
-    expAr: '62 - 37 = 25.',
+    expAr: '62 − 37 = 25.',
   ),
   Question(
     id: 'q195',
@@ -3454,7 +3454,7 @@ const List<Question> questions = [
     choicesAr: ['180', '90', '189', '29'],
     correct: 0,
     expEn: '20 x 9 = 180 öğrenci.',
-    expAr: '20 x 9 = 180 öğrenci.',
+    expAr: '20 × 9 = 180 طالباً.',
   ),
   Question(
     id: 'q196',
@@ -3465,7 +3465,7 @@ const List<Question> questions = [
     choicesAr: ['24', '26', '30', '36'],
     correct: 1,
     expEn: '48 - 22 = 26.',
-    expAr: '48 - 22 = 26.',
+    expAr: '48 − 22 = 26.',
   ),
   Question(
     id: 'q197',
@@ -3476,7 +3476,7 @@ const List<Question> questions = [
     choicesAr: ['5', '6', '7', '25'],
     correct: 1,
     expEn: '30 ÷ 5 = 6 elma.',
-    expAr: '30 ÷ 5 = 6 elma.',
+    expAr: '30 ÷ 5 = 6 تفاحات.',
   ),
   Question(
     id: 'q198',
@@ -3487,7 +3487,7 @@ const List<Question> questions = [
     choicesAr: ['70', '48', '52', '65'],
     correct: 2,
     expEn: '13 x 4 = 52.',
-    expAr: '13 x 4 = 52.',
+    expAr: '13 × 4 = 52.',
   ),
   Question(
     id: 'q199',
@@ -3498,7 +3498,7 @@ const List<Question> questions = [
     choicesAr: ['5', '2', '6', '4'],
     correct: 0,
     expEn: '33 = 7 x 4 + 5; kalan 5.',
-    expAr: '33 = 7 x 4 + 5; kalan 5.',
+    expAr: '33 = 7 × 4 + 5؛ الباقي 5.',
   ),
   Question(
     id: 'q200',
@@ -3509,7 +3509,7 @@ const List<Question> questions = [
     choicesAr: ['81', '36', '13', '18'],
     correct: 1,
     expEn: 'Çevre = 4 x 9 = 36 cm.',
-    expAr: 'Çevre = 4 x 9 = 36 cm.',
+    expAr: 'المحيط = 4 × 9 = 36 سم.',
   ),
   Question(
     id: 'q201',
@@ -3531,7 +3531,7 @@ const List<Question> questions = [
     choicesAr: ['80', '57', '60', '84'],
     correct: 2,
     expEn: '20 x 3 = 60.',
-    expAr: '20 x 3 = 60.',
+    expAr: '20 × 3 = 60.',
   ),
   Question(
     id: 'q204',
@@ -3542,7 +3542,7 @@ const List<Question> questions = [
     choicesAr: ['48', '52', '58', '46'],
     correct: 0,
     expEn: '70 - 22 = 48.',
-    expAr: '70 - 22 = 48.',
+    expAr: '70 − 22 = 48.',
   ),
   Question(
     id: 'q205',
@@ -3564,7 +3564,7 @@ const List<Question> questions = [
     choicesAr: ['64', '32', '12', '16'],
     correct: 1,
     expEn: 'Çevre = 4 x 8 = 32 cm.',
-    expAr: 'Çevre = 4 x 8 = 32 cm.',
+    expAr: 'المحيط = 4 × 8 = 32 سم.',
   ),
   Question(
     id: 'q209',
@@ -3575,7 +3575,7 @@ const List<Question> questions = [
     choicesAr: ['5', '2', '7', '6'],
     correct: 0,
     expEn: '54 = 7 x 7 + 5; kalan 5.',
-    expAr: '54 = 7 x 7 + 5; kalan 5.',
+    expAr: '54 = 7 × 7 + 5؛ الباقي 5.',
   ),
   Question(
     id: 'q210',
@@ -3586,7 +3586,7 @@ const List<Question> questions = [
     choicesAr: ['66', '34', '32', '64'],
     correct: 3,
     expEn: '32 x 2 = 64 öğrenci.',
-    expAr: '32 x 2 = 64 öğrenci.',
+    expAr: '32 × 2 = 64 طالباً.',
   ),
   Question(
     id: 'q211',
@@ -3597,7 +3597,7 @@ const List<Question> questions = [
     choicesAr: ['50', '90', '130', '110'],
     correct: 0,
     expEn: 'İç açılar toplamı 180°; 180-(70+60) = 50°.',
-    expAr: 'İç açılar toplamı 180°; 180-(70+60) = 50°.',
+    expAr: 'مجموع الزوايا الداخلية 180°؛ 180 − (70 + 60) = 50°.',
   ),
   Question(
     id: 'q212',
@@ -3608,7 +3608,7 @@ const List<Question> questions = [
     choicesAr: ['42', '84', '19', '91'],
     correct: 1,
     expEn: '12 x 7 = 84 öğrenci.',
-    expAr: '12 x 7 = 84 öğrenci.',
+    expAr: '12 × 7 = 84 طالباً.',
   ),
   Question(
     id: 'q213',
@@ -3619,7 +3619,7 @@ const List<Question> questions = [
     choicesAr: ['35', '41', '47', '37'],
     correct: 3,
     expEn: '69 - 32 = 37.',
-    expAr: '69 - 32 = 37.',
+    expAr: '69 − 32 = 37.',
   ),
   Question(
     id: 'q214',
@@ -3630,7 +3630,7 @@ const List<Question> questions = [
     choicesAr: ['2', '4', '6', '3'],
     correct: 3,
     expEn: '3² = 9 olduğundan √9 = 3.',
-    expAr: '3² = 9 olduğundan √9 = 3.',
+    expAr: 'بما أن 3² = 9 فإن √9 = 3.',
   ),
   Question(
     id: 'q215',
@@ -3641,7 +3641,7 @@ const List<Question> questions = [
     choicesAr: ['32', '128', '64', '16'],
     correct: 0,
     expEn: '160 x 20/100 = 32.',
-    expAr: '160 x 20/100 = 32.',
+    expAr: '160 × 20/100 = 32.',
   ),
   Question(
     id: 'q216',
@@ -3652,7 +3652,7 @@ const List<Question> questions = [
     choicesAr: ['11', '24', '13', '12'],
     correct: 3,
     expEn: '12² = 144 olduğundan √144 = 12.',
-    expAr: '12² = 144 olduğundan √144 = 12.',
+    expAr: 'بما أن 12² = 144 فإن √144 = 12.',
   ),
   Question(
     id: 'q217',
@@ -3663,7 +3663,7 @@ const List<Question> questions = [
     choicesAr: ['5', '3', '10', '4'],
     correct: 1,
     expEn: '15 ÷ 5 = 3 elma.',
-    expAr: '15 ÷ 5 = 3 elma.',
+    expAr: '15 ÷ 5 = 3 تفاحات.',
   ),
   Question(
     id: 'q218',
@@ -3674,7 +3674,7 @@ const List<Question> questions = [
     choicesAr: ['126', '43', '259', '252'],
     correct: 3,
     expEn: '36 x 7 = 252 öğrenci.',
-    expAr: '36 x 7 = 252 öğrenci.',
+    expAr: '36 × 7 = 252 طالباً.',
   ),
   Question(
     id: 'q219',
@@ -3685,7 +3685,7 @@ const List<Question> questions = [
     choicesAr: ['24', '22', '34', '28'],
     correct: 0,
     expEn: '46 - 22 = 24.',
-    expAr: '46 - 22 = 24.',
+    expAr: '46 − 22 = 24.',
   ),
   Question(
     id: 'q220',
@@ -3696,7 +3696,7 @@ const List<Question> questions = [
     choicesAr: ['40', '20', '10', '180'],
     correct: 1,
     expEn: '200 x 10/100 = 20.',
-    expAr: '200 x 10/100 = 20.',
+    expAr: '200 × 10/100 = 20.',
   ),
   Question(
     id: 'q221',
@@ -3707,7 +3707,7 @@ const List<Question> questions = [
     choicesAr: ['80', '40', '120', '20'],
     correct: 1,
     expEn: '160 x 25/100 = 40.',
-    expAr: '160 x 25/100 = 40.',
+    expAr: '160 × 25/100 = 40.',
   ),
   Question(
     id: 'q223',
@@ -3729,7 +3729,7 @@ const List<Question> questions = [
     choicesAr: ['9', '7', '6', '12'],
     correct: 3,
     expEn: 'Çevre = 4 x 3 = 12 cm.',
-    expAr: 'Çevre = 4 x 3 = 12 cm.',
+    expAr: 'المحيط = 4 × 3 = 12 سم.',
   ),
   Question(
     id: 'q225',
@@ -3740,7 +3740,7 @@ const List<Question> questions = [
     choicesAr: ['8', '72', '16', '4'],
     correct: 0,
     expEn: '80 x 10/100 = 8.',
-    expAr: '80 x 10/100 = 8.',
+    expAr: '80 × 10/100 = 8.',
   ),
   Question(
     id: 'q226',
@@ -3751,7 +3751,7 @@ const List<Question> questions = [
     choicesAr: ['144', '132', '24', '168'],
     correct: 0,
     expEn: '12² = 12 x 12 = 144.',
-    expAr: '12² = 12 x 12 = 144.',
+    expAr: '12² = 12 × 12 = 144.',
   ),
   Question(
     id: 'q227',
@@ -3762,7 +3762,7 @@ const List<Question> questions = [
     choicesAr: ['90', '135', '55', '125'],
     correct: 2,
     expEn: 'İç açılar toplamı 180°; 180-(45+80) = 55°.',
-    expAr: 'İç açılar toplamı 180°; 180-(45+80) = 55°.',
+    expAr: 'مجموع الزوايا الداخلية 180°؛ 180 − (45 + 80) = 55°.',
   ),
   Question(
     id: 'q228',
@@ -3773,7 +3773,7 @@ const List<Question> questions = [
     choicesAr: ['72', '64', '32', '16'],
     correct: 1,
     expEn: '8 x 8 = 64 öğrenci.',
-    expAr: '8 x 8 = 64 öğrenci.',
+    expAr: '8 × 8 = 64 طالباً.',
   ),
   Question(
     id: 'q230',
@@ -3784,7 +3784,7 @@ const List<Question> questions = [
     choicesAr: ['16', '3', '1', '2'],
     correct: 1,
     expEn: '67 = 4 x 16 + 3; kalan 3.',
-    expAr: '67 = 4 x 16 + 3; kalan 3.',
+    expAr: '67 = 4 × 16 + 3؛ الباقي 3.',
   ),
   Question(
     id: 'q231',
@@ -3795,7 +3795,7 @@ const List<Question> questions = [
     choicesAr: ['14', '28', '15', '13'],
     correct: 0,
     expEn: '14² = 196 olduğundan √196 = 14.',
-    expAr: '14² = 196 olduğundan √196 = 14.',
+    expAr: 'بما أن 14² = 196 فإن √196 = 14.',
   ),
   Question(
     id: 'q232',
@@ -3817,7 +3817,7 @@ const List<Question> questions = [
     choicesAr: ['145', '90', '125', '35'],
     correct: 3,
     expEn: 'İç açılar toplamı 180°; 180-(55+90) = 35°.',
-    expAr: 'İç açılar toplamı 180°; 180-(55+90) = 35°.',
+    expAr: 'مجموع الزوايا الداخلية 180°؛ 180 − (55 + 90) = 35°.',
   ),
   Question(
     id: 'q234',
@@ -3828,7 +3828,7 @@ const List<Question> questions = [
     choicesAr: ['11', '10', '22', '12'],
     correct: 0,
     expEn: '11² = 121 olduğundan √121 = 11.',
-    expAr: '11² = 121 olduğundan √121 = 11.',
+    expAr: 'بما أن 11² = 121 فإن √121 = 11.',
   ),
   Question(
     id: 'q235',
@@ -3839,7 +3839,7 @@ const List<Question> questions = [
     choicesAr: ['5', '8', '4', '3'],
     correct: 2,
     expEn: '4² = 16 olduğundan √16 = 4.',
-    expAr: '4² = 16 olduğundan √16 = 4.',
+    expAr: 'بما أن 4² = 16 فإن √16 = 4.',
   ),
   Question(
     id: 'q236',
@@ -3850,7 +3850,7 @@ const List<Question> questions = [
     choicesAr: ['80', '90', '150', '100'],
     correct: 3,
     expEn: 'İç açılar toplamı 180°; 180-(30+50) = 100°.',
-    expAr: 'İç açılar toplamı 180°; 180-(30+50) = 100°.',
+    expAr: 'مجموع الزوايا الداخلية 180°؛ 180 − (30 + 50) = 100°.',
   ),
   Question(
     id: 'q238',
@@ -3861,7 +3861,7 @@ const List<Question> questions = [
     choicesAr: ['90', '110', '140', '70'],
     correct: 1,
     expEn: 'İç açılar toplamı 180°; 180-(40+30) = 110°.',
-    expAr: 'İç açılar toplamı 180°; 180-(40+30) = 110°.',
+    expAr: 'مجموع الزوايا الداخلية 180°؛ 180 − (40 + 30) = 110°.',
   ),
   Question(
     id: 'q239',
@@ -3872,7 +3872,7 @@ const List<Question> questions = [
     choicesAr: ['10', '8', '18', '9'],
     correct: 3,
     expEn: '9² = 81 olduğundan √81 = 9.',
-    expAr: '9² = 81 olduğundan √81 = 9.',
+    expAr: 'بما أن 9² = 81 فإن √81 = 9.',
   ),
   Question(
     id: 'q240',
@@ -3883,7 +3883,7 @@ const List<Question> questions = [
     choicesAr: ['126', '120', '60', '26'],
     correct: 1,
     expEn: '20 x 6 = 120 öğrenci.',
-    expAr: '20 x 6 = 120 öğrenci.',
+    expAr: '20 × 6 = 120 طالباً.',
   ),
   Question(
     id: 'q241',
@@ -3905,7 +3905,7 @@ const List<Question> questions = [
     choicesAr: ['50', '100', '200', '300'],
     correct: 1,
     expEn: '400 x 25/100 = 100.',
-    expAr: '400 x 25/100 = 100.',
+    expAr: '400 × 25/100 = 100.',
   ),
   Question(
     id: 'q243',
@@ -3916,7 +3916,7 @@ const List<Question> questions = [
     choicesAr: ['84', '120', '87', '116'],
     correct: 2,
     expEn: '29 x 3 = 87.',
-    expAr: '29 x 3 = 87.',
+    expAr: '29 × 3 = 87.',
   ),
   Question(
     id: 'q244',
@@ -3927,7 +3927,7 @@ const List<Question> questions = [
     choicesAr: ['21', '54', '117', '108'],
     correct: 3,
     expEn: '12 x 9 = 108 öğrenci.',
-    expAr: '12 x 9 = 108 öğrenci.',
+    expAr: '12 × 9 = 108 طالباً.',
   ),
   Question(
     id: 'q245',
@@ -3938,7 +3938,7 @@ const List<Question> questions = [
     choicesAr: ['4', '5', '9', '1'],
     correct: 1,
     expEn: '59 = 6 x 9 + 5; kalan 5.',
-    expAr: '59 = 6 x 9 + 5; kalan 5.',
+    expAr: '59 = 6 × 9 + 5؛ الباقي 5.',
   ),
   Question(
     id: 'q246',
@@ -3949,7 +3949,7 @@ const List<Question> questions = [
     choicesAr: ['65', '53', '55', '59'],
     correct: 2,
     expEn: '82 - 27 = 55.',
-    expAr: '82 - 27 = 55.',
+    expAr: '82 − 27 = 55.',
   ),
   Question(
     id: 'q247',
@@ -3982,7 +3982,7 @@ const List<Question> questions = [
     choicesAr: ['11', '23', '13', '17'],
     correct: 2,
     expEn: '47 - 34 = 13.',
-    expAr: '47 - 34 = 13.',
+    expAr: '47 − 34 = 13.',
   ),
   Question(
     id: 'q255',
@@ -3993,7 +3993,7 @@ const List<Question> questions = [
     choicesAr: ['300', '253', '264', '288'],
     correct: 2,
     expEn: '24 x 11 = 264.',
-    expAr: '24 x 11 = 264.',
+    expAr: '24 × 11 = 264.',
   ),
   Question(
     id: 'q257',
@@ -4004,7 +4004,7 @@ const List<Question> questions = [
     choicesAr: ['47', '41', '35', '37'],
     correct: 3,
     expEn: '51 - 14 = 37.',
-    expAr: '51 - 14 = 37.',
+    expAr: '51 − 14 = 37.',
   ),
   Question(
     id: 'q259',
@@ -4015,7 +4015,7 @@ const List<Question> questions = [
     choicesAr: ['120', '30', '60', '240'],
     correct: 2,
     expEn: '300 x 20/100 = 60.',
-    expAr: '300 x 20/100 = 60.',
+    expAr: '300 × 20/100 = 60.',
   ),
   Question(
     id: 'q261',
@@ -4037,7 +4037,7 @@ const List<Question> questions = [
     choicesAr: ['100', '80', '150', '90'],
     correct: 1,
     expEn: 'İç açılar toplamı 180°; 180-(30+70) = 80°.',
-    expAr: 'İç açılar toplamı 180°; 180-(30+70) = 80°.',
+    expAr: 'مجموع الزوايا الداخلية 180°؛ 180 − (30 + 70) = 80°.',
   ),
   Question(
     id: 'q263',
@@ -4048,7 +4048,7 @@ const List<Question> questions = [
     choicesAr: ['25', '100', '50', '450'],
     correct: 2,
     expEn: '500 x 10/100 = 50.',
-    expAr: '500 x 10/100 = 50.',
+    expAr: '500 × 10/100 = 50.',
   ),
   Question(
     id: 'q264',
@@ -4070,7 +4070,7 @@ const List<Question> questions = [
     choicesAr: ['70', '90', '150', '110'],
     correct: 0,
     expEn: 'İç açılar toplamı 180°; 180-(30+80) = 70°.',
-    expAr: 'İç açılar toplamı 180°; 180-(30+80) = 70°.',
+    expAr: 'مجموع الزوايا الداخلية 180°؛ 180 − (30 + 80) = 70°.',
   ),
   Question(
     id: 'q267',
@@ -4081,7 +4081,7 @@ const List<Question> questions = [
     choicesAr: ['180', '209', '220', '190'],
     correct: 3,
     expEn: '19 x 10 = 190.',
-    expAr: '19 x 10 = 190.',
+    expAr: '19 × 10 = 190.',
   ),
   Question(
     id: 'q269',
@@ -4092,7 +4092,7 @@ const List<Question> questions = [
     choicesAr: ['56', '44', '46', '50'],
     correct: 2,
     expEn: '75 - 29 = 46.',
-    expAr: '75 - 29 = 46.',
+    expAr: '75 − 29 = 46.',
   ),
   Question(
     id: 'q270',
@@ -4103,7 +4103,7 @@ const List<Question> questions = [
     choicesAr: ['10', '20', '60', '40'],
     correct: 1,
     expEn: '80 x 25/100 = 20.',
-    expAr: '80 x 25/100 = 20.',
+    expAr: '80 × 25/100 = 20.',
   ),
   Question(
     id: 'q271',
@@ -4114,7 +4114,7 @@ const List<Question> questions = [
     choicesAr: ['33', '35', '45', '39'],
     correct: 1,
     expEn: '64 - 29 = 35.',
-    expAr: '64 - 29 = 35.',
+    expAr: '64 − 29 = 35.',
   ),
   Question(
     id: 'q272',
@@ -4125,7 +4125,7 @@ const List<Question> questions = [
     choicesAr: ['24', '12', '48', '216'],
     correct: 0,
     expEn: '240 x 10/100 = 24.',
-    expAr: '240 x 10/100 = 24.',
+    expAr: '240 × 10/100 = 24.',
   ),
   Question(
     id: 'q273',
@@ -4136,7 +4136,7 @@ const List<Question> questions = [
     choicesAr: ['90', '100', '140', '40'],
     correct: 3,
     expEn: 'İç açılar toplamı 180°; 180-(80+60) = 40°.',
-    expAr: 'İç açılar toplamı 180°; 180-(80+60) = 40°.',
+    expAr: 'مجموع الزوايا الداخلية 180°؛ 180 − (80 + 60) = 40°.',
   ),
   Question(
     id: 'q274',
@@ -4147,7 +4147,7 @@ const List<Question> questions = [
     choicesAr: ['6', '7', '45', '9'],
     correct: 0,
     expEn: '54 ÷ 9 = 6 elma.',
-    expAr: '54 ÷ 9 = 6 elma.',
+    expAr: '54 ÷ 9 = 6 تفاحات.',
   ),
   Question(
     id: 'q275',
@@ -4158,7 +4158,7 @@ const List<Question> questions = [
     choicesAr: ['168', '198', '176', '207'],
     correct: 2,
     expEn: '22 x 8 = 176.',
-    expAr: '22 x 8 = 176.',
+    expAr: '22 × 8 = 176.',
   ),
   Question(
     id: 'q276',
@@ -4169,7 +4169,7 @@ const List<Question> questions = [
     choicesAr: ['26', '156', '195', '169'],
     correct: 3,
     expEn: '13² = 13 x 13 = 169.',
-    expAr: '13² = 13 x 13 = 169.',
+    expAr: '13² = 13 × 13 = 169.',
   ),
   Question(
     id: 'q277',
@@ -4180,7 +4180,7 @@ const List<Question> questions = [
     choicesAr: ['33', '216', '108', '225'],
     correct: 1,
     expEn: '24 x 9 = 216 öğrenci.',
-    expAr: '24 x 9 = 216 öğrenci.',
+    expAr: '24 × 9 = 216 طالباً.',
   ),
   Question(
     id: 'q279',
@@ -4191,7 +4191,7 @@ const List<Question> questions = [
     choicesAr: ['104', '96', '84', '77'],
     correct: 2,
     expEn: '12 x 7 = 84.',
-    expAr: '12 x 7 = 84.',
+    expAr: '12 × 7 = 84.',
   ),
   Question(
     id: 'q280',
@@ -4202,7 +4202,7 @@ const List<Question> questions = [
     choicesAr: ['3', '5', '10', '4'],
     correct: 0,
     expEn: '83 = 8 x 10 + 3; kalan 3.',
-    expAr: '83 = 8 x 10 + 3; kalan 3.',
+    expAr: '83 = 8 × 10 + 3؛ الباقي 3.',
   ),
   Question(
     id: 'q282',
@@ -4213,7 +4213,7 @@ const List<Question> questions = [
     choicesAr: ['2', '9', '7', '3'],
     correct: 0,
     expEn: '83 = 9 x 9 + 2; kalan 2.',
-    expAr: '83 = 9 x 9 + 2; kalan 2.',
+    expAr: '83 = 9 × 9 + 2؛ الباقي 2.',
   ),
   Question(
     id: 'q283',
@@ -4224,7 +4224,7 @@ const List<Question> questions = [
     choicesAr: ['24', '30', '26', '36'],
     correct: 2,
     expEn: '55 - 29 = 26.',
-    expAr: '55 - 29 = 26.',
+    expAr: '55 − 29 = 26.',
   ),
   Question(
     id: 'q284',
@@ -4235,7 +4235,7 @@ const List<Question> questions = [
     choicesAr: ['100', '30', '150', '90'],
     correct: 1,
     expEn: 'İç açılar toplamı 180°; 180-(80+70) = 30°.',
-    expAr: 'İç açılar toplamı 180°; 180-(80+70) = 30°.',
+    expAr: 'مجموع الزوايا الداخلية 180°؛ 180 − (80 + 70) = 30°.',
   ),
   Question(
     id: 'q285',
@@ -4246,7 +4246,7 @@ const List<Question> questions = [
     choicesAr: ['7', '2', '9', '6'],
     correct: 3,
     expEn: '78 = 8 x 9 + 6; kalan 6.',
-    expAr: '78 = 8 x 9 + 6; kalan 6.',
+    expAr: '78 = 8 × 9 + 6؛ الباقي 6.',
   ),
   Question(
     id: 'q286',
@@ -4257,7 +4257,7 @@ const List<Question> questions = [
     choicesAr: ['132', '105', '138', '110'],
     correct: 3,
     expEn: '22 x 5 = 110.',
-    expAr: '22 x 5 = 110.',
+    expAr: '22 × 5 = 110.',
   ),
   Question(
     id: 'q287',
@@ -4268,7 +4268,7 @@ const List<Question> questions = [
     choicesAr: ['84', '105', '80', '110'],
     correct: 0,
     expEn: '21 x 4 = 84.',
-    expAr: '21 x 4 = 84.',
+    expAr: '21 × 4 = 84.',
   ),
   Question(
     id: 'q289',
@@ -4279,7 +4279,7 @@ const List<Question> questions = [
     choicesAr: ['78', '84', '74', '72'],
     correct: 2,
     expEn: '87 - 13 = 74.',
-    expAr: '87 - 13 = 74.',
+    expAr: '87 − 13 = 74.',
   ),
   Question(
     id: 'q290',
@@ -4290,7 +4290,7 @@ const List<Question> questions = [
     choicesAr: ['12', '27', '11', '24'],
     correct: 3,
     expEn: '8 x 3 = 24 öğrenci.',
-    expAr: '8 x 3 = 24 öğrenci.',
+    expAr: '8 × 3 = 24 طالباً.',
   ),
   Question(
     id: 'q291',
@@ -4301,7 +4301,7 @@ const List<Question> questions = [
     choicesAr: ['130', '60', '120', '90'],
     correct: 1,
     expEn: 'İç açılar toplamı 180°; 180-(50+70) = 60°.',
-    expAr: 'İç açılar toplamı 180°; 180-(50+70) = 60°.',
+    expAr: 'مجموع الزوايا الداخلية 180°؛ 180 − (50 + 70) = 60°.',
   ),
   Question(
     id: 'q292',
@@ -4312,7 +4312,7 @@ const List<Question> questions = [
     choicesAr: ['144', '148', '40', '72'],
     correct: 0,
     expEn: '36 x 4 = 144 öğrenci.',
-    expAr: '36 x 4 = 144 öğrenci.',
+    expAr: '36 × 4 = 144 طالباً.',
   ),
   Question(
     id: 'q295',
@@ -4323,7 +4323,7 @@ const List<Question> questions = [
     choicesAr: ['12', '96', '48', '24'],
     correct: 3,
     expEn: '120 x 20/100 = 24.',
-    expAr: '120 x 20/100 = 24.',
+    expAr: '120 × 20/100 = 24.',
   ),
   Question(
     id: 'q296',
@@ -4334,7 +4334,7 @@ const List<Question> questions = [
     choicesAr: ['26', '12', '14', '13'],
     correct: 3,
     expEn: '13² = 169 olduğundan √169 = 13.',
-    expAr: '13² = 169 olduğundan √169 = 13.',
+    expAr: 'بما أن 13² = 169 فإن √169 = 13.',
   ),
   Question(
     id: 'q297',
@@ -4356,7 +4356,7 @@ const List<Question> questions = [
     choicesAr: ['5', '3', '4', '11'],
     correct: 1,
     expEn: '91 = 8 x 11 + 3; kalan 3.',
-    expAr: '91 = 8 x 11 + 3; kalan 3.',
+    expAr: '91 = 8 × 11 + 3؛ الباقي 3.',
   ),
   Question(
     id: 'q299',
@@ -4367,7 +4367,7 @@ const List<Question> questions = [
     choicesAr: ['45', '40', '13', '20'],
     correct: 1,
     expEn: '8 x 5 = 40 öğrenci.',
-    expAr: '8 x 5 = 40 öğrenci.',
+    expAr: '8 × 5 = 40 طالباً.',
   ),
   Question(
     id: 'q341',
@@ -4378,7 +4378,7 @@ const List<Question> questions = [
     choicesAr: ['2', '5', '1', '9'],
     correct: 2,
     expEn: '55 = 6 x 9 + 1; kalan 1.',
-    expAr: '55 = 6 x 9 + 1; kalan 1.',
+    expAr: '55 = 6 × 9 + 1؛ الباقي 1.',
   ),
   Question(
     id: 'q342',
@@ -4389,7 +4389,7 @@ const List<Question> questions = [
     choicesAr: ['162', '45', '324', '333'],
     correct: 2,
     expEn: '36 x 9 = 324 öğrenci.',
-    expAr: '36 x 9 = 324 öğrenci.',
+    expAr: '36 × 9 = 324 طالباً.',
   ),
   Question(
     id: 'q343',
@@ -4400,7 +4400,7 @@ const List<Question> questions = [
     choicesAr: ['7', '3', '14', '4'],
     correct: 1,
     expEn: '21 ÷ 7 = 3 elma.',
-    expAr: '21 ÷ 7 = 3 elma.',
+    expAr: '21 ÷ 7 = 3 تفاحات.',
   ),
   Question(
     id: 'q344',
@@ -4411,7 +4411,7 @@ const List<Question> questions = [
     choicesAr: ['120', '150', '90', '60'],
     correct: 0,
     expEn: 'İç açılar toplamı 180°; 180-(30+30) = 120°.',
-    expAr: 'İç açılar toplamı 180°; 180-(30+30) = 120°.',
+    expAr: 'مجموع الزوايا الداخلية 180°؛ 180 − (30 + 30) = 120°.',
   ),
   Question(
     id: 'q345',
@@ -4422,7 +4422,7 @@ const List<Question> questions = [
     choicesAr: ['42', '44', '48', '54'],
     correct: 1,
     expEn: '67 - 23 = 44.',
-    expAr: '67 - 23 = 44.',
+    expAr: '67 − 23 = 44.',
   ),
   Question(
     id: 'q349',
@@ -4433,7 +4433,7 @@ const List<Question> questions = [
     choicesAr: ['70', '58', '64', '60'],
     correct: 3,
     expEn: '83 - 23 = 60.',
-    expAr: '83 - 23 = 60.',
+    expAr: '83 − 23 = 60.',
   ),
   Question(
     id: 'q352',
@@ -4444,7 +4444,7 @@ const List<Question> questions = [
     choicesAr: ['29', '120', '60', '125'],
     correct: 1,
     expEn: '24 x 5 = 120 öğrenci.',
-    expAr: '24 x 5 = 120 öğrenci.',
+    expAr: '24 × 5 = 120 طالباً.',
   ),
   Question(
     id: 'q353',
@@ -4455,7 +4455,7 @@ const List<Question> questions = [
     choicesAr: ['91', '98', '112', '120'],
     correct: 1,
     expEn: '14 x 7 = 98.',
-    expAr: '14 x 7 = 98.',
+    expAr: '14 × 7 = 98.',
   ),
   Question(
     id: 'q354',
@@ -4477,7 +4477,7 @@ const List<Question> questions = [
     choicesAr: ['33', '30', '44', '48'],
     correct: 0,
     expEn: '11 x 3 = 33.',
-    expAr: '11 x 3 = 33.',
+    expAr: '11 × 3 = 33.',
   ),
   Question(
     id: 'q356',
@@ -4488,7 +4488,7 @@ const List<Question> questions = [
     choicesAr: ['3', '13', '2', '4'],
     correct: 2,
     expEn: '80 = 6 x 13 + 2; kalan 2.',
-    expAr: '80 = 6 x 13 + 2; kalan 2.',
+    expAr: '80 = 6 × 13 + 2؛ الباقي 2.',
   ),
   Question(
     id: 'q358',
@@ -4499,7 +4499,7 @@ const List<Question> questions = [
     choicesAr: ['4', '7', '0', '1'],
     correct: 2,
     expEn: '28 = 4 x 7 + 0; kalan 0.',
-    expAr: '28 = 4 x 7 + 0; kalan 0.',
+    expAr: '28 = 4 × 7 + 0؛ الباقي 0.',
   ),
   Question(
     id: 'q360',
@@ -4510,7 +4510,7 @@ const List<Question> questions = [
     choicesAr: ['6', '2', '8', '7'],
     correct: 3,
     expEn: '61 = 9 x 6 + 7; kalan 7.',
-    expAr: '61 = 9 x 6 + 7; kalan 7.',
+    expAr: '61 = 9 × 6 + 7؛ الباقي 7.',
   ),
   Question(
     id: 'q362',
@@ -4521,7 +4521,7 @@ const List<Question> questions = [
     choicesAr: ['79', '85', '75', '73'],
     correct: 2,
     expEn: '89 - 14 = 75.',
-    expAr: '89 - 14 = 75.',
+    expAr: '89 − 14 = 75.',
   ),
   Question(
     id: 'q364',
@@ -4532,7 +4532,7 @@ const List<Question> questions = [
     choicesAr: ['67', '73', '63', '61'],
     correct: 2,
     expEn: '90 - 27 = 63.',
-    expAr: '90 - 27 = 63.',
+    expAr: '90 − 27 = 63.',
   ),
   Question(
     id: 'q365',
@@ -4543,7 +4543,7 @@ const List<Question> questions = [
     choicesAr: ['7', '11', '2', '1'],
     correct: 3,
     expEn: '89 = 8 x 11 + 1; kalan 1.',
-    expAr: '89 = 8 x 11 + 1; kalan 1.',
+    expAr: '89 = 8 × 11 + 1؛ الباقي 1.',
   ),
   Question(
     id: 'q368',
@@ -4554,7 +4554,7 @@ const List<Question> questions = [
     choicesAr: ['14', '8', '6', '7'],
     correct: 3,
     expEn: '7² = 49 olduğundan √49 = 7.',
-    expAr: '7² = 49 olduğundan √49 = 7.',
+    expAr: 'بما أن 7² = 49 فإن √49 = 7.',
   ),
   Question(
     id: 'q369',
@@ -4565,7 +4565,7 @@ const List<Question> questions = [
     choicesAr: ['7', '1', '0', '9'],
     correct: 2,
     expEn: '63 = 9 x 7 + 0; kalan 0.',
-    expAr: '63 = 9 x 7 + 0; kalan 0.',
+    expAr: '63 = 9 × 7 + 0؛ الباقي 0.',
   ),
   Question(
     id: 'q373',
@@ -4587,7 +4587,7 @@ const List<Question> questions = [
     choicesAr: ['hiç bir', 'hıçbir', 'hiç bır', 'hiçbir'],
     correct: 3,
     expEn: '"Hiçbir" sözcüğü her zaman bitişik yazılır.',
-    expAr: '"Hiçbir" sözcüğü her zaman bitişik yazılır.',
+    expAr: 'كلمة "Hiçbir" تُكتب دائماً متصلة.',
   ),
   Question(
     id: 'q376',
@@ -4608,7 +4608,7 @@ const List<Question> questions = [
     ],
     correct: 0,
     expEn: 'Bağlaç olan "de" ayrı yazılır: "Sen de bizimle gel."',
-    expAr: 'Bağlaç olan "de" ayrı yazılır: "Sen de bizimle gel."',
+    expAr: '"de" حين تكون حرف عطف تُكتب منفصلة: "Sen de bizimle gel."',
   ),
   Question(
     id: 'q377',
@@ -4629,7 +4629,7 @@ const List<Question> questions = [
     ],
     correct: 0,
     expEn: '"Birkaç" sözcüğü bitişik yazılır, "gün" ise ayrı bir sözcüktür; doğru yazım "birkaç gün"dür. "Bir kaç gün" yanlış bölünmüştür, "birkaçgün" bitişik yazılmıştır, "birkac gün" ise ç yerine c yazıldığı için yanlıştır.',
-    expAr: '"Birkaç" sözcüğü bitişik yazılır, "gün" ise ayrı bir sözcüktür; doğru yazım "birkaç gün"dür. "Bir kaç gün" yanlış bölünmüştür, "birkaçgün" bitişik yazılmıştır, "birkac gün" ise ç yerine c yazıldığı için yanlıştır.',
+    expAr: 'كلمة "Birkaç" تُكتب متصلة، و"gün" كلمة مستقلة، فالصواب "birkaç gün". أما "Bir kaç gün" فقد فُصلت فيه الكلمة خطأً، و"birkaçgün" كُتبت متصلة، و"birkac gün" خطأ لأن فيها c بدل ç.',
   ),
   Question(
     id: 'q378',
@@ -4650,7 +4650,7 @@ const List<Question> questions = [
     ],
     correct: 3,
     expEn: 'Eş görevli sözcükler arasına virgül konur; "ve"den önce virgül kullanılmaz.',
-    expAr: 'Eş görevli sözcükler arasına virgül konur; "ve"den önce virgül kullanılmaz.',
+    expAr: 'تُوضع الفاصلة بين الكلمات ذات الوظيفة نفسها، ولا تُستخدم الفاصلة قبل "ve".',
   ),
   Question(
     id: 'q379',
@@ -4661,7 +4661,7 @@ const List<Question> questions = [
     choicesAr: ['kitapçı', 'okul', 'kalem', 'masa'],
     correct: 0,
     expEn: '"Kitap + çı -> kitapçı" örneğinde p ünsüzü ç\'ye benzer; buna ünsüz benzeşmesi denir.',
-    expAr: '"Kitap + çı -> kitapçı" örneğinde p ünsüzü ç\'ye benzer; buna ünsüz benzeşmesi denir.',
+    expAr: 'في مثال "Kitap + çı -> kitapçı" تحوّل الصامت p إلى ç تماثلاً معه، وهذا هو التماثل الصامت.',
   ),
   Question(
     id: 'q380',
@@ -4672,7 +4672,7 @@ const List<Question> questions = [
     choicesAr: ['Sır saklayan', 'Yavaş yemek yiyen biri', 'Çok fazla konuşan biri', 'Az gülen'],
     correct: 0,
     expEn: '"Ağzı sıkı" sır saklayan, ketum kişi anlamına gelir.',
-    expAr: '"Ağzı sıkı" sır saklayan, ketum kişi anlamına gelir.',
+    expAr: '"Ağzı sıkı" تعني الشخص الذي يحفظ السر ويكتمه.',
   ),
   Question(
     id: 'q381',
@@ -4693,7 +4693,7 @@ const List<Question> questions = [
     ],
     correct: 3,
     expEn: '"Hızlı" ve "çabuk" eş anlamlıdır; diğerleri karşıt anlamlıdır.',
-    expAr: '"Hızlı" ve "çabuk" eş anlamlıdır; diğerleri karşıt anlamlıdır.',
+    expAr: '"Hızlı" و"çabuk" مترادفتان، أما الباقي فمتضادات.',
   ),
   Question(
     id: 'q382',
@@ -4714,7 +4714,7 @@ const List<Question> questions = [
     ],
     correct: 0,
     expEn: 'Soru eki "mi" her zaman ayrı yazılır ve kendinden önceki sözcüğe ünlü uyumuyla bağlanır.',
-    expAr: 'Soru eki "mi" her zaman ayrı yazılır ve kendinden önceki sözcüğe ünlü uyumuyla bağlanır.',
+    expAr: 'أداة الاستفهام "mi" تُكتب دائماً منفصلة، وتتبع الكلمة التي قبلها في تناغم الحركات.',
   ),
   Question(
     id: 'q383',
@@ -4725,7 +4725,7 @@ const List<Question> questions = [
     choicesAr: ['1922', '1938', '1920', '1923'],
     correct: 3,
     expEn: 'Cumhuriyet 29 Ekim 1923\'te ilan edilmiştir.',
-    expAr: 'Cumhuriyet 29 Ekim 1923\'te ilan edilmiştir.',
+    expAr: 'أُعلنت الجمهورية التركية في 29 أكتوبر 1923.',
   ),
   Question(
     id: 'q384',
@@ -4736,7 +4736,7 @@ const List<Question> questions = [
     choicesAr: ['1920', '1918', '1919', '1923'],
     correct: 0,
     expEn: 'TBMM 23 Nisan 1920\'de Ankara\'da açılmıştır.',
-    expAr: 'TBMM 23 Nisan 1920\'de Ankara\'da açılmıştır.',
+    expAr: 'افتُتح المجلس الوطني الكبير في أنقرة في 23 أبريل 1920.',
   ),
   Question(
     id: 'q385',
@@ -4747,7 +4747,7 @@ const List<Question> questions = [
     choicesAr: ['1071', '1299', '1453', '1517'],
     correct: 2,
     expEn: 'İstanbul, 1453\'te Fatih Sultan Mehmet tarafından fethedilmiştir.',
-    expAr: 'İstanbul, 1453\'te Fatih Sultan Mehmet tarafından fethedilmiştir.',
+    expAr: 'فُتحت إسطنبول على يد الفاتح السلطان محمد في 1453.',
   ),
   Question(
     id: 'q386',
@@ -4760,7 +4760,7 @@ const List<Question> questions = [
     expEn:
         'Malazgirt Savaşı 1071\'de Alparslan ile Bizans arasında yapılmıştır.',
     expAr:
-        'Malazgirt Savaşı 1071\'de Alparslan ile Bizans arasında yapılmıştır.',
+        'جرت معركة ملاذكرد في 1071 بين ألب أرسلان والبيزنطيين.',
   ),
   Question(
     id: 'q387',
@@ -4771,7 +4771,7 @@ const List<Question> questions = [
     choicesAr: ['1071', '1302', '1453', '1299'],
     correct: 3,
     expEn: 'Osmanlı Devleti 1299\'da Osman Bey tarafından kurulmuştur.',
-    expAr: 'Osmanlı Devleti 1299\'da Osman Bey tarafından kurulmuştur.',
+    expAr: 'أسّس عثمان بك الدولة العثمانية في 1299.',
   ),
   Question(
     id: 'q388',
@@ -4794,7 +4794,7 @@ const List<Question> questions = [
     ],
     correct: 3,
     expEn: 'Anadolu\'ya Türk akınları Büyük Selçuklu döneminde hız kazanmış, 1071 Malazgirt ile Anadolu\'nun kapıları açılmıştır.',
-    expAr: 'Anadolu\'ya Türk akınları Büyük Selçuklu döneminde hız kazanmış, 1071 Malazgirt ile Anadolu\'nun kapıları açılmıştır.',
+    expAr: 'تسارعت الغزوات التركية إلى الأناضول في عهد الدولة السلجوقية الكبرى، وبمعركة ملاذكرد 1071 فُتحت أبواب الأناضول.',
   ),
   Question(
     id: 'q389',
@@ -4815,7 +4815,7 @@ const List<Question> questions = [
     ],
     correct: 2,
     expEn: '19 Mayıs 1919\'da Mustafa Kemal\'in Samsun\'a çıkması Kurtuluş Savaşı\'nın başlangıcı kabul edilir.',
-    expAr: '19 Mayıs 1919\'da Mustafa Kemal\'in Samsun\'a çıkması Kurtuluş Savaşı\'nın başlangıcı kabul edilir.',
+    expAr: 'يُعد نزول مصطفى كمال في سامسون في 19 مايو 1919 بداية حرب الاستقلال.',
   ),
   Question(
     id: 'q390',
@@ -4826,7 +4826,7 @@ const List<Question> questions = [
     choicesAr: ['1923', '1925', '1922', '1920'],
     correct: 0,
     expEn: 'Lozan Antlaşması 24 Temmuz 1923\'te imzalanmıştır.',
-    expAr: 'Lozan Antlaşması 24 Temmuz 1923\'te imzalanmıştır.',
+    expAr: 'وُقّعت معاهدة لوزان في 24 يوليو 1923.',
   ),
   Question(
     id: 'q391',
@@ -4837,7 +4837,7 @@ const List<Question> questions = [
     choicesAr: ['4', '6', '5', '7'],
     correct: 2,
     expEn: '2017 değişikliğiyle milletvekili seçimleri 5 yılda bir yapılır.',
-    expAr: '2017 değişikliğiyle milletvekili seçimleri 5 yılda bir yapılır.',
+    expAr: 'بعد تعديل 2017 تُجرى انتخابات النواب كل خمس سنوات.',
   ),
   Question(
     id: 'q392',
@@ -4870,7 +4870,7 @@ const List<Question> questions = [
     choicesAr: ['İzmir', 'Bursa', 'Ankara', 'İstanbul'],
     correct: 2,
     expEn: 'Başkent 1923\'ten beri Ankara\'dır.',
-    expAr: 'Başkent 1923\'ten beri Ankara\'dır.',
+    expAr: 'العاصمة أنقرة منذ 1923.',
   ),
   Question(
     id: 'q394',
@@ -4891,7 +4891,7 @@ const List<Question> questions = [
     ],
     correct: 3,
     expEn: 'Anayasa Mahkemesi, yasaların Anayasa\'ya uygunluğunu denetler.',
-    expAr: 'Anayasa Mahkemesi, yasaların Anayasa\'ya uygunluğunu denetler.',
+    expAr: 'تراقب المحكمة الدستورية مطابقة القوانين للدستور.',
   ),
   Question(
     id: 'q395',
@@ -4902,7 +4902,7 @@ const List<Question> questions = [
     choicesAr: ['21', '18', '20', '16'],
     correct: 1,
     expEn: 'Türkiye\'de 18 yaşını dolduran herkes seçme hakkına sahiptir.',
-    expAr: 'Türkiye\'de 18 yaşını dolduran herkes seçme hakkına sahiptir.',
+    expAr: 'في تركيا لكل من أتم الثامنة عشرة حق الانتخاب.',
   ),
   Question(
     id: 'q396',
@@ -4935,7 +4935,7 @@ const List<Question> questions = [
     choicesAr: ['Sakarya', 'Dicle', 'Fırat', 'Kızılırmak'],
     correct: 3,
     expEn: 'Kızılırmak, yaklaşık 1355 km ile Türkiye\'nin sınırları içindeki en uzun nehridir.',
-    expAr: 'Kızılırmak, yaklaşık 1355 km ile Türkiye\'nin sınırları içindeki en uzun nehridir.',
+    expAr: 'قيزيل إرماق، بنحو 1355 كم، هو أطول نهر داخل حدود تركيا.',
   ),
   Question(
     id: 'q400',
@@ -4946,7 +4946,7 @@ const List<Question> questions = [
     choicesAr: ['5', '6', '7', '8'],
     correct: 2,
     expEn: 'Türkiye 7 coğrafi bölgeye ayrılır.',
-    expAr: 'Türkiye 7 coğrafi bölgeye ayrılır.',
+    expAr: 'تنقسم تركيا إلى 7 مناطق جغرافية.',
   ),
   Question(
     id: 'q401',
@@ -12690,7 +12690,7 @@ const List<Question> questions = [
     choicesAr: ['1/2', '2', '3/4', '1/4'],
     correct: 0,
     expEn: '(3-1)/4 = 2/4 = 1/2.',
-    expAr: '(3-1)/4 = 2/4 = 1/2.',
+    expAr: '(3 − 1)/4 = 2/4 = 1/2.',
   ),
   Question(
     id: 'q868',
@@ -12701,7 +12701,7 @@ const List<Question> questions = [
     choicesAr: ['5/7', '2/4', '1/2', '6/12'],
     correct: 2,
     expEn: '(2×3)/(3×4) = 6/12 = 1/2.',
-    expAr: '(2×3)/(3×4) = 6/12 = 1/2.',
+    expAr: '(2 × 3)/(3 × 4) = 6/12 = 1/2.',
   ),
   Question(
     id: 'q869',
