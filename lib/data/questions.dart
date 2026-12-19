@@ -348,7 +348,7 @@ const List<Question> questions = [
     choicesAr: ['72', '180', '144', '216'],
     correct: 1,
     expEn: 'Sayı x ise 0,20·x = 36 ve x = 180 olur.',
-    expAr: 'Sayı x ise 0,20·x = 36 ve x = 180 olur.',
+    expAr: 'إذا كان العدد x فإن 0.20·x = 36 ومنه x = 180.',
   ),
   Question(
     id: 'q18',
@@ -359,7 +359,7 @@ const List<Question> questions = [
     choicesAr: ['4', '15', '5', '25'],
     correct: 2,
     expEn: '3x = 15 ve x = 5 bulunur.',
-    expAr: '3x = 15 ve x = 5 bulunur.',
+    expAr: '3x = 15 ومنه x = 5.',
   ),
   Question(
     id: 'q19',
@@ -370,7 +370,7 @@ const List<Question> questions = [
     choicesAr: ['9', '5', '11', '7 (aranan sayı)'],
     correct: 3,
     expEn: '3x + 4 = 25 olduğundan 3x = 21 ve x = 7 olur.',
-    expAr: '3x + 4 = 25 olduğundan 3x = 21 ve x = 7 olur.',
+    expAr: 'بما أن 3x + 4 = 25 فإن 3x = 21 ومنه x = 7.',
   ),
   Question(
     id: 'q20',
@@ -383,7 +383,7 @@ const List<Question> questions = [
     choicesAr: ['60', '45', '30', '75'],
     correct: 0,
     expEn: 'Toplam = ortalama · terim sayısı = 15 · 4 = 60.',
-    expAr: 'Toplam = ortalama · terim sayısı = 15 · 4 = 60.',
+    expAr: 'المجموع = المتوسط · عدد الحدود = 15 · 4 = 60.',
   ),
   Question(
     id: 'q21',
@@ -394,7 +394,7 @@ const List<Question> questions = [
     choicesAr: ['9', '4', '3', '8'],
     correct: 1,
     expEn: 'Günlük iş: 1/6 + 1/12 = 3/12 = 1/4. İş 4 günde biter.',
-    expAr: 'Günlük iş: 1/6 + 1/12 = 3/12 = 1/4. İş 4 günde biter.',
+    expAr: 'العمل في اليوم: 1/6 + 1/12 = 3/12 = 1/4؛ فينتهي العمل في 4 أيام.',
   ),
   Question(
     id: 'q22',
@@ -405,7 +405,7 @@ const List<Question> questions = [
     choicesAr: ['20', '25', '30', '35'],
     correct: 2,
     expEn: 'Toplam 5 parçadır, bir parça 10 yaşa denk gelir. Büyük kardeş 3 · 10 = 30 yaşındadır.',
-    expAr: 'Toplam 5 parçadır, bir parça 10 yaşa denk gelir. Büyük kardeş 3 · 10 = 30 yaşındadır.',
+    expAr: 'المجموع 5 أجزاء، فالجزء الواحد 10 سنوات، وعمر الأخ الأكبر 3 · 10 = 30 سنة.',
   ),
   Question(
     id: 'q23',
@@ -416,7 +416,7 @@ const List<Question> questions = [
     choicesAr: ['6', '72', '24', '12'],
     correct: 3,
     expEn: '24 = 2³·3 ve 36 = 2²·3². Ortak çarpanların en küçük üsleri: 2²·3 = 12.',
-    expAr: '24 = 2³·3 ve 36 = 2²·3². Ortak çarpanların en küçük üsleri: 2²·3 = 12.',
+    expAr: '24 = 2³·3 و36 = 2²·3²؛ نأخذ أصغر أس لكل عامل مشترك: 2²·3 = 12.',
   ),
   Question(
     id: 'q24',
@@ -427,7 +427,7 @@ const List<Question> questions = [
     choicesAr: ['24', '12', '48', '14'],
     correct: 0,
     expEn: '6 = 2·3 ve 8 = 2³. EKOK = 2³·3 = 24.',
-    expAr: '6 = 2·3 ve 8 = 2³. EKOK = 2³·3 = 24.',
+    expAr: '6 = 2·3 و8 = 2³؛ المضاعف المشترك الأصغر = 2³·3 = 24.',
   ),
   Question(
     id: 'q25',
@@ -440,7 +440,7 @@ const List<Question> questions = [
     choicesAr: ['40', '26', '13', '18'],
     correct: 1,
     expEn: 'Çevre = 2·(8 + 5) = 26 cm.',
-    expAr: 'Çevre = 2·(8 + 5) = 26 cm.',
+    expAr: 'المحيط = 2·(8 + 5) = 26 سم.',
   ),
   Question(
     id: 'q26',
@@ -451,7 +451,7 @@ const List<Question> questions = [
     choicesAr: ['80', '60', '70 (üçüncü açı)', '110'],
     correct: 2,
     expEn: 'İç açıların toplamı 180°. 180 − 110 = 70°.',
-    expAr: 'İç açıların toplamı 180°. 180 − 110 = 70°.',
+    expAr: 'مجموع الزوايا الداخلية 180°؛ 180 − 110 = 70°.',
   ),
   Question(
     id: 'q27',
@@ -462,7 +462,7 @@ const List<Question> questions = [
     choicesAr: ['200', '2400', '420', '400 (toplam faiz)'],
     correct: 3,
     expEn: 'Faiz = 2000 · 0,10 · 2 = 400 TL.',
-    expAr: 'Faiz = 2000 · 0,10 · 2 = 400 TL.',
+    expAr: 'الفائدة = 2000 · 0.10 · 2 = 400 ليرة.',
   ),
   Question(
     id: 'q28',
@@ -473,7 +473,7 @@ const List<Question> questions = [
     choicesAr: ['150', '120', '130', '180'],
     correct: 0,
     expEn: 'Yol = hız · zaman = 60 · 2,5 = 150 km.',
-    expAr: 'Yol = hız · zaman = 60 · 2,5 = 150 km.',
+    expAr: 'المسافة = السرعة · الزمن = 60 · 2.5 = 150 كم.',
   ),
   Question(
     id: 'q29',
@@ -484,7 +484,7 @@ const List<Question> questions = [
     choicesAr: ['16', '32', '64', '10'],
     correct: 1,
     expEn: 'Tabanlar aynı olduğundan üsler toplanır: 2⁵ = 32.',
-    expAr: 'Tabanlar aynı olduğundan üsler toplanır: 2⁵ = 32.',
+    expAr: 'الأساسات متساوية فتُجمع الأسس: 2⁵ = 32.',
   ),
   Question(
     id: 'q30',
@@ -495,7 +495,7 @@ const List<Question> questions = [
     choicesAr: ['4', '−4', '10 (mutlak değerler toplamı)', '−10'],
     correct: 2,
     expEn: 'Mutlak değer her zaman pozitiftir: 7 + 3 = 10.',
-    expAr: 'Mutlak değer her zaman pozitiftir: 7 + 3 = 10.',
+    expAr: 'القيمة المطلقة موجبة دائماً: 7 + 3 = 10.',
   ),
   Question(
     id: 'q31',
@@ -506,7 +506,7 @@ const List<Question> questions = [
     choicesAr: ['2/5', '1/3', '3/2', '3/5'],
     correct: 3,
     expEn: 'Olasılık = istenen durum / tüm durum = 3/5.',
-    expAr: 'Olasılık = istenen durum / tüm durum = 3/5.',
+    expAr: 'الاحتمال = الحالات المطلوبة ÷ جميع الحالات = 3/5.',
   ),
   Question(
     id: 'q32',
@@ -517,7 +517,7 @@ const List<Question> questions = [
     choicesAr: ['150', '175', '125', '50'],
     correct: 0,
     expEn: 'İndirim 200 · 0,25 = 50 TL. Yeni fiyat 200 − 50 = 150 TL.',
-    expAr: 'İndirim 200 · 0,25 = 50 TL. Yeni fiyat 200 − 50 = 150 TL.',
+    expAr: 'الخصم 200 · 0.25 = 50 ليرة، فالسعر الجديد 200 − 50 = 150 ليرة.',
   ),
   Question(
     id: 'q33',
@@ -528,7 +528,7 @@ const List<Question> questions = [
     choicesAr: ['21', '29', '27', '33'],
     correct: 1,
     expEn: '29 yalnızca 1 ve kendisine bölünür. 21, 27 ve 33 sayıları 3\'e bölünür.',
-    expAr: '29 yalnızca 1 ve kendisine bölünür. 21, 27 ve 33 sayıları 3\'e bölünür.',
+    expAr: '29 لا تُقسم إلا على 1 وعلى نفسها، أما 21 و27 و33 فتُقسم على 3.',
   ),
   Question(
     id: 'q34',
@@ -539,7 +539,7 @@ const List<Question> questions = [
     choicesAr: ['4/12', '1', '7/8 (sekizde yedi)', '5/8'],
     correct: 2,
     expEn: '3/4 = 6/8 olduğundan 6/8 + 1/8 = 7/8.',
-    expAr: '3/4 = 6/8 olduğundan 6/8 + 1/8 = 7/8.',
+    expAr: 'بما أن 3/4 = 6/8 فإن 6/8 + 1/8 = 7/8.',
   ),
   Question(
     id: 'q35',
@@ -1275,7 +1275,7 @@ const List<Question> questions = [
     choicesAr: ['3', '14', '17', '15'],
     correct: 1,
     expEn: 'Denklemler toplanırsa 2x = 28; x = 14.',
-    expAr: 'Denklemler toplanırsa 2x = 28; x = 14.',
+    expAr: 'بجمع المعادلتين: 2x = 28 ومنه x = 14.',
   ),
   Question(
     id: 'q85',
@@ -1286,7 +1286,7 @@ const List<Question> questions = [
     choicesAr: ['42', '84', '48', '54'],
     correct: 2,
     expEn: 'Toplam 15 paydır; bir pay 6 olduğundan büyük sayı 8 × 6 = 48.',
-    expAr: 'Toplam 15 paydır; bir pay 6 olduğundan büyük sayı 8 × 6 = 48.',
+    expAr: 'المجموع 15 جزءاً، والجزء الواحد 6، فالعدد الأكبر 8 × 6 = 48.',
   ),
   Question(
     id: 'q86',
@@ -1330,7 +1330,7 @@ const List<Question> questions = [
     choicesAr: ['19', '39', '35', '20'],
     correct: 2,
     expEn: 'Yeni toplam 5 × 19 = 95, eski toplam 60; fark 35.',
-    expAr: 'Yeni toplam 5 × 19 = 95, eski toplam 60; fark 35.',
+    expAr: 'المجموع الجديد 5 × 19 = 95 والمجموع القديم 60، فالفرق 35.',
   ),
   Question(
     id: 'q90',
@@ -1341,7 +1341,7 @@ const List<Question> questions = [
     choicesAr: ['3', '11', '9', '8 (x\'in değeri)'],
     correct: 3,
     expEn: 'Denklemler toplanırsa 2x = 16; x = 8.',
-    expAr: 'Denklemler toplanırsa 2x = 16; x = 8.',
+    expAr: 'بجمع المعادلتين: 2x = 16 ومنه x = 8.',
   ),
   Question(
     id: 'q91',
