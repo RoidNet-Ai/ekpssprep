@@ -1,3 +1,5 @@
+import 'ad_config.dart';
+
 /// Unified app configuration. All app-specific metadata and external links
 /// live here; nothing is hardcoded elsewhere (RoidNet standards).
 class AppConfig {
@@ -15,7 +17,7 @@ class AppConfig {
   static const String feedbackCollection = 'feedback';
   static const String configCollection = 'config';
   static const String appControlDoc = 'app_control';
-  static const bool adsEnabled = true; // AdMob: banner + interstitial, UMP
+  static bool get adsEnabled => AdConfig.isConfigured;
   static const bool iapEnabled = true; // RevenueCat; inert without an SDK key
 
   static String get privacyPolicyUrl =>

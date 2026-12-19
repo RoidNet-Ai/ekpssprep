@@ -2,7 +2,6 @@ import 'dart:async';
 
 import 'dart:io' show Platform;
 
-import 'package:app_tracking_transparency/app_tracking_transparency.dart';
 import 'package:flutter/foundation.dart';
 import 'package:google_mobile_ads/google_mobile_ads.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -18,7 +17,7 @@ class AdService {
   AdService._();
 
   static bool _initialized = false;
-  static bool _trackingDenied = false;
+  static bool _trackingDenied = true;
   static bool _canRequest = false;
   static Future<void>? _initFuture;
   static InterstitialAd? _interstitial;
@@ -191,24 +190,12 @@ class AdService {
   /// user denies, ads are requested as non-personalized.
   static Future<void> _askTracking() async {
     if (kIsWeb || !Platform.isIOS) return;
-    try {
-      var s = await AppTrackingTransparency.trackingAuthorizationStatus;
-      if (s == TrackingStatus.notDetermined) {
-        // The system ignores the prompt if the app is not active yet.
-        await Future<void>.delayed(const Duration(milliseconds: 1200));
-        s = await AppTrackingTransparency.requestTrackingAuthorization();
-      }
-      _trackingDenied =
-          s == TrackingStatus.denied || s == TrackingStatus.restricted;
-    } catch (e) {
-      debugPrint('ATT: $e');
-      _trackingDenied = true;
-    }
+
   }
 
   /// Ad request used by every format: non-personalized when tracking is denied.
   static AdRequest get adRequest =>
-      AdRequest(nonPersonalizedAds: _trackingDenied);
+      AdRequest(nonPersonalizedAds: true);
 
   /// Settings link so users can change their privacy choices.
   static Future<bool> privacyOptionsRequired() async {

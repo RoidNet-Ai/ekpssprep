@@ -68,12 +68,12 @@ android {
 
     buildTypes {
         debug {
-            manifestPlaceholders["admobApplicationId"] = "ca-app-pub-3940256099942544~3347511713"
+            manifestPlaceholders["admobApplicationId"] = ""
         }
         // Profile (AOT, debug signing) is used for emulator evidence
         // recordings; without the placeholder the manifest merger fails.
         getByName("profile") {
-            manifestPlaceholders["admobApplicationId"] = "ca-app-pub-3940256099942544~3347511713"
+            manifestPlaceholders["admobApplicationId"] = ""
         }
         release {
             manifestPlaceholders["admobApplicationId"] = releaseAdmobAppId ?: ""
