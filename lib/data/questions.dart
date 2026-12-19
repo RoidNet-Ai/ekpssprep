@@ -560,7 +560,7 @@ const List<Question> questions = [
     ],
     correct: 3,
     expEn: 'Atatürk 19 Mayıs 1919\'da Samsun\'a çıktı. Bu tarih Kurtuluş Savaşı\'nın başlangıcı sayılır.',
-    expAr: 'Atatürk 19 Mayıs 1919\'da Samsun\'a çıktı. Bu tarih Kurtuluş Savaşı\'nın başlangıcı sayılır.',
+    expAr: 'نزل أتاتورك في سامسون في 19 مايو 1919، ويُعد هذا التاريخ بداية حرب الاستقلال.',
   ),
   Question(
     id: 'q36',
@@ -581,7 +581,7 @@ const List<Question> questions = [
     ],
     correct: 0,
     expEn: 'Bu ifade 22 Haziran 1919 tarihli Amasya Genelgesi\'nde yer alır.',
-    expAr: 'Bu ifade 22 Haziran 1919 tarihli Amasya Genelgesi\'nde yer alır.',
+    expAr: 'ترد هذه العبارة في تعميم أماسيا المؤرخ 22 يونيو 1919.',
   ),
   Question(
     id: 'q37',
@@ -602,7 +602,7 @@ const List<Question> questions = [
     ],
     correct: 1,
     expEn: 'Sivas Kongresi 4 Eylül 1919\'da toplandı. Erzurum Kongresi Temmuz 1919\'da yapıldı.',
-    expAr: 'Sivas Kongresi 4 Eylül 1919\'da toplandı. Erzurum Kongresi Temmuz 1919\'da yapıldı.',
+    expAr: 'انعقد مؤتمر سيواس في 4 سبتمبر 1919، أما مؤتمر أرضروم فقد عُقد في يوليو 1919.',
   ),
   Question(
     id: 'q38',
@@ -623,7 +623,7 @@ const List<Question> questions = [
     ],
     correct: 2,
     expEn: 'TBMM 23 Nisan 1920\'de Ankara\'da açıldı.',
-    expAr: 'TBMM 23 Nisan 1920\'de Ankara\'da açıldı.',
+    expAr: 'افتُتح المجلس الوطني الكبير التركي في أنقرة في 23 أبريل 1920.',
   ),
   Question(
     id: 'q39',
@@ -644,7 +644,7 @@ const List<Question> questions = [
     ],
     correct: 3,
     expEn: 'Bu söz, 1921\'de yapılan Sakarya Meydan Muharebesi öncesinde söylenmiştir.',
-    expAr: 'Bu söz, 1921\'de yapılan Sakarya Meydan Muharebesi öncesinde söylenmiştir.',
+    expAr: 'قيلت هذه العبارة قبل معركة ساكاريا الميدانية التي جرت عام 1921.',
   ),
   Question(
     id: 'q40',
@@ -665,7 +665,7 @@ const List<Question> questions = [
     ],
     correct: 0,
     expEn: 'Büyük Taarruz 26 Ağustos 1922\'de başladı. 30 Ağustos Başkomutanlık Meydan Muharebesi\'dir.',
-    expAr: 'Büyük Taarruz 26 Ağustos 1922\'de başladı. 30 Ağustos Başkomutanlık Meydan Muharebesi\'dir.',
+    expAr: 'بدأ الهجوم الكبير في 26 أغسطس 1922، أما 30 أغسطس فهو معركة القيادة العليا الميدانية.',
   ),
   Question(
     id: 'q41',
@@ -676,7 +676,7 @@ const List<Question> questions = [
     choicesAr: ['1920', '1923', '1921', '1924'],
     correct: 1,
     expEn: 'Lozan Antlaşması 24 Temmuz 1923\'te imzalandı.',
-    expAr: 'Lozan Antlaşması 24 Temmuz 1923\'te imzalandı.',
+    expAr: 'وُقّعت معاهدة لوزان في 24 يوليو 1923.',
   ),
   Question(
     id: 'q42',
@@ -697,7 +697,7 @@ const List<Question> questions = [
     ],
     correct: 2,
     expEn: 'Cumhuriyet 29 Ekim 1923\'te ilan edildi ve Mustafa Kemal ilk Cumhurbaşkanı seçildi.',
-    expAr: 'Cumhuriyet 29 Ekim 1923\'te ilan edildi ve Mustafa Kemal ilk Cumhurbaşkanı seçildi.',
+    expAr: 'أُعلنت الجمهورية في 29 أكتوبر 1923 وانتُخب مصطفى كمال أول رئيس للجمهورية.',
   ),
   Question(
     id: 'q43',
@@ -708,7 +708,7 @@ const List<Question> questions = [
     choicesAr: ['3 Mart 1924', '29 Ekim 1923', '23 Nisan 1920', '1 Kasım 1922'],
     correct: 3,
     expEn: 'Saltanat 1 Kasım 1922\'de kaldırıldı.',
-    expAr: 'Saltanat 1 Kasım 1922\'de kaldırıldı.',
+    expAr: 'أُلغيت السلطنة في 1 نوفمبر 1922.',
   ),
   Question(
     id: 'q44',
@@ -729,7 +729,7 @@ const List<Question> questions = [
     ],
     correct: 0,
     expEn: '3 Mart 1924\'te çıkan kanunla bütün okullar Maarif Vekâleti\'ne (Millî Eğitim) bağlandı.',
-    expAr: '3 Mart 1924\'te çıkan kanunla bütün okullar Maarif Vekâleti\'ne (Millî Eğitim) bağlandı.',
+    expAr: 'بموجب القانون الصادر في 3 مارس 1924 أُلحقت جميع المدارس بوزارة المعارف (التربية الوطنية).',
   ),
   Question(
     id: 'q45',
@@ -740,7 +740,7 @@ const List<Question> questions = [
     choicesAr: ['1925', '1928', '1934', '1923'],
     correct: 1,
     expEn: 'Yeni Türk harfleri 1928\'de kabul edildi.',
-    expAr: 'Yeni Türk harfleri 1928\'de kabul edildi.',
+    expAr: 'اعتُمدت الحروف التركية الجديدة في 1928.',
   ),
   Question(
     id: 'q46',
@@ -751,7 +751,7 @@ const List<Question> questions = [
     choicesAr: ['1926', '1930', '1934', '1928'],
     correct: 2,
     expEn: 'Kadınlar 1934\'te milletvekili seçme ve seçilme hakkını kazandı.',
-    expAr: 'Kadınlar 1934\'te milletvekili seçme ve seçilme hakkını kazandı.',
+    expAr: 'نالت النساء حق انتخاب النواب والترشح له في 1934.',
   ),
   Question(
     id: 'q47',
@@ -762,7 +762,7 @@ const List<Question> questions = [
     choicesAr: ['1924', '1928', '1934', '1926'],
     correct: 3,
     expEn: 'Medeni Kanun 1926\'da kabul edildi. Aile hukuku alanında önemli değişiklikler getirdi.',
-    expAr: 'Medeni Kanun 1926\'da kabul edildi. Aile hukuku alanında önemli değişiklikler getirdi.',
+    expAr: 'اعتُمد القانون المدني في 1926، وأدخل تغييرات مهمة في قانون الأسرة.',
   ),
   Question(
     id: 'q48',
@@ -773,7 +773,7 @@ const List<Question> questions = [
     choicesAr: ['Federalizm', 'Laiklik', 'Halkçılık', 'Devletçilik'],
     correct: 0,
     expEn: 'Atatürk ilkeleri: Cumhuriyetçilik, Milliyetçilik, Halkçılık, Devletçilik, Laiklik ve İnkılapçılıktır.',
-    expAr: 'Atatürk ilkeleri: Cumhuriyetçilik, Milliyetçilik, Halkçılık, Devletçilik, Laiklik ve İnkılapçılıktır.',
+    expAr: 'مبادئ أتاتورك هي: الجمهورية، والقومية، والشعبية، والدولتية، والعلمانية، والثورية.',
   ),
   Question(
     id: 'q49',
@@ -784,7 +784,7 @@ const List<Question> questions = [
     choicesAr: ['1923', '1931', '1928', '1938'],
     correct: 1,
     expEn: 'Türk Tarih Kurumu 1931\'de, Türk Dil Kurumu 1932\'de kuruldu.',
-    expAr: 'Türk Tarih Kurumu 1931\'de, Türk Dil Kurumu 1932\'de kuruldu.',
+    expAr: 'تأسس مجمع التاريخ التركي في 1931، ومجمع اللغة التركية في 1932.',
   ),
   Question(
     id: 'q50',
@@ -795,7 +795,7 @@ const List<Question> questions = [
     choicesAr: ['1928', '1925', '1934', '1938'],
     correct: 2,
     expEn: 'Soyadı Kanunu 1934\'te çıkarıldı. Mustafa Kemal\'e "Atatürk" soyadı verildi.',
-    expAr: 'Soyadı Kanunu 1934\'te çıkarıldı. Mustafa Kemal\'e "Atatürk" soyadı verildi.',
+    expAr: 'صدر قانون الكنية في 1934، ومُنح مصطفى كمال لقب "أتاتورك".',
   ),
   Question(
     id: 'q51',
@@ -806,7 +806,7 @@ const List<Question> questions = [
     choicesAr: ['1923', '1928', '1934', '1925'],
     correct: 3,
     expEn: 'Şapka Kanunu 1925\'te kabul edilmiştir.',
-    expAr: 'Şapka Kanunu 1925\'te kabul edilmiştir.',
+    expAr: 'اعتُمد قانون القبعة في 1925.',
   ),
   Question(
     id: 'q52',
@@ -817,7 +817,7 @@ const List<Question> questions = [
     choicesAr: ['1920', '1918', '1923', '1919'],
     correct: 0,
     expEn: 'Sevr Antlaşması 10 Ağustos 1920\'de imzalandı. TBMM hükûmeti bu antlaşmayı tanımadı.',
-    expAr: 'Sevr Antlaşması 10 Ağustos 1920\'de imzalandı. TBMM hükûmeti bu antlaşmayı tanımadı.',
+    expAr: 'وُقّعت معاهدة سيفر في 10 أغسطس 1920، ولم تعترف بها حكومة المجلس الوطني الكبير.',
   ),
   Question(
     id: 'q53',
@@ -2008,7 +2008,7 @@ const List<Question> questions = [
     ],
     correct: 1,
     expEn: '19 Mayıs 1919\'da Mustafa Kemal, Bandırma Vapuru ile Samsun\'a çıktı. (Kaynak: MEB Atatürk Kronolojisi)',
-    expAr: '19 Mayıs 1919\'da Mustafa Kemal, Bandırma Vapuru ile Samsun\'a çıktı. (Kaynak: MEB Atatürk Kronolojisi)',
+    expAr: 'نزل مصطفى كمال في سامسون في 19 مايو 1919 على متن سفينة بندرمة. (المصدر: التسلسل الزمني لأتاتورك، وزارة التربية)',
   ),
   Question(
     id: 'q301',
@@ -2019,7 +2019,7 @@ const List<Question> questions = [
     choicesAr: ['Karadeniz', 'Gülcemal', 'Bandırma', 'İstanbul'],
     correct: 2,
     expEn: '16 Mayıs 1919\'da Bandırma Vapuru\'yla İstanbul\'dan Samsun\'a hareket etti. (Kaynak: MEB Atatürk Kronolojisi)',
-    expAr: '16 Mayıs 1919\'da Bandırma Vapuru\'yla İstanbul\'dan Samsun\'a hareket etti. (Kaynak: MEB Atatürk Kronolojisi)',
+    expAr: 'أبحر من إسطنبول إلى سامسون في 16 مايو 1919 على متن سفينة بندرمة. (المصدر: التسلسل الزمني لأتاتورك، وزارة التربية)',
   ),
   Question(
     id: 'q302',
@@ -2040,7 +2040,7 @@ const List<Question> questions = [
     ],
     correct: 3,
     expEn: '21/22 Haziran 1919\'da Amasya\'da "Amasya Genelgesi" yayımlandı. (Kaynak: MEB Atatürk Kronolojisi)',
-    expAr: '21/22 Haziran 1919\'da Amasya\'da "Amasya Genelgesi" yayımlandı. (Kaynak: MEB Atatürk Kronolojisi)',
+    expAr: 'صدر تعميم أماسيا في أماسيا في 21/22 يونيو 1919. (المصدر: التسلسل الزمني لأتاتورك، وزارة التربية)',
   ),
   Question(
     id: 'q303',
@@ -2061,7 +2061,7 @@ const List<Question> questions = [
     ],
     correct: 0,
     expEn: '23 Temmuz 1919\'da Erzurum Kongresi\'nde Temsil Heyeti Başkanlığına seçildi. (Kaynak: MEB Atatürk Kronolojisi)',
-    expAr: '23 Temmuz 1919\'da Erzurum Kongresi\'nde Temsil Heyeti Başkanlığına seçildi. (Kaynak: MEB Atatürk Kronolojisi)',
+    expAr: 'انتُخب رئيساً للهيئة التمثيلية في مؤتمر أرضروم في 23 يوليو 1919. (المصدر: التسلسل الزمني لأتاتورك، وزارة التربية)',
   ),
   Question(
     id: 'q304',
@@ -2082,7 +2082,7 @@ const List<Question> questions = [
     ],
     correct: 1,
     expEn: '28 Ocak 1920\'de Misak-ı Millî, Meclis-i Mebusan\'ın İstanbul\'daki gizli toplantısında kabul edildi. (Kaynak: MEB Atatürk Kronolojisi)',
-    expAr: '28 Ocak 1920\'de Misak-ı Millî, Meclis-i Mebusan\'ın İstanbul\'daki gizli toplantısında kabul edildi. (Kaynak: MEB Atatürk Kronolojisi)',
+    expAr: 'اعتُمد الميثاق الوطني في 28 يناير 1920 في الاجتماع السري لمجلس المبعوثان في إسطنبول. (المصدر: التسلسل الزمني لأتاتورك، وزارة التربية)',
   ),
   Question(
     id: 'q305',
@@ -2103,7 +2103,7 @@ const List<Question> questions = [
     ],
     correct: 3,
     expEn: '24 Nisan 1920\'de Mustafa Kemal Paşa TBMM Başkanlığına seçildi. (Kaynak: MEB Atatürk Kronolojisi)',
-    expAr: '24 Nisan 1920\'de Mustafa Kemal Paşa TBMM Başkanlığına seçildi. (Kaynak: MEB Atatürk Kronolojisi)',
+    expAr: 'انتُخب مصطفى كمال رئيساً للمجلس الوطني الكبير التركي في 24 أبريل 1920. (المصدر: التسلسل الزمني لأتاتورك، وزارة التربية)',
   ),
   Question(
     id: 'q306',
@@ -2124,7 +2124,7 @@ const List<Question> questions = [
     ],
     correct: 0,
     expEn: '10 Ağustos 1920\'de İstanbul Hükümeti ile İtilâf Devletleri arasında Sevr Antlaşması imzalandı. (Kaynak: MEB Atatürk Kronolojisi)',
-    expAr: '10 Ağustos 1920\'de İstanbul Hükümeti ile İtilâf Devletleri arasında Sevr Antlaşması imzalandı. (Kaynak: MEB Atatürk Kronolojisi)',
+    expAr: 'وُقّعت معاهدة سيفر في 10 أغسطس 1920 بين حكومة إسطنبول ودول الحلفاء. (المصدر: التسلسل الزمني لأتاتورك، وزارة التربية)',
   ),
   Question(
     id: 'q307',
@@ -2145,7 +2145,7 @@ const List<Question> questions = [
     ],
     correct: 1,
     expEn: '24 Temmuz 1923\'te Lozan Barış Antlaşması imzalandı. (Kaynak: MEB Atatürk Kronolojisi)',
-    expAr: '24 Temmuz 1923\'te Lozan Barış Antlaşması imzalandı. (Kaynak: MEB Atatürk Kronolojisi)',
+    expAr: 'وُقّعت معاهدة لوزان للسلام في 24 يوليو 1923. (المصدر: التسلسل الزمني لأتاتورك، وزارة التربية)',
   ),
   Question(
     id: 'q308',
@@ -2156,7 +2156,7 @@ const List<Question> questions = [
     choicesAr: ['23 Nisan 1920', '29 Ekim 1923', '13 Ekim 1923', '3 Mart 1924'],
     correct: 2,
     expEn: '13 Ekim 1923\'te çıkarılan yasayla Ankara hükümet merkezi yapıldı. (Kaynak: MEB Atatürk Kronolojisi)',
-    expAr: '13 Ekim 1923\'te çıkarılan yasayla Ankara hükümet merkezi yapıldı. (Kaynak: MEB Atatürk Kronolojisi)',
+    expAr: 'بموجب القانون الصادر في 13 أكتوبر 1923 أصبحت أنقرة مركز الحكومة. (المصدر: التسلسل الزمني لأتاتورك، وزارة التربية)',
   ),
   Question(
     id: 'q309',
@@ -2177,7 +2177,7 @@ const List<Question> questions = [
     ],
     correct: 3,
     expEn: '29 Ekim 1923\'te Anayasa değişikliğiyle Cumhuriyet ilân edildi ve Mustafa Kemal oybirliğiyle Cumhurbaşkanı seçildi. (Kaynak: MEB Atatürk Kronolojisi)',
-    expAr: '29 Ekim 1923\'te Anayasa değişikliğiyle Cumhuriyet ilân edildi ve Mustafa Kemal oybirliğiyle Cumhurbaşkanı seçildi. (Kaynak: MEB Atatürk Kronolojisi)',
+    expAr: 'أُعلنت الجمهورية في 29 أكتوبر 1923 بتعديل دستوري، وانتُخب مصطفى كمال رئيساً للجمهورية بالإجماع. (المصدر: التسلسل الزمني لأتاتورك، وزارة التربية)',
   ),
   Question(
     id: 'q310',
@@ -2198,7 +2198,7 @@ const List<Question> questions = [
     ],
     correct: 0,
     expEn: '3 Mart 1924\'te eğitimi birleştiren yasa (Tevhid-i Tedrisat) kabul edildi ve Halifelik kaldırıldı. (Kaynak: MEB Atatürk Kronolojisi)',
-    expAr: '3 Mart 1924\'te eğitimi birleştiren yasa (Tevhid-i Tedrisat) kabul edildi ve Halifelik kaldırıldı. (Kaynak: MEB Atatürk Kronolojisi)',
+    expAr: 'في 3 مارس 1924 اعتُمد قانون توحيد التعليم وأُلغيت الخلافة. (المصدر: التسلسل الزمني لأتاتورك، وزارة التربية)',
   ),
   Question(
     id: 'q311',
@@ -2209,7 +2209,7 @@ const List<Question> questions = [
     choicesAr: ['1923', '1925', '1928', '1934'],
     correct: 1,
     expEn: '25 Kasım 1925\'te Şapka Kanunu onaylanarak yürürlüğe girdi. (Kaynak: MEB Atatürk Kronolojisi)',
-    expAr: '25 Kasım 1925\'te Şapka Kanunu onaylanarak yürürlüğe girdi. (Kaynak: MEB Atatürk Kronolojisi)',
+    expAr: 'أُقرّ قانون القبعة في 25 نوفمبر 1925 ودخل حيز التنفيذ. (المصدر: التسلسل الزمني لأتاتورك، وزارة التربية)',
   ),
   Question(
     id: 'q312',
@@ -2220,7 +2220,7 @@ const List<Question> questions = [
     choicesAr: ['1923', '1928', '1925', '1934'],
     correct: 2,
     expEn: '26 Aralık 1925\'te bir yasayla uluslararası saat ve takvim kabul edildi. (Kaynak: MEB Atatürk Kronolojisi)',
-    expAr: '26 Aralık 1925\'te bir yasayla uluslararası saat ve takvim kabul edildi. (Kaynak: MEB Atatürk Kronolojisi)',
+    expAr: 'اعتُمد الساعة والتقويم الدوليان بقانون في 26 ديسمبر 1925. (المصدر: التسلسل الزمني لأتاتورك، وزارة التربية)',
   ),
   Question(
     id: 'q313',
@@ -2241,7 +2241,7 @@ const List<Question> questions = [
     ],
     correct: 3,
     expEn: '17 Şubat 1926\'da Medenî Kanun kabul edildi; Türk kadını medenî haklara kavuştu ve çok evlilik yasaklandı. (Kaynak: MEB Atatürk Kronolojisi)',
-    expAr: '17 Şubat 1926\'da Medenî Kanun kabul edildi; Türk kadını medenî haklara kavuştu ve çok evlilik yasaklandı. (Kaynak: MEB Atatürk Kronolojisi)',
+    expAr: 'اعتُمد القانون المدني في 17 فبراير 1926، فنالت المرأة التركية حقوقها المدنية وحُرّم تعدد الزوجات. (المصدر: التسلسل الزمني لأتاتورك، وزارة التربية)',
   ),
   Question(
     id: 'q314',
@@ -2262,7 +2262,7 @@ const List<Question> questions = [
     ],
     correct: 0,
     expEn: '1 Kasım 1928\'de yeni Türk harflerinin kabul ve uygulanmasına ilişkin yasa yürürlüğe girdi. (Kaynak: MEB Atatürk Kronolojisi)',
-    expAr: '1 Kasım 1928\'de yeni Türk harflerinin kabul ve uygulanmasına ilişkin yasa yürürlüğe girdi. (Kaynak: MEB Atatürk Kronolojisi)',
+    expAr: 'دخل القانون الخاص بقبول الحروف التركية الجديدة حيز التنفيذ في 1 نوفمبر 1928. (المصدر: التسلسل الزمني لأتاتورك، وزارة التربية)',
   ),
   Question(
     id: 'q315',
@@ -2273,7 +2273,7 @@ const List<Question> questions = [
     choicesAr: ['1924', '1928', '1931', '1937'],
     correct: 1,
     expEn: '10 Nisan 1928\'de yapılan Anayasa değişikliğiyle Devlet lâik hale getirildi. (Kaynak: MEB Atatürk Kronolojisi)',
-    expAr: '10 Nisan 1928\'de yapılan Anayasa değişikliğiyle Devlet lâik hale getirildi. (Kaynak: MEB Atatürk Kronolojisi)',
+    expAr: 'بالتعديل الدستوري الذي جرى في 10 أبريل 1928 أصبحت الدولة علمانية. (المصدر: التسلسل الزمني لأتاتورك، وزارة التربية)',
   ),
   Question(
     id: 'q316',
@@ -2294,7 +2294,7 @@ const List<Question> questions = [
     ],
     correct: 3,
     expEn: '21 Haziran 1934\'te Soyadı Yasası kabul edildi. (Kaynak: MEB Atatürk Kronolojisi)',
-    expAr: '21 Haziran 1934\'te Soyadı Yasası kabul edildi. (Kaynak: MEB Atatürk Kronolojisi)',
+    expAr: 'اعتُمد قانون الكنية في 21 يونيو 1934. (المصدر: التسلسل الزمني لأتاتورك، وزارة التربية)',
   ),
   Question(
     id: 'q317',
@@ -2315,7 +2315,7 @@ const List<Question> questions = [
     ],
     correct: 0,
     expEn: '5 Aralık 1934\'te Anayasa değişikliğiyle Türk kadınlarına milletvekili seçme ve seçilme hakkı verildi. (Kaynak: MEB Atatürk Kronolojisi)',
-    expAr: '5 Aralık 1934\'te Anayasa değişikliğiyle Türk kadınlarına milletvekili seçme ve seçilme hakkı verildi. (Kaynak: MEB Atatürk Kronolojisi)',
+    expAr: 'بالتعديل الدستوري في 5 ديسمبر 1934 مُنحت المرأة التركية حق انتخاب النواب والترشح له. (المصدر: التسلسل الزمني لأتاتورك، وزارة التربية)',
   ),
   Question(
     id: 'q318',
@@ -2336,7 +2336,7 @@ const List<Question> questions = [
     ],
     correct: 1,
     expEn: '24 Kasım 1934\'te TBMM\'nin çıkardığı yasayla Gazi Mustafa Kemal\'e "ATATÜRK" soyadı verildi. (Kaynak: MEB Atatürk Kronolojisi)',
-    expAr: '24 Kasım 1934\'te TBMM\'nin çıkardığı yasayla Gazi Mustafa Kemal\'e "ATATÜRK" soyadı verildi. (Kaynak: MEB Atatürk Kronolojisi)',
+    expAr: 'بموجب قانون أصدره المجلس الوطني الكبير في 24 نوفمبر 1934 مُنح غازي مصطفى كمال لقب "أتاتورك". (المصدر: التسلسل الزمني لأتاتورك، وزارة التربية)',
   ),
   Question(
     id: 'q319',
@@ -4725,7 +4725,7 @@ const List<Question> questions = [
     choicesAr: ['1922', '1938', '1920', '1923'],
     correct: 3,
     expEn: 'Cumhuriyet 29 Ekim 1923\'te ilan edilmiştir.',
-    expAr: 'Cumhuriyet 29 Ekim 1923\'te ilan edilmiştir.',
+    expAr: 'أُعلنت الجمهورية التركية في 29 أكتوبر 1923.',
   ),
   Question(
     id: 'q384',
@@ -4736,7 +4736,7 @@ const List<Question> questions = [
     choicesAr: ['1920', '1918', '1919', '1923'],
     correct: 0,
     expEn: 'TBMM 23 Nisan 1920\'de Ankara\'da açılmıştır.',
-    expAr: 'TBMM 23 Nisan 1920\'de Ankara\'da açılmıştır.',
+    expAr: 'افتُتح المجلس الوطني الكبير في أنقرة في 23 أبريل 1920.',
   ),
   Question(
     id: 'q385',
@@ -4747,7 +4747,7 @@ const List<Question> questions = [
     choicesAr: ['1071', '1299', '1453', '1517'],
     correct: 2,
     expEn: 'İstanbul, 1453\'te Fatih Sultan Mehmet tarafından fethedilmiştir.',
-    expAr: 'İstanbul, 1453\'te Fatih Sultan Mehmet tarafından fethedilmiştir.',
+    expAr: 'فُتحت إسطنبول على يد الفاتح السلطان محمد في 1453.',
   ),
   Question(
     id: 'q386',
@@ -4760,7 +4760,7 @@ const List<Question> questions = [
     expEn:
         'Malazgirt Savaşı 1071\'de Alparslan ile Bizans arasında yapılmıştır.',
     expAr:
-        'Malazgirt Savaşı 1071\'de Alparslan ile Bizans arasında yapılmıştır.',
+        'جرت معركة ملاذكرد في 1071 بين ألب أرسلان والبيزنطيين.',
   ),
   Question(
     id: 'q387',
@@ -4771,7 +4771,7 @@ const List<Question> questions = [
     choicesAr: ['1071', '1302', '1453', '1299'],
     correct: 3,
     expEn: 'Osmanlı Devleti 1299\'da Osman Bey tarafından kurulmuştur.',
-    expAr: 'Osmanlı Devleti 1299\'da Osman Bey tarafından kurulmuştur.',
+    expAr: 'أسّس عثمان بك الدولة العثمانية في 1299.',
   ),
   Question(
     id: 'q388',
@@ -4794,7 +4794,7 @@ const List<Question> questions = [
     ],
     correct: 3,
     expEn: 'Anadolu\'ya Türk akınları Büyük Selçuklu döneminde hız kazanmış, 1071 Malazgirt ile Anadolu\'nun kapıları açılmıştır.',
-    expAr: 'Anadolu\'ya Türk akınları Büyük Selçuklu döneminde hız kazanmış, 1071 Malazgirt ile Anadolu\'nun kapıları açılmıştır.',
+    expAr: 'تسارعت الغزوات التركية إلى الأناضول في عهد الدولة السلجوقية الكبرى، وبمعركة ملاذكرد 1071 فُتحت أبواب الأناضول.',
   ),
   Question(
     id: 'q389',
@@ -4815,7 +4815,7 @@ const List<Question> questions = [
     ],
     correct: 2,
     expEn: '19 Mayıs 1919\'da Mustafa Kemal\'in Samsun\'a çıkması Kurtuluş Savaşı\'nın başlangıcı kabul edilir.',
-    expAr: '19 Mayıs 1919\'da Mustafa Kemal\'in Samsun\'a çıkması Kurtuluş Savaşı\'nın başlangıcı kabul edilir.',
+    expAr: 'يُعد نزول مصطفى كمال في سامسون في 19 مايو 1919 بداية حرب الاستقلال.',
   ),
   Question(
     id: 'q390',
@@ -4826,7 +4826,7 @@ const List<Question> questions = [
     choicesAr: ['1923', '1925', '1922', '1920'],
     correct: 0,
     expEn: 'Lozan Antlaşması 24 Temmuz 1923\'te imzalanmıştır.',
-    expAr: 'Lozan Antlaşması 24 Temmuz 1923\'te imzalanmıştır.',
+    expAr: 'وُقّعت معاهدة لوزان في 24 يوليو 1923.',
   ),
   Question(
     id: 'q391',
