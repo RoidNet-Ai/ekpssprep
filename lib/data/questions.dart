@@ -1047,7 +1047,7 @@ const List<Question> questions = [
     choicesAr: ['Ağrı Dağı', 'Erciyes Dağı', 'Uludağ', 'Kaçkar Dağı'],
     correct: 0,
     expEn: 'Ağrı Dağı 5137 m yüksekliğiyle Türkiye\'nin en yüksek dağıdır.',
-    expAr: 'Ağrı Dağı 5137 m yüksekliğiyle Türkiye\'nin en yüksek dağıdır.',
+    expAr: 'جبل أغري، بارتفاع 5137 م، هو أعلى جبل في تركيا.',
   ),
   Question(
     id: 'q69',
@@ -1058,7 +1058,7 @@ const List<Question> questions = [
     choicesAr: ['Tuz Gölü', 'Van Gölü', 'Beyşehir Gölü', 'Eğirdir Gölü'],
     correct: 1,
     expEn: 'Van Gölü yüzölçümü bakımından Türkiye\'nin en büyük gölüdür.',
-    expAr: 'Van Gölü yüzölçümü bakımından Türkiye\'nin en büyük gölüdür.',
+    expAr: 'بحيرة فان هي أكبر بحيرة في تركيا من حيث المساحة.',
   ),
   Question(
     id: 'q70',
@@ -1069,7 +1069,7 @@ const List<Question> questions = [
     choicesAr: ['5', '8', '7', '9'],
     correct: 2,
     expEn: 'Türkiye 7 coğrafi bölgeye ayrılır: Marmara, Ege, Akdeniz, Karadeniz, İç Anadolu, Doğu Anadolu ve Güneydoğu Anadolu.',
-    expAr: 'Türkiye 7 coğrafi bölgeye ayrılır: Marmara, Ege, Akdeniz, Karadeniz, İç Anadolu, Doğu Anadolu ve Güneydoğu Anadolu.',
+    expAr: 'تنقسم تركيا إلى 7 مناطق جغرافية: مرمرة، وإيجه، والمتوسط، والأسود، والأناضول الوسطى، والأناضول الشرقي، وجنوب شرق الأناضول.',
   ),
   Question(
     id: 'q71',
@@ -1080,7 +1080,7 @@ const List<Question> questions = [
     choicesAr: ['Fırat', 'Dicle', 'Sakarya', 'Kızılırmak'],
     correct: 3,
     expEn: 'Kızılırmak, tamamı Türkiye topraklarında akan en uzun nehirdir. Fırat ve Dicle sınırı aşar.',
-    expAr: 'Kızılırmak, tamamı Türkiye topraklarında akan en uzun nehirdir. Fırat ve Dicle sınırı aşar.',
+    expAr: 'قيزيل إرماق هو أطول نهر يجري كله داخل الأراضي التركية، أما الفرات ودجلة فيتجاوزان الحدود.',
   ),
   Question(
     id: 'q72',
@@ -1091,7 +1091,7 @@ const List<Question> questions = [
     choicesAr: ['İstanbul', 'Ankara', 'İzmir', 'Bursa'],
     correct: 0,
     expEn: 'İstanbul, nüfus bakımından Türkiye\'nin en kalabalık ilidir.',
-    expAr: 'İstanbul, nüfus bakımından Türkiye\'nin en kalabalık ilidir.',
+    expAr: 'إسطنبول هي أكثر مدن تركيا سكاناً.',
   ),
   Question(
     id: 'q73',
@@ -1114,7 +1114,7 @@ const List<Question> questions = [
     expEn:
         'Akdeniz ikliminde yazlar sıcak ve kurak, kışlar ılık ve yağışlıdır.',
     expAr:
-        'Akdeniz ikliminde yazlar sıcak ve kurak, kışlar ılık ve yağışlıdır.',
+        'في مناخ البحر المتوسط تكون الصيفات حارة وجافة والشتاءات دافئة وممطرة.',
   ),
   Question(
     id: 'q74',
@@ -1125,7 +1125,7 @@ const List<Question> questions = [
     choicesAr: ['Ege', 'İç Anadolu', 'Karadeniz', 'Güneydoğu Anadolu'],
     correct: 2,
     expEn: 'Çay, bol yağışlı ve nemli Karadeniz kıyılarında (özellikle Rize) yetiştirilir.',
-    expAr: 'Çay, bol yağışlı ve nemli Karadeniz kıyılarında (özellikle Rize) yetiştirilir.',
+    expAr: 'يُزرع الشاي على سواحل البحر الأسود الغزيرة الأمطار والرطبة، وخصوصاً في ريزه.',
   ),
   Question(
     id: 'q75',
@@ -1146,7 +1146,7 @@ const List<Question> questions = [
     ],
     correct: 3,
     expEn: 'Türk Boğazları: İstanbul Boğazı ve Çanakkale Boğazı\'dır.',
-    expAr: 'Türk Boğazları: İstanbul Boğazı ve Çanakkale Boğazı\'dır.',
+    expAr: 'المضائق التركية هي مضيق إسطنبول ومضيق جناق قلعة.',
   ),
   Question(
     id: 'q76',
@@ -1157,7 +1157,7 @@ const List<Question> questions = [
     choicesAr: ['Fırat', 'Dicle', 'Kızılırmak', 'Seyhan'],
     correct: 0,
     expEn: 'Atatürk Barajı Fırat Nehri üzerindedir.',
-    expAr: 'Atatürk Barajı Fırat Nehri üzerindedir.',
+    expAr: 'يقع سد أتاتورك على نهر الفرات.',
   ),
   Question(
     id: 'q77',
@@ -1168,7 +1168,7 @@ const List<Question> questions = [
     choicesAr: ['6', '8', '7', '9'],
     correct: 1,
     expEn: 'Komşuları: Yunanistan, Bulgaristan, Gürcistan, Ermenistan, Azerbaycan (Nahçıvan), İran, Irak ve Suriye.',
-    expAr: 'Komşuları: Yunanistan, Bulgaristan, Gürcistan, Ermenistan, Azerbaycan (Nahçıvan), İran, Irak ve Suriye.',
+    expAr: 'جيرانها: اليونان، وبلغاريا، وجورجيا، وأرمينيا، وأذربيجان (نخجوان)، وإيران، والعراق، وسوريا.',
   ),
   Question(
     id: 'q78',
@@ -1189,7 +1189,7 @@ const List<Question> questions = [
     ],
     correct: 2,
     expEn: 'Karadeniz ikliminde yağış her mevsim görülür.',
-    expAr: 'Karadeniz ikliminde yağış her mevsim görülür.',
+    expAr: 'في مناخ البحر الأسود يهطل المطر في كل الفصول.',
   ),
   Question(
     id: 'q79',
@@ -1210,7 +1210,7 @@ const List<Question> questions = [
     ],
     correct: 3,
     expEn: 'Kuzey Anadolu Fay Hattı, Türkiye\'nin en etkin fay hatlarından biridir.',
-    expAr: 'Kuzey Anadolu Fay Hattı, Türkiye\'nin en etkin fay hatlarından biridir.',
+    expAr: 'صدع شمال الأناضول من أنشط الصدوع في تركيا.',
   ),
   Question(
     id: 'q80',
@@ -1221,7 +1221,7 @@ const List<Question> questions = [
     choicesAr: ['Nevşehir', 'Edirne', 'Rize', 'Muğla'],
     correct: 0,
     expEn: 'Kapadokya\'nın merkezi Nevşehir\'dedir. Bölge volkanik kayaçlarıyla ünlüdür.',
-    expAr: 'Kapadokya\'nın merkezi Nevşehir\'dedir. Bölge volkanik kayaçlarıyla ünlüdür.',
+    expAr: 'مركز كابادوكيا في نوشهير، وتشتهر المنطقة بصخورها البركانية.',
   ),
   Question(
     id: 'q81',
@@ -1242,7 +1242,7 @@ const List<Question> questions = [
     ],
     correct: 1,
     expEn: 'Türkiye yaklaşık 36° ve 42° kuzey enlemleri ile 26° ve 45° doğu boylamları arasındadır.',
-    expAr: 'Türkiye yaklaşık 36° ve 42° kuzey enlemleri ile 26° ve 45° doğu boylamları arasındadır.',
+    expAr: 'تمتد تركيا تقريباً بين خطي عرض 36° و42° شمالاً وخطي طول 26° و45° شرقاً.',
   ),
   Question(
     id: 'q82',
@@ -1253,7 +1253,7 @@ const List<Question> questions = [
     choicesAr: ['Marmara', 'Ege', 'İç Anadolu', 'Karadeniz'],
     correct: 2,
     expEn: 'Ankara, İç Anadolu Bölgesi\'ndedir.',
-    expAr: 'Ankara, İç Anadolu Bölgesi\'ndedir.',
+    expAr: 'تقع أنقرة في منطقة الأناضول الوسطى.',
   ),
   Question(
     id: 'q83',
@@ -2349,7 +2349,7 @@ const List<Question> questions = [
     expEn:
         'TÜBİTAK Ansiklopedi\'ye göre Türkiye\'nin yüzölçümü 780.576 km²\'dir.',
     expAr:
-        'TÜBİTAK Ansiklopedi\'ye göre Türkiye\'nin yüzölçümü 780.576 km²\'dir.',
+        'وفق موسوعة توبيتاك تبلغ مساحة تركيا 780.576 كم².',
   ),
   Question(
     id: 'q320',
@@ -2360,7 +2360,7 @@ const List<Question> questions = [
     choicesAr: ['-30,2 °C', '-45,6 °C', '-52,0 °C', '-38,4 °C'],
     correct: 1,
     expEn: 'TÜBİTAK Ansiklopedi\'ye göre termometre 20 Ocak 1972\'de Ağrı\'da -45,6 °C\'ye kadar düşmüştür.',
-    expAr: 'TÜBİTAK Ansiklopedi\'ye göre termometre 20 Ocak 1972\'de Ağrı\'da -45,6 °C\'ye kadar düşmüştür.',
+    expAr: 'وفق موسوعة توبيتاك انخفض الترمومتر في أغري في 20 يناير 1972 إلى -45.6 °C.',
   ),
   Question(
     id: 'q321',
@@ -2371,7 +2371,7 @@ const List<Question> questions = [
     choicesAr: ['Silifke', 'Cizre', 'Dalaman', 'Aydın'],
     correct: 2,
     expEn: 'TÜBİTAK Ansiklopedi\'ye göre 48,5 °C\'ye 19 Temmuz 1973\'te Dalaman\'da ulaşılmıştır.',
-    expAr: 'TÜBİTAK Ansiklopedi\'ye göre 48,5 °C\'ye 19 Temmuz 1973\'te Dalaman\'da ulaşılmıştır.',
+    expAr: 'وفق موسوعة توبيتاك بلغت الحرارة 48.5 °C في دالامان في 19 يوليو 1973.',
   ),
   Question(
     id: 'q322',
@@ -2382,7 +2382,7 @@ const List<Question> questions = [
     choicesAr: ['623', '1131', '1750', '880'],
     correct: 1,
     expEn: 'TÜBİTAK Ansiklopedi\'ye göre ortalama yükseklik 1131 m\'dir; bu, Avrupa\'nın ortalamasının yaklaşık 3,5 katıdır.',
-    expAr: 'TÜBİTAK Ansiklopedi\'ye göre ortalama yükseklik 1131 m\'dir; bu, Avrupa\'nın ortalamasının yaklaşık 3,5 katıdır.',
+    expAr: 'وفق موسوعة توبيتاك يبلغ متوسط الارتفاع 1131 م، وهو نحو 3.5 أضعاف متوسط أوروبا.',
   ),
   Question(
     id: 'q323',
@@ -2393,7 +2393,7 @@ const List<Question> questions = [
     choicesAr: ['3000 km\'den kısa', '8000 km\'yi aşan', '1500 km', '5000 km'],
     correct: 1,
     expEn: 'TÜBİTAK Ansiklopedi\'ye göre Türkiye 8000 km\'yi aşan bir kıyı şeridine sahiptir.',
-    expAr: 'TÜBİTAK Ansiklopedi\'ye göre Türkiye 8000 km\'yi aşan bir kıyı şeridine sahiptir.',
+    expAr: 'وفق موسوعة توبيتاك تمتلك تركيا ساحلاً يتجاوز 8000 كم.',
   ),
   Question(
     id: 'q324',
@@ -2404,7 +2404,7 @@ const List<Question> questions = [
     choicesAr: ['Pamukkale', 'Kapadokya', 'Salda Gölü', 'Ihlara Vadisi'],
     correct: 0,
     expEn: 'TÜBİTAK Ansiklopedi, kireçli suların biriktirme şekillerine en güzel örnek olarak Pamukkale\'yi verir.',
-    expAr: 'TÜBİTAK Ansiklopedi, kireçli suların biriktirme şekillerine en güzel örnek olarak Pamukkale\'yi verir.',
+    expAr: 'وفق موسوعة توبيتاك تذكر باموق قلعة مثالاً على أجمل أشكال الترسيب التي تصنعها المياه الكلسية.',
   ),
   Question(
     id: 'q325',
@@ -2417,7 +2417,7 @@ const List<Question> questions = [
     expEn:
         'TÜBİTAK Ansiklopedi\'ye göre Çukurpınar Düdeni Anamur yöresindedir.',
     expAr:
-        'TÜBİTAK Ansiklopedi\'ye göre Çukurpınar Düdeni Anamur yöresindedir.',
+        'وفق موسوعة توبيتاك يقع دودن تشوكوربينار في منطقة أنامور.',
   ),
   Question(
     id: 'q326',
@@ -2428,7 +2428,7 @@ const List<Question> questions = [
     choicesAr: ['1938', '1950', '1923', '1926'],
     correct: 3,
     expEn: 'TÜBİTAK Ansiklopedi\'ye göre ülkeye şeker endüstrisi 1926\'da girmiş ve şeker pancarı üretimi o zaman başlamıştır.',
-    expAr: 'TÜBİTAK Ansiklopedi\'ye göre ülkeye şeker endüstrisi 1926\'da girmiş ve şeker pancarı üretimi o zaman başlamıştır.',
+    expAr: 'وفق موسوعة توبيتاك دخلت صناعة السكر البلاد عام 1926، وبدأ حينها إنتاج بنجر السكر.',
   ),
   Question(
     id: 'q327',
@@ -2439,7 +2439,7 @@ const List<Question> questions = [
     choicesAr: ['Konya Ovası', 'Iğdır Ovası', 'Adana Ovası', 'Çarşamba Ovası'],
     correct: 2,
     expEn: 'TÜBİTAK Ansiklopedi\'ye göre pamuk Adana ovasında ve Ege bölgesinin Gediz, Küçük Menderes ve Büyük Menderes ovalarında yetiştirilir.',
-    expAr: 'TÜBİTAK Ansiklopedi\'ye göre pamuk Adana ovasında ve Ege bölgesinin Gediz, Küçük Menderes ve Büyük Menderes ovalarında yetiştirilir.',
+    expAr: 'وفق موسوعة توبيتاك يُزرع القطن في سهل أضنة وفي سهول غيديز ومندريس الصغير ومندريس الكبير في منطقة إيجه.',
   ),
   Question(
     id: 'q328',
@@ -2450,7 +2450,7 @@ const List<Question> questions = [
     choicesAr: ['Karadeniz', 'Akdeniz', 'Ege', 'İç Anadolu'],
     correct: 0,
     expEn: 'TÜBİTAK Ansiklopedi\'ye göre fındık ağacının başlıca yetişme alanı Karadeniz bölgesidir.',
-    expAr: 'TÜBİTAK Ansiklopedi\'ye göre fındık ağacının başlıca yetişme alanı Karadeniz bölgesidir.',
+    expAr: 'وفق موسوعة توبيتاك المنطقة الرئيسية لنمو شجرة البندق هي منطقة البحر الأسود.',
   ),
   Question(
     id: 'q329',
@@ -2461,7 +2461,7 @@ const List<Question> questions = [
     choicesAr: ['Doğu Anadolu', 'Marmara', 'Karadeniz', 'Ege'],
     correct: 3,
     expEn: 'TÜBİTAK Ansiklopedi\'ye göre çekirdeksiz kuru üzümün başlıca yetiştirme alanı Ege bölgesidir.',
-    expAr: 'TÜBİTAK Ansiklopedi\'ye göre çekirdeksiz kuru üzümün başlıca yetiştirme alanı Ege bölgesidir.',
+    expAr: 'وفق موسوعة توبيتاك المنطقة الرئيسية لزراعة الزبيب بلا بذور هي منطقة إيجه.',
   ),
   Question(
     id: 'q330',
@@ -2472,7 +2472,7 @@ const List<Question> questions = [
     choicesAr: ['Bakır', 'Krom', 'Demir', 'Linyit'],
     correct: 1,
     expEn: 'TÜBİTAK Ansiklopedi\'ye göre krom, Türkiye\'nin maden ihracatında birinci sırayı alır.',
-    expAr: 'TÜBİTAK Ansiklopedi\'ye göre krom, Türkiye\'nin maden ihracatında birinci sırayı alır.',
+    expAr: 'وفق موسوعة توبيتاك يحتل الكروم المرتبة الأولى في صادرات تركيا المعدنية.',
   ),
   Question(
     id: 'q331',
@@ -2549,7 +2549,7 @@ const List<Question> questions = [
     choicesAr: ['Volkan konisi', 'Horst', 'Delta', 'Kıvrım'],
     correct: 1,
     expEn: 'MEB Coğrafya 10 ders kitabına göre faylanmayla çöken grabenlerin çevresinde yüksekte kalan kütlelere horst denir. Doğru cevap: Horst.',
-    expAr: 'MEB Coğrafya 10 ders kitabına göre faylanmayla çöken grabenlerin çevresinde yüksekte kalan kütlelere horst denir. Doğru cevap: Horst.',
+    expAr: 'وفق كتاب الجغرافيا للصف العاشر لوزارة التربية تُسمى الكتل المرتفعة حول الأخاديد الهابطة بفعل الصدوع "هورست". الجواب الصحيح: هورست.',
   ),
   Question(
     id: 'q335',
@@ -2562,7 +2562,7 @@ const List<Question> questions = [
     choicesAr: ['Süphan Dağı', 'Erciyes Dağı', 'Hasan Dağı', 'Bozdağlar'],
     correct: 3,
     expEn: 'MEB Coğrafya 10 ders kitabı, Yunt Dağı, Bozdağlar ve Aydın Dağları\'nı horst örnekleri olarak verir. Doğru cevap: Bozdağlar.',
-    expAr: 'MEB Coğrafya 10 ders kitabı, Yunt Dağı, Bozdağlar ve Aydın Dağları\'nı horst örnekleri olarak verir. Doğru cevap: Bozdağlar.',
+    expAr: 'يذكر كتاب الجغرافيا للصف العاشر جبل يونط وجبال بوز وجبال أيدن أمثلة على الهورست. الجواب الصحيح: جبال بوز.',
   ),
   Question(
     id: 'q336',
@@ -2573,7 +2573,7 @@ const List<Question> questions = [
     choicesAr: ['Tendürek', 'Nemrut', 'Süphan', 'Erciyes'],
     correct: 3,
     expEn: 'MEB Coğrafya 10 ders kitabına göre Erciyes, Melendiz, Hasan dağları ile Karadağ ve Karacadağ İç Anadolu\'daki volkanik dağlardır. Doğru cevap: Erciyes.',
-    expAr: 'MEB Coğrafya 10 ders kitabına göre Erciyes, Melendiz, Hasan dağları ile Karadağ ve Karacadağ İç Anadolu\'daki volkanik dağlardır. Doğru cevap: Erciyes.',
+    expAr: 'وفق كتاب الجغرافيا للصف العاشر لوزارة التربية جبال إرجييس وميلنديز وحسن وقره داغ وقره جة داغ جبال بركانية في الأناضول الوسطى. الجواب الصحيح: إرجييس.',
   ),
   Question(
     id: 'q337',
@@ -2618,7 +2618,7 @@ const List<Question> questions = [
     ],
     correct: 1,
     expEn: 'MEB Coğrafya 10 ders kitabı listesinde Kaçkar Dağı 3932 m, Erciyes Dağı 3917 m\'dir; Kaçkar 15 m daha yüksektir. Doğru cevap: Kaçkar daha yüksektir.',
-    expAr: 'MEB Coğrafya 10 ders kitabı listesinde Kaçkar Dağı 3932 m, Erciyes Dağı 3917 m\'dir; Kaçkar 15 m daha yüksektir. Doğru cevap: Kaçkar daha yüksektir.',
+    expAr: 'في قائمة كتاب الجغرافيا للصف العاشر يأتي جبل كاتشكار بارتفاع 3932 م وجبل إرجييس بارتفاع 3917 م، فكاتشكار أعلى بـ 15 م. الجواب الصحيح: كاتشكار أعلى.',
   ),
   Question(
     id: 'q339',
@@ -2639,7 +2639,7 @@ const List<Question> questions = [
     ],
     correct: 0,
     expEn: 'MEB Coğrafya 10 ders kitabına göre Çanakkale Boğazı\'nın en dar yeri 1200 m ile Çanakkale-Kilitbahir arasıdır. Doğru cevap: Çanakkale-Kilitbahir arası, 1200 m.',
-    expAr: 'MEB Coğrafya 10 ders kitabına göre Çanakkale Boğazı\'nın en dar yeri 1200 m ile Çanakkale-Kilitbahir arasıdır. Doğru cevap: Çanakkale-Kilitbahir arası, 1200 m.',
+    expAr: 'وفق كتاب الجغرافيا للصف العاشر لوزارة التربية أضيق موضع في مضيق جناق قلعة هو بين جناق قلعة وكيليتباهير بعرض 1200 م. الجواب الصحيح: بين جناق قلعة وكيليتباهير، 1200 م.',
   ),
   Question(
     id: 'q340',
@@ -2660,7 +2660,7 @@ const List<Question> questions = [
     ],
     correct: 3,
     expEn: 'MEB Coğrafya 10 ders kitabına göre Türkiye\'nin en uzun kıyı şeridi 2805 km ile Ege Denizi\'ndedir. Doğru cevap: Ege Denizi, 2805 km.',
-    expAr: 'MEB Coğrafya 10 ders kitabına göre Türkiye\'nin en uzun kıyı şeridi 2805 km ile Ege Denizi\'ndedir. Doğru cevap: Ege Denizi, 2805 km.',
+    expAr: 'وفق كتاب الجغرافيا للصف العاشر لوزارة التربية أطول ساحل لتركيا هو ساحل بحر إيجه بطول 2805 كم. الجواب الصحيح: بحر إيجه، 2805 كم.',
   ),
   Question(
     id: 'qx1',
@@ -4935,7 +4935,7 @@ const List<Question> questions = [
     choicesAr: ['Sakarya', 'Dicle', 'Fırat', 'Kızılırmak'],
     correct: 3,
     expEn: 'Kızılırmak, yaklaşık 1355 km ile Türkiye\'nin sınırları içindeki en uzun nehridir.',
-    expAr: 'Kızılırmak, yaklaşık 1355 km ile Türkiye\'nin sınırları içindeki en uzun nehridir.',
+    expAr: 'قيزيل إرماق، بنحو 1355 كم، هو أطول نهر داخل حدود تركيا.',
   ),
   Question(
     id: 'q400',
@@ -4946,7 +4946,7 @@ const List<Question> questions = [
     choicesAr: ['5', '6', '7', '8'],
     correct: 2,
     expEn: 'Türkiye 7 coğrafi bölgeye ayrılır.',
-    expAr: 'Türkiye 7 coğrafi bölgeye ayrılır.',
+    expAr: 'تنقسم تركيا إلى 7 مناطق جغرافية.',
   ),
   Question(
     id: 'q401',
