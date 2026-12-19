@@ -38,7 +38,7 @@ SCENES = ["library", "answered", "mock", "onboarding", "question",
 
 CAPS = {
     "en": [
-        ("1,111 questions, 5 subjects", "388 free — 35% of every subject"),
+        ("1,111 questions, 5 subjects", "Five subjects, each with its own bank"),
         ("See the answer, learn why", "A short explanation under each question"),
         ("Mock exams with a timer", "30 questions from all subjects, like the real exam"),
         ("Made for EKPSS candidates", "Large text and read-aloud questions"),
@@ -50,7 +50,7 @@ CAPS = {
         ("High-contrast theme", "A sharper screen for low vision"),
     ],
     "tr": [
-        ("1.111 soru, 5 ders", "388 soru ücretsiz — her dersin %35'i"),
+        ("1.111 soru, 5 ders", "Her dersin kendi soru bankası"),
         ("Cevabı gör, nedenini öğren", "Her sorunun altında kısa açıklama"),
         ("Süreli deneme sınavları", "Tüm derslerden 30 soru, gerçek sınav gibi"),
         ("EKPSS adayları için", "Büyük yazı ve sesli okunan sorular"),
@@ -62,7 +62,7 @@ CAPS = {
         ("Yüksek kontrast tema", "Zor görenler için net ekran"),
     ],
     "ar": [
-        ("١١١١ سؤالًا و٥ مواد", "٣٨٨ سؤالًا مجانيًا — ٣٥٪ من كل مادة"),
+        ("١١١١ سؤالًا و٥ مواد", "لكل مادة بنك أسئلتها"),
         ("اعرف الإجابة وافهم السبب", "شرح مختصر تحت كل سؤال"),
         ("اختبارات تجريبية بمؤقّت", "٣٠ سؤالًا من كل المواد كالامتحان الحقيقي"),
         ("مصمم لمرشحي EKPSS", "خط كبير وأسئلة تُقرأ صوتيًا"),
