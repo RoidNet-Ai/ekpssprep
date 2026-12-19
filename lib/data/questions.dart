@@ -850,7 +850,7 @@ const List<Question> questions = [
     choicesAr: ['İstanbul', 'İzmir', 'Ankara', 'Bursa'],
     correct: 2,
     expEn: 'Anayasa\'nın 3. maddesi: başkenti Ankara\'dır.',
-    expAr: 'Anayasa\'nın 3. maddesi: başkenti Ankara\'dır.',
+    expAr: 'المادة 3 من الدستور: عاصمتها أنقرة.',
   ),
   Question(
     id: 'q55',
@@ -871,7 +871,7 @@ const List<Question> questions = [
     ],
     correct: 3,
     expEn: 'Anayasa\'nın 4. maddesi, ilk üç maddenin değiştirilemeyeceğini ve değiştirilmesinin teklif edilemeyeceğini belirtir.',
-    expAr: 'Anayasa\'nın 4. maddesi, ilk üç maddenin değiştirilemeyeceğini ve değiştirilmesinin teklif edilemeyeceğini belirtir.',
+    expAr: 'المادة 4 من الدستور تنص على أن المواد الثلاث الأولى لا تُعدَّل ولا يُقترح تعديلها.',
   ),
   Question(
     id: 'q56',
@@ -882,7 +882,7 @@ const List<Question> questions = [
     choicesAr: ['600', '550', '450', '400'],
     correct: 0,
     expEn: '2017 anayasa değişikliğiyle TBMM üye sayısı 600 olmuştur.',
-    expAr: '2017 anayasa değişikliğiyle TBMM üye sayısı 600 olmuştur.',
+    expAr: 'بالتعديل الدستوري لعام 2017 أصبح عدد أعضاء المجلس الوطني الكبير 600.',
   ),
   Question(
     id: 'q57',
@@ -893,7 +893,7 @@ const List<Question> questions = [
     choicesAr: ['4', '5', '6', '7'],
     correct: 1,
     expEn: 'Cumhurbaşkanı beş yıllık süre için seçilir ve en fazla iki kez seçilebilir.',
-    expAr: 'Cumhurbaşkanı beş yıllık süre için seçilir ve en fazla iki kez seçilebilir.',
+    expAr: 'يُنتخب رئيس الجمهورية لمدة خمس سنوات، ولا يُنتخب أكثر من مرتين.',
   ),
   Question(
     id: 'q58',
@@ -904,7 +904,7 @@ const List<Question> questions = [
     choicesAr: ['21', '16', '18', '25'],
     correct: 2,
     expEn: 'Anayasa\'ya göre seçme hakkı on sekiz yaşını dolduran her vatandaşa tanınmıştır.',
-    expAr: 'Anayasa\'ya göre seçme hakkı on sekiz yaşını dolduran her vatandaşa tanınmıştır.',
+    expAr: 'وفق الدستور، حق الانتخاب مكفول لكل مواطن أتم الثامنة عشرة.',
   ),
   Question(
     id: 'q59',
@@ -915,7 +915,7 @@ const List<Question> questions = [
     choicesAr: ['Anayasa Mahkemesi', 'Yargıtay', 'Danıştay', 'Sayıştay'],
     correct: 3,
     expEn: 'Anayasa Mahkemesi, Yargıtay ve Danıştay yüksek mahkemelerdir. Sayıştay denetim kurumudur.',
-    expAr: 'Anayasa Mahkemesi, Yargıtay ve Danıştay yüksek mahkemelerdir. Sayıştay denetim kurumudur.',
+    expAr: 'المحكمة الدستورية ومحكمة التمييز ومجلس الدولة محاكم عليا، أما ديوان المحاسبة فمؤسسة رقابة.',
   ),
   Question(
     id: 'q60',
@@ -936,7 +936,7 @@ const List<Question> questions = [
     ],
     correct: 0,
     expEn: 'Kanunlar Resmî Gazete\'de yayımlanarak yürürlüğe girer.',
-    expAr: 'Kanunlar Resmî Gazete\'de yayımlanarak yürürlüğe girer.',
+    expAr: 'تُنشر القوانين في الجريدة الرسمية لتدخل حيز التنفيذ.',
   ),
   Question(
     id: 'q61',
@@ -947,7 +947,7 @@ const List<Question> questions = [
     choicesAr: ['Mahkeme kararı', 'Kanun', 'Vergi', 'Meclis'],
     correct: 1,
     expEn: 'Madde 10: Herkes, dil, ırk, renk, cinsiyet, siyasi düşünce, felsefi inanç, din, mezhep gibi ayrım gözetilmeksizin kanun önünde eşittir.',
-    expAr: 'Madde 10: Herkes, dil, ırk, renk, cinsiyet, siyasi düşünce, felsefi inanç, din, mezhep gibi ayrım gözetilmeksizin kanun önünde eşittir.',
+    expAr: 'المادة 10: الجميع متساوون أمام القانون دون تمييز بسبب اللغة أو العرق أو اللون أو الجنس أو الفكر السياسي أو الاعتقاد الفلسفي أو الدين أو المذهب.',
   ),
   Question(
     id: 'q62',
@@ -958,7 +958,7 @@ const List<Question> questions = [
     choicesAr: ['5018', '4857', '657', '2547'],
     correct: 2,
     expEn: 'Devlet Memurları Kanunu\'nun numarası 657\'dir.',
-    expAr: 'Devlet Memurları Kanunu\'nun numarası 657\'dir.',
+    expAr: 'رقم قانون موظفي الدولة هو 657.',
   ),
   Question(
     id: 'q63',
@@ -969,7 +969,7 @@ const List<Question> questions = [
     choicesAr: ['11', '17', '9', '15'],
     correct: 3,
     expEn: '2017 değişikliğinden sonra Anayasa Mahkemesi on beş üyeden oluşur.',
-    expAr: '2017 değişikliğinden sonra Anayasa Mahkemesi on beş üyeden oluşur.',
+    expAr: 'بعد تعديل 2017 تتكون المحكمة الدستورية من خمسة عشر عضواً.',
   ),
   Question(
     id: 'q64',
@@ -980,7 +980,7 @@ const List<Question> questions = [
     choicesAr: ['40', '35', '30', '45'],
     correct: 0,
     expEn: 'Cumhurbaşkanı adayının kırk yaşını doldurmuş olması gerekir.',
-    expAr: 'Cumhurbaşkanı adayının kırk yaşını doldurmuş olması gerekir.',
+    expAr: 'يجب أن يكون المرشح لرئاسة الجمهورية قد أتم الأربعين من عمره.',
   ),
   Question(
     id: 'q65',
@@ -1013,7 +1013,7 @@ const List<Question> questions = [
     choicesAr: ['4', '6', '5', '7'],
     correct: 2,
     expEn: 'TBMM seçimleri beş yılda bir yapılır.',
-    expAr: 'TBMM seçimleri beş yılda bir yapılır.',
+    expAr: 'تُجرى انتخابات المجلس الوطني الكبير كل خمس سنوات.',
   ),
   Question(
     id: 'q67',
@@ -1036,7 +1036,7 @@ const List<Question> questions = [
     ],
     correct: 3,
     expEn: 'Anayasa\'nın 3. maddesi: Millî marşı İstiklal Marşı\'dır.',
-    expAr: 'Anayasa\'nın 3. maddesi: Millî marşı İstiklal Marşı\'dır.',
+    expAr: 'المادة 3 من الدستور: نشيدها الوطني هو "İstiklal Marşı".',
   ),
   Question(
     id: 'q68',
@@ -1644,7 +1644,7 @@ const List<Question> questions = [
     choicesAr: ['Cumhuriyet', 'Krallık', 'Federasyon', 'Konfederasyon'],
     correct: 0,
     expEn: 'Anayasa madde 1: "Türkiye Devleti bir Cumhuriyettir."',
-    expAr: 'Anayasa madde 1: "Türkiye Devleti bir Cumhuriyettir."',
+    expAr: 'المادة 1 من الدستور: "الدولة التركية جمهورية".',
   ),
   Question(
     id: 'q118',
@@ -1667,7 +1667,7 @@ const List<Question> questions = [
     ],
     correct: 1,
     expEn: 'Madde 2: Türkiye Cumhuriyeti, demokratik, lâik ve sosyal bir hukuk Devletidir.',
-    expAr: 'Madde 2: Türkiye Cumhuriyeti, demokratik, lâik ve sosyal bir hukuk Devletidir.',
+    expAr: 'المادة 2: الجمهورية التركية دولة ديمقراطية وعلمانية واجتماعية تحترم سيادة القانون.',
   ),
   Question(
     id: 'q119',
@@ -1678,7 +1678,7 @@ const List<Question> questions = [
     choicesAr: ['İstanbul', 'İzmir', 'Ankara', 'Bursa'],
     correct: 2,
     expEn: 'Madde 3: Başkenti Ankara\'dır.',
-    expAr: 'Madde 3: Başkenti Ankara\'dır.',
+    expAr: 'المادة 3: عاصمتها أنقرة.',
   ),
   Question(
     id: 'q120',
@@ -1699,7 +1699,7 @@ const List<Question> questions = [
     ],
     correct: 3,
     expEn: 'Madde 3: Millî marşı "İstiklal Marşı"dır.',
-    expAr: 'Madde 3: Millî marşı "İstiklal Marşı"dır.',
+    expAr: 'المادة 3: نشيدها الوطني هو "İstiklal Marşı".',
   ),
   Question(
     id: 'q121',
@@ -1720,7 +1720,7 @@ const List<Question> questions = [
     ],
     correct: 0,
     expEn: 'Madde 3: Dili Türkçedir.',
-    expAr: 'Madde 3: Dili Türkçedir.',
+    expAr: 'المادة 3: لغتها التركية.',
   ),
   Question(
     id: 'q122',
@@ -1741,7 +1741,7 @@ const List<Question> questions = [
     ],
     correct: 1,
     expEn: 'Madde 3: Bayrağı, şekli kanununda belirtilen, beyaz ay yıldızlı al bayraktır.',
-    expAr: 'Madde 3: Bayrağı, şekli kanununda belirtilen, beyaz ay yıldızlı al bayraktır.',
+    expAr: 'المادة 3: علمها هو العلم الأحمر ذو الهلال والنجمة البيضاء، ويحدد القانون شكله.',
   ),
   Question(
     id: 'q123',
@@ -1762,7 +1762,7 @@ const List<Question> questions = [
     ],
     correct: 2,
     expEn: 'Madde 4: 1. maddedeki Cumhuriyet hükmü, 2. maddedeki nitelikler ve 3. madde değiştirilemez ve değiştirilmesi teklif edilemez.',
-    expAr: 'Madde 4: 1. maddedeki Cumhuriyet hükmü, 2. maddedeki nitelikler ve 3. madde değiştirilemez ve değiştirilmesi teklif edilemez.',
+    expAr: 'المادة 4: حكم الجمهورية في المادة 1، وخصائص المادة 2، والمادة 3 لا تُعدَّل ولا يُقترح تعديلها.',
   ),
   Question(
     id: 'q124',
@@ -1827,7 +1827,7 @@ const List<Question> questions = [
     ],
     correct: 1,
     expEn: 'Madde 35: Mülkiyet ve miras hakları ancak kamu yararı amacıyla, kanunla sınırlanabilir.',
-    expAr: 'Madde 35: Mülkiyet ve miras hakları ancak kamu yararı amacıyla, kanunla sınırlanabilir.',
+    expAr: 'المادة 35: لا تُقيَّد حقوق الملكية والإرث إلا بقانون ولأجل المصلحة العامة.',
   ),
   Question(
     id: 'q127',
@@ -1848,7 +1848,7 @@ const List<Question> questions = [
     ],
     correct: 2,
     expEn: 'Madde 38: Kimse, işlendiği zaman yürürlükte bulunan kanunun suç saymadığı bir fiilden dolayı cezalandırılamaz.',
-    expAr: 'Madde 38: Kimse, işlendiği zaman yürürlükte bulunan kanunun suç saymadığı bir fiilden dolayı cezalandırılamaz.',
+    expAr: 'المادة 38: لا يُعاقب أحد على فعل لم يجعله القانون النافذ وقت ارتكابه جريمة.',
   ),
   Question(
     id: 'q128',
@@ -1869,7 +1869,7 @@ const List<Question> questions = [
     ],
     correct: 3,
     expEn: 'Madde 42: Kimse, eğitim ve öğrenim hakkından yoksun bırakılamaz.',
-    expAr: 'Madde 42: Kimse, eğitim ve öğrenim hakkından yoksun bırakılamaz.',
+    expAr: 'المادة 42: لا يجوز حرمان أحد من حق التعليم والتعلّم.',
   ),
   Question(
     id: 'q129',
@@ -1880,7 +1880,7 @@ const List<Question> questions = [
     choicesAr: ['Kırksekiz saat', 'Yirmi dört saat', 'Yedi gün', 'On beş gün'],
     correct: 0,
     expEn: 'Madde 19: Yakalanan veya tutuklanan kişi, tutulma yerine en yakın mahkemeye gönderilmesi için gerekli süre hariç en geç kırksekiz saat içinde hâkim önüne çıkarılır; toplu suçlarda bu süre en çok dört gündür.',
-    expAr: 'Madde 19: Yakalanan veya tutuklanan kişi, tutulma yerine en yakın mahkemeye gönderilmesi için gerekli süre hariç en geç kırksekiz saat içinde hâkim önüne çıkarılır; toplu suçlarda bu süre en çok dört gündür.',
+    expAr: 'المادة 19: يُقدَّم الموقوف أو المحبوس إلى القاضي خلال ثمانٍ وأربعين ساعة على الأكثر، عدا المدة اللازمة لإيصاله إلى أقرب محكمة؛ وفي الجرائم الجماعية تكون هذه المدة أربعة أيام على الأكثر.',
   ),
   Question(
     id: 'q130',
@@ -1891,7 +1891,7 @@ const List<Question> questions = [
     choicesAr: ['Okul', 'Aile', 'Belediye', 'Meslek odası'],
     correct: 1,
     expEn: 'Madde 41: Aile, Türk toplumunun temelidir ve eşler arasında eşitliğe dayanır.',
-    expAr: 'Madde 41: Aile, Türk toplumunun temelidir ve eşler arasında eşitliğe dayanır.',
+    expAr: 'المادة 41: الأسرة أساس المجتمع التركي وتقوم على المساواة بين الزوجين.',
   ),
   Question(
     id: 'q131',
@@ -1912,7 +1912,7 @@ const List<Question> questions = [
     ],
     correct: 2,
     expEn: 'Madde 23: Herkes, yerleşme ve seyahat hürriyetine sahiptir.',
-    expAr: 'Madde 23: Herkes, yerleşme ve seyahat hürriyetine sahiptir.',
+    expAr: 'المادة 23: لكل شخص حرية الإقامة والسفر.',
   ),
   Question(
     id: 'q132',
@@ -1933,7 +1933,7 @@ const List<Question> questions = [
     ],
     correct: 3,
     expEn: 'Madde 28: Basın hürdür, sansür edilemez.',
-    expAr: 'Madde 28: Basın hürdür, sansür edilemez.',
+    expAr: 'المادة 28: الصحافة حرة ولا تُفرض عليها رقابة.',
   ),
   Question(
     id: 'q133',
@@ -4837,7 +4837,7 @@ const List<Question> questions = [
     choicesAr: ['4', '6', '5', '7'],
     correct: 2,
     expEn: '2017 değişikliğiyle milletvekili seçimleri 5 yılda bir yapılır.',
-    expAr: '2017 değişikliğiyle milletvekili seçimleri 5 yılda bir yapılır.',
+    expAr: 'بعد تعديل 2017 تُجرى انتخابات النواب كل خمس سنوات.',
   ),
   Question(
     id: 'q392',
@@ -4870,7 +4870,7 @@ const List<Question> questions = [
     choicesAr: ['İzmir', 'Bursa', 'Ankara', 'İstanbul'],
     correct: 2,
     expEn: 'Başkent 1923\'ten beri Ankara\'dır.',
-    expAr: 'Başkent 1923\'ten beri Ankara\'dır.',
+    expAr: 'العاصمة أنقرة منذ 1923.',
   ),
   Question(
     id: 'q394',
@@ -4891,7 +4891,7 @@ const List<Question> questions = [
     ],
     correct: 3,
     expEn: 'Anayasa Mahkemesi, yasaların Anayasa\'ya uygunluğunu denetler.',
-    expAr: 'Anayasa Mahkemesi, yasaların Anayasa\'ya uygunluğunu denetler.',
+    expAr: 'تراقب المحكمة الدستورية مطابقة القوانين للدستور.',
   ),
   Question(
     id: 'q395',
@@ -4902,7 +4902,7 @@ const List<Question> questions = [
     choicesAr: ['21', '18', '20', '16'],
     correct: 1,
     expEn: 'Türkiye\'de 18 yaşını dolduran herkes seçme hakkına sahiptir.',
-    expAr: 'Türkiye\'de 18 yaşını dolduran herkes seçme hakkına sahiptir.',
+    expAr: 'في تركيا لكل من أتم الثامنة عشرة حق الانتخاب.',
   ),
   Question(
     id: 'q396',
