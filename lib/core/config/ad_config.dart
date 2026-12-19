@@ -36,13 +36,13 @@ class AdConfig {
   static String get bannerUnitId {
     final real = _android ? _bannerAndroid : _bannerIos;
     if (real.isNotEmpty) return real;
-    return _testBannerAndroid;
+    return '';
   }
 
   static String get interstitialUnitId {
     final real = _android ? _interstitialAndroid : _interstitialIos;
     if (real.isNotEmpty) return real;
-    return _testInterstitialAndroid;
+    return '';
   }
 
   static String get appOpenAdUnitId {
