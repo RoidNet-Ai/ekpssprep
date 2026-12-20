@@ -1,24 +1,25 @@
 import 'dart:async';
 
 import 'package:go_router/go_router.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import '../../core/l10n/strings.dart';
 import '../../core/widgets/exam_text.dart';
 import '../../core/services/purchase_service.dart';
+import '../../core/store/progress_store.dart';
 import '../../data/questions.dart';
-import '../practice/question_page.dart' show recordAnswer;
 import '../study/study_data.dart';
 
-class MockPage extends StatefulWidget {
+class MockPage extends ConsumerStatefulWidget {
   const MockPage({super.key});
 
   @override
-  State<MockPage> createState() => _MockPageState();
+  ConsumerState<MockPage> createState() => _MockPageState();
 }
 
-class _MockPageState extends State<MockPage> {
+class _MockPageState extends ConsumerState<MockPage> {
   List<Question>? _qs;
   int _i = 0;
   int _score = 0;
@@ -346,7 +347,13 @@ class _MockPageState extends State<MockPage> {
                   : () {
                       setState(() => _picked = i);
                       if (order[i] == q.correct) _score++;
-                      recordAnswer(q.mod, order[i] == q.correct, q.id);
+                      ref
+                          .read(progressProvider)
+                          .recordAnswer(
+                            q.mod,
+                            order[i] == q.correct,
+                            id: q.id,
+                          );
                       _persist(_i + 1);
                     },
             ),

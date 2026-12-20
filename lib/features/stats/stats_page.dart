@@ -1,20 +1,20 @@
-import 'dart:convert';
-
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import '../../core/l10n/strings.dart';
+import '../../core/store/progress_store.dart';
 import '../../data/questions.dart';
 import '../practice/practice_page.dart' show modKey;
 
-class StatsPage extends StatefulWidget {
+class StatsPage extends ConsumerStatefulWidget {
   const StatsPage({super.key});
 
   @override
-  State<StatsPage> createState() => _StatsPageState();
+  ConsumerState<StatsPage> createState() => _StatsPageState();
 }
 
-class _StatsPageState extends State<StatsPage> {
+class _StatsPageState extends ConsumerState<StatsPage> {
   Map<String, dynamic> _stats = {};
   int _best = -1;
   bool _loaded = false;
@@ -26,18 +26,18 @@ class _StatsPageState extends State<StatsPage> {
   }
 
   Future<void> _load() async {
+    final stats = ref.read(progressProvider).stats;
     final prefs = await SharedPreferences.getInstance();
-    final raw = prefs.getString('ekStats');
     setState(() {
-      _stats = raw == null ? {} : jsonDecode(raw) as Map<String, dynamic>;
+      _stats = stats;
       _best = prefs.getInt('ekMockBest') ?? -1;
       _loaded = true;
     });
   }
 
   Future<void> _reset() async {
+    await ref.read(progressProvider).clearStats();
     final prefs = await SharedPreferences.getInstance();
-    await prefs.remove('ekStats');
     await prefs.remove('ekMockBest');
     await _load();
   }
