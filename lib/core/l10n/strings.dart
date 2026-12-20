@@ -35,23 +35,40 @@ extension Tr on BuildContext {
       final forms = formMap == null ? null : formMap[k];
       final n = forms == null ? null : int.tryParse(v);
       if (forms != null && n != null) {
-        var f = n == 1
-            ? forms[0]
-            : n == 2
-                ? forms[1]
-                : (n >= 3 && n <= 10)
-                    ? forms[2]
-                    : forms[3];
-        if (n == 2 && forms.length > 4 && _arObliqueContext(s, '{$k}')) {
-          f = forms[4];
+        if (n == 0) {
+          s = s.replaceAll('{$k}', _zeroPhrase(forms));
+        } else {
+  var f = n == 1
+              ? forms[0]
+              : n == 2
+                  ? forms[1]
+                  : (n >= 3 && n <= 10)
+                      ? forms[2]
+                      : forms[3];
+          if (n == 2 && forms.length > 4 && _arObliqueContext(s, '{$k}')) {
+            f = forms[4];
+          }
+          s = s.replaceAll('{$k}', f.replaceAll('N', '$n'));
         }
-        s = s.replaceAll('{$k}', f.replaceAll('N', '$n'));
       } else {
         s = s.replaceAll('{$k}', v);
       }
     });
     return s;
   }
+}
+
+/// A count of nothing is a sentence, not a numeral with a noun.
+///
+/// Zero is not in the three-to-ten bucket and not in the eleven-plus bucket, so
+/// the picker used to hand it the many form, which is the accusative singular a
+/// count above ten takes. Arabic says "لا توجد أسئلة بعد" instead, and the
+/// plural comes from the table's own few form so the wording stays inside the
+/// table rather than being written again here.
+String _zeroPhrase(List<String> forms) {
+  final few = forms.length > 2 ? forms[2] : '';
+  final noun = few.replaceFirst(RegExp(r'^N\s*'), '');
+  return noun.isEmpty ? 'لا شيء بعد' : 'لا توجد $noun بعد';
 }
 
 /// Arabic prepositions that put a following dual into the oblique form
@@ -234,6 +251,7 @@ const Map<String, String> enStrings = {
   'readAloud': 'Read aloud',
   'bestScore': 'Best mock score: {n} / {of}',
   'answered': '{n} questions answered',
+  'answeredNone': 'No questions answered yet',
   'correctPct': '{n}% correct',
   'statsEmpty': 'Answer practice questions to see weak areas',
   'resetStats': 'Reset progress',
@@ -420,6 +438,7 @@ const Map<String, String> trStrings = {
   'readAloud': 'Sesli oku',
   'bestScore': 'En iyi deneme puanı: {n} / {of}',
   'answered': '{n} soru çözüldü',
+  'answeredNone': 'Henüz soru çözülmedi',
   'correctPct': '%{n} doğru',
   'statsEmpty': 'Zayıf alanlarınızı görmek için soru çözün',
   'resetStats': 'İlerlemeyi sıfırla',
@@ -604,6 +623,7 @@ const Map<String, String> arStrings = {
   'readAloud': 'قراءة بصوت عال',
   'bestScore': 'أفضل نتيجة تجريبية: {n} / {of}',
   'answered': '{n}',
+  'answeredNone': 'لم تحل أي سؤال بعد',
   'correctPct': '{n}% صحيحة',
   'statsEmpty': 'أجب عن أسئلة التدريب لترى نقاط ضعفك',
   'resetStats': 'إعادة تعيين التقدم',

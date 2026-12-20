@@ -67,7 +67,9 @@ class _StatsPageState extends State<StatsPage> {
         Card(
           child: ListTile(
             leading: const Icon(Icons.quiz_outlined),
-            title: Text(t('answered', {'n': '$total'})),
+            title: Text(total == 0
+                ? t('answeredNone')
+                : t('answered', {'n': '$total'})),
             subtitle: Text(
               total == 0
                   ? t('statsEmpty')
