@@ -77,3 +77,10 @@ Two things to read before the next audit reports them as findings:
   detector rule for this bank is *no Arabic characters AND no Turkish
   characters* (ı ş ğ ç ö ü); under that rule the count is zero. A detector that
   flags "5! = 120." as a missing translation teaches people to ignore it.
+
+## How much was looked at
+
+2,223 pairs were extracted and compared against their English, out of 4,564
+Arabic strings in this repo - about 49%. The pair set here is the Arabic
+explanations, which is where the app's teaching copy lives. Nothing was changed
+in this repo; the number is here so the counts above can be weighed.
