@@ -1,5 +1,4 @@
 import '../../core/services/ad_service.dart';
-import 'dart:convert';
 
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -9,7 +8,7 @@ import '../../core/config/iap_config.dart';
 import '../../core/l10n/strings.dart';
 import '../../core/widgets/exam_text.dart';
 import '../../core/services/purchase_service.dart';
-import '../../core/store/app_store.dart';
+import '../../core/store/progress_store.dart';
 import '../../data/questions.dart';
 import '../study/study_page.dart';
 import '../../core/theme/app_theme.dart';
@@ -207,10 +206,7 @@ class _PracticePageState extends ConsumerState<PracticePage> {
 
   List<Widget> _overview(BuildContext context, int missedCount) {
     final t = context.t;
-    final raw = ref.watch(prefsProvider).getString('ekStats');
-    final Map<String, dynamic> st = raw == null
-        ? {}
-        : jsonDecode(raw) as Map<String, dynamic>;
+    final Map<String, dynamic> st = ref.watch(progressProvider).stats;
     int solved(String m) => ((st[m] as List?)?[0] as num?)?.toInt() ?? 0;
     int right(String m) => ((st[m] as List?)?[1] as num?)?.toInt() ?? 0;
     final totalSolved = qMods.fold<int>(0, (a, m) => a + solved(m));
@@ -432,8 +428,7 @@ class _PracticePageState extends ConsumerState<PracticePage> {
   Widget build(BuildContext context) {
     final t = context.t;
     final pro = PurchaseService.proUnlocked;
-    final missed =
-        ref.watch(prefsProvider).getStringList('ekMissed') ?? const [];
+    final missed = ref.watch(progressProvider).missed;
     var list = questions.toList();
     if (_mod == 'missed') {
       list = list.where((q) => missed.contains(q.id)).toList();

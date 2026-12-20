@@ -1,63 +1,29 @@
 import '../../core/widgets/native_ad_card.dart';
-import 'dart:convert';
 
 import 'package:go_router/go_router.dart';
-import 'package:flutter/foundation.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:shared_preferences/shared_preferences.dart';
 
 import '../../core/config/iap_config.dart';
 import '../../core/l10n/strings.dart';
 import '../../core/services/ad_service.dart';
 import '../../core/services/purchase_service.dart';
+import '../../core/store/progress_store.dart';
 import '../../core/widgets/exam_text.dart';
 import '../../core/tts/speak.dart';
-import '../../data/missed.dart';
 import '../../data/questions.dart';
 import 'practice_page.dart' show modKey;
 
-
-/// True while the store screenshots are being rendered.
-///
-/// This app's progress is written by a free function that talks to
-/// SharedPreferences directly rather than by a store that owns it, so the gate
-/// has to live here. That is itself the finding: progress with no single owner
-/// can be written from anywhere, and nothing can assert what it should hold.
-/// `!kReleaseMode` keeps the flag out of a release build.
-const bool _captureMode =
-    bool.fromEnvironment('CAPTURE_MODE') && !kReleaseMode;
-
-Future<void> recordAnswer(String mod, bool ok, [String? id]) async {
-  if (_captureMode) return;
-  final prefs = await SharedPreferences.getInstance();
-  if (id != null) {
-    await prefs.setStringList(
-      'ekMissed',
-      updateMissed(prefs.getStringList('ekMissed') ?? const [], id, ok),
-    );
-  }
-  final raw = prefs.getString('ekStats');
-  final Map<String, dynamic> m = raw == null
-      ? {}
-      : jsonDecode(raw) as Map<String, dynamic>;
-  final cur = (m[mod] as List?) ?? [0, 0];
-  m[mod] = [
-    (cur[0] as num).toInt() + 1,
-    (cur[1] as num).toInt() + (ok ? 1 : 0),
-  ];
-  await prefs.setString('ekStats', jsonEncode(m));
-}
-
-class QuestionPage extends StatefulWidget {
+class QuestionPage extends ConsumerStatefulWidget {
   const QuestionPage({super.key, required this.questionId});
 
   final String questionId;
 
   @override
-  State<QuestionPage> createState() => _QuestionPageState();
+  ConsumerState<QuestionPage> createState() => _QuestionPageState();
 }
 
-class _QuestionPageState extends State<QuestionPage> {
+class _QuestionPageState extends ConsumerState<QuestionPage> {
   int? _picked;
   bool _recorded = false;
 
@@ -271,7 +237,13 @@ class _QuestionPageState extends State<QuestionPage> {
                         setState(() => _picked = i);
                         if (!_recorded) {
                           _recorded = true;
-                          recordAnswer(q.mod, order[i] == q.correct, q.id);
+                          ref
+                              .read(progressProvider)
+                              .recordAnswer(
+                                q.mod,
+                                order[i] == q.correct,
+                                id: q.id,
+                              );
                         }
                       },
               ),

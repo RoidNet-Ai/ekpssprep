@@ -2,6 +2,7 @@ import 'dart:convert';
 
 import 'package:shared_preferences/shared_preferences.dart';
 
+import '../../core/store/progress_store.dart';
 import '../../data/questions.dart';
 
 /// Study-progress estimate. It is a study estimate only and does not
@@ -19,7 +20,7 @@ class Readiness {
   }
 }
 
-/// [stats] is the decoded 'ekStats' map: mod -> [answered, correct].
+/// [stats] is the record [ProgressStore] holds: mod -> [answered, correct].
 /// Per subject: accuracy, weighted by how much of the bank was attempted
 /// (capped at 1). Averaged over subjects.
 Readiness readinessFrom(Map<String, dynamic> stats) {
@@ -42,17 +43,8 @@ Readiness readinessFrom(Map<String, dynamic> stats) {
   return Readiness(avg.round(), out);
 }
 
-Future<Readiness> loadReadiness() async {
-  final p = await SharedPreferences.getInstance();
-  final raw = p.getString('ekStats');
-  Map<String, dynamic> m = {};
-  if (raw != null) {
-    try {
-      m = jsonDecode(raw) as Map<String, dynamic>;
-    } catch (_) {}
-  }
-  return readinessFrom(m);
-}
+Readiness loadReadiness(SharedPreferences p) =>
+    readinessFrom(ProgressStore(p).stats);
 
 /// Suggested daily question goal from the bank size and days left.
 int suggestedGoal(int daysLeft) {

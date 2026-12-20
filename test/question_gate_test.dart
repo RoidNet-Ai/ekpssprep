@@ -1,8 +1,10 @@
 import 'package:ekpssprep/core/config/iap_config.dart';
+import 'package:ekpssprep/core/store/app_store.dart';
 import 'package:ekpssprep/core/services/ad_service.dart';
 import 'package:ekpssprep/core/services/purchase_service.dart';
 import 'package:ekpssprep/data/questions.dart';
 import 'package:ekpssprep/features/practice/question_page.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -26,10 +28,17 @@ void main() {
   });
 
   Future<void> pumpQuestion(WidgetTester tester, String id) async {
+    // The page records through ProgressStore, which reads the app's one
+    // SharedPreferences instance, so the page now needs the scope the app
+    // gives it.
+    final prefs = await SharedPreferences.getInstance();
     await tester.pumpWidget(
-      MaterialApp(
-        locale: const Locale('en'),
-        home: QuestionPage(questionId: id),
+      ProviderScope(
+        overrides: [prefsProvider.overrideWithValue(prefs)],
+        child: MaterialApp(
+          locale: const Locale('en'),
+          home: QuestionPage(questionId: id),
+        ),
       ),
     );
     await tester.pumpAndSettle();

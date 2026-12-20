@@ -30,7 +30,7 @@ class _StudyPageState extends State<StudyPage> {
 
   Future<void> _load() async {
     final p = await SharedPreferences.getInstance();
-    final r = await loadReadiness();
+    final r = loadReadiness(p);
     final d = p.getString('ekExamDate');
     if (!mounted) return;
     setState(() {
