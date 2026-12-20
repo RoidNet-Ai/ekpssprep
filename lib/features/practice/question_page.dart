@@ -2,6 +2,7 @@ import '../../core/widgets/native_ad_card.dart';
 import 'dart:convert';
 
 import 'package:go_router/go_router.dart';
+import 'package:flutter/foundation.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -15,7 +16,19 @@ import '../../data/missed.dart';
 import '../../data/questions.dart';
 import 'practice_page.dart' show modKey;
 
+
+/// True while the store screenshots are being rendered.
+///
+/// This app's progress is written by a free function that talks to
+/// SharedPreferences directly rather than by a store that owns it, so the gate
+/// has to live here. That is itself the finding: progress with no single owner
+/// can be written from anywhere, and nothing can assert what it should hold.
+/// `!kReleaseMode` keeps the flag out of a release build.
+const bool _captureMode =
+    bool.fromEnvironment('CAPTURE_MODE') && !kReleaseMode;
+
 Future<void> recordAnswer(String mod, bool ok, [String? id]) async {
+  if (_captureMode) return;
   final prefs = await SharedPreferences.getInstance();
   if (id != null) {
     await prefs.setStringList(

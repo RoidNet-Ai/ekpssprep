@@ -52,6 +52,13 @@ void _go(WidgetTester tester, String path) {
 }
 
 Future<void> _save(WidgetTester tester, String name) async {
+  // A frame is a function of the seed only if drawing it changes nothing in the
+  // store. This app writes its progress from a free function rather than a
+  // store, so the only way to see it is to read the keys before and after.
+  final shotPrefs = await SharedPreferences.getInstance();
+  final seededStoreAtShoot = <String, String>{
+    for (final k in shotPrefs.getKeys()) k: shotPrefs.get(k).toString(),
+  };
   final ro = tester.renderObject(find.byType(RepaintBoundary).first)
       as RenderRepaintBoundary;
   await tester.runAsync(() async {
@@ -60,6 +67,12 @@ Future<void> _save(WidgetTester tester, String name) async {
     final f = File('test/goldens/$name.png')..createSync(recursive: true);
     f.writeAsBytesSync(data!.buffer.asUint8List());
   });
+  for (final k in seededStoreAtShoot.keys) {
+    expect(shotPrefs.get(k).toString(), seededStoreAtShoot[k],
+        reason: 'drawing $name changed "$k": seeded ${seededStoreAtShoot[k]}, '
+            'stored ${shotPrefs.get(k)}. The frame shows the taps rather than '
+            'the seed; run with --dart-define=CAPTURE_MODE=true.');
+  }
 }
 
 Future<void> _pump(WidgetTester tester,
