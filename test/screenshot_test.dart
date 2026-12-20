@@ -51,14 +51,18 @@ void _go(WidgetTester tester, String path) {
   GoRouter.of(ctx).go(path);
 }
 
+/// The store as the seed left it, taken when `_pump` writes the seed and before
+/// any frame is drawn. A snapshot taken inside the save is taken after the taps
+/// that reached the screen, so a recorded answer would already be inside it and
+/// the check would pass on a frame that showed the walk rather than the seed.
+Map<String, String> _seedStore = const {};
+
 Future<void> _save(WidgetTester tester, String name) async {
   // A frame is a function of the seed only if drawing it changes nothing in the
   // store. This app writes its progress from a free function rather than a
-  // store, so the only way to see it is to read the keys before and after.
+  // store, so the only way to see it is to read the whole key set against the
+  // seed, including a key the walk added.
   final shotPrefs = await SharedPreferences.getInstance();
-  final seededStoreAtShoot = <String, String>{
-    for (final k in shotPrefs.getKeys()) k: shotPrefs.get(k).toString(),
-  };
   final ro = tester.renderObject(find.byType(RepaintBoundary).first)
       as RenderRepaintBoundary;
   await tester.runAsync(() async {
@@ -67,11 +71,20 @@ Future<void> _save(WidgetTester tester, String name) async {
     final f = File('test/goldens/$name.png')..createSync(recursive: true);
     f.writeAsBytesSync(data!.buffer.asUint8List());
   });
-  for (final k in seededStoreAtShoot.keys) {
-    expect(shotPrefs.get(k).toString(), seededStoreAtShoot[k],
-        reason: 'drawing $name changed "$k": seeded ${seededStoreAtShoot[k]}, '
-            'stored ${shotPrefs.get(k)}. The frame shows the taps rather than '
-            'the seed; run with --dart-define=CAPTURE_MODE=true.');
+  final now = <String, String>{
+    for (final k in shotPrefs.getKeys()) k: shotPrefs.get(k).toString(),
+  };
+  for (final k in {..._seedStore.keys, ...now.keys}) {
+    expect(
+      now[k],
+      _seedStore[k],
+      reason: _seedStore.containsKey(k)
+          ? 'drawing $name changed "$k": seeded ${_seedStore[k]}, stored '
+              '${now[k]}. The frame shows the taps rather than the seed; run '
+              'with --dart-define=CAPTURE_MODE=true.'
+          : 'drawing $name wrote "$k", which the seed does not have: '
+              '${now[k]}. A frame may not add to the store either.',
+    );
   }
 }
 
@@ -88,6 +101,7 @@ Future<void> _pump(WidgetTester tester,
     'ekMockBest': 22,
   });
   final prefs = await SharedPreferences.getInstance();
+  _seedStore = {for (final k in prefs.getKeys()) k: prefs.get(k).toString()};
   await tester.pumpWidget(
     ProviderScope(
       overrides: [prefsProvider.overrideWithValue(prefs)],
@@ -125,7 +139,12 @@ void main() {
       _go(tester, '/question/q8');
       await _settle(tester);
       await _save(tester, '${l}_contrast');
-    });
+      // Only the capture job asks for the walk, and it asks twice: STORE_SHOTS
+      // here and CAPTURE_MODE in the dart-define. A plain flutter test must not
+      // go red for a walk it never asked for, and a job that loses the define
+      // must not go green: it fails here, and one that loses both leaves an
+      // empty set for the count guard.
+    }, skip: Platform.environment['STORE_SHOTS'] != '1');
     testWidgets('screens $l', (tester) async {
       await _pump(tester, lang: l);
       _go(tester, '/onboarding');
@@ -164,6 +183,6 @@ void main() {
       await tester.drag(find.byType(ListView).first, const Offset(0, -250));
       await _settle(tester);
       await _save(tester, '${l}_settings');
-    });
+    }, skip: Platform.environment['STORE_SHOTS'] != '1');
   }
 }
