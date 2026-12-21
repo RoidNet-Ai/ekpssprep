@@ -21,7 +21,7 @@ jobs:
           cache: true
       - run: flutter pub get
       - name: Capture golden screens
-        run: flutter test --tags screenshots test/screenshot_test.dart
+        run: flutter test --tags screenshots test/screenshot_test.dart --dart-define=CAPTURE_MODE=true
       - run: pip install --quiet pillow
       - name: Frame 10 screenshots per locale and store
         run: python3 tool/make_store_images.py

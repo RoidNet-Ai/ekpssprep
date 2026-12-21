@@ -29,7 +29,12 @@ class _NativeAdCardState extends State<NativeAdCard> {
   @override
   void initState() {
     super.initState();
-    if (_isTest || PurchaseService.state.value.pro || !AdConfig.hasNative) {
+    // A capture draws no ad: the same refusal the banner makes, for the same
+    // reason, and in the widget rather than in the config.
+    if (AdConfig.captureMode ||
+        _isTest ||
+        PurchaseService.state.value.pro ||
+        !AdConfig.hasNative) {
       return;
     }
     _loadWhenReady();
@@ -67,6 +72,7 @@ class _NativeAdCardState extends State<NativeAdCard> {
 
   @override
   Widget build(BuildContext context) {
+    if (AdConfig.captureMode) return const SizedBox.shrink();
     return ValueListenableBuilder(
       valueListenable: PurchaseService.state,
       builder: (context, proState, _) {

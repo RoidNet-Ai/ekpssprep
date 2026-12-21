@@ -1,10 +1,23 @@
 import 'dart:io' show Platform;
 
+import 'package:flutter/foundation.dart';
+
 
 /// AdMob wiring. Muhammad creates this app's AdMob app and units and sends
 /// the IDs as a file; until they are pasted below, release builds keep
 /// serving Google's public test units so nothing breaks or misattributes.
 class AdConfig {
+  /// A capture build draws no ad at all.
+  ///
+  /// A store frame may not carry a creative that is not the app, and in a debug
+  /// or proof build that creative is Google's test ad. This is read by the
+  /// widgets that draw an ad rather than only by the call site that starts the
+  /// SDK: a config flag alone is the thing that is accidentally true, which is
+  /// what three apps turned out to be on 21 December. Compile-time define, and
+  /// a release build can never be a capture.
+  static const bool captureMode =
+      bool.fromEnvironment('CAPTURE_MODE') && !kReleaseMode;
+
   // Real IDs come from CI secrets via dart-define (never committed).
   // --dart-define=ADMOB_BANNER_ANDROID=... etc. Empty define = test units.
   static const String admobAppIdAndroid = '';

@@ -23,12 +23,15 @@ class _BannerAdBoxState extends State<BannerAdBox> {
   @override
   void initState() {
     super.initState();
+    // A capture draws no ad, and asks the SDK for none.
+    if (AdConfig.captureMode) return;
     AdService.ready.addListener(_start);
     WidgetsBinding.instance.addPostFrameCallback((_) => _start());
     AdService.init();
   }
 
   Future<void> _start() async {
+    if (AdConfig.captureMode) return;
     if (_disposed || _ad != null || !AdService.canRequestAds) return;
     if (PurchaseService.proUnlocked || !mounted) return;
     final width = MediaQuery.of(context).size.width.truncate();
@@ -76,6 +79,7 @@ class _BannerAdBoxState extends State<BannerAdBox> {
 
   @override
   Widget build(BuildContext context) {
+    if (AdConfig.captureMode) return const SizedBox.shrink();
     return ValueListenableBuilder(
       valueListenable: PurchaseService.state,
       builder: (context, proState, _) {
