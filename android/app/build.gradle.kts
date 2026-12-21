@@ -68,15 +68,15 @@ android {
 
     buildTypes {
         debug {
-            manifestPlaceholders["admobApplicationId"] = ""
+            manifestPlaceholders["admobApplicationId"] = "ca-app-pub-3940256099942544~3347511713"
         }
         // Profile (AOT, debug signing) is used for emulator evidence
         // recordings; without the placeholder the manifest merger fails.
         getByName("profile") {
-            manifestPlaceholders["admobApplicationId"] = ""
+            manifestPlaceholders["admobApplicationId"] = "ca-app-pub-3940256099942544~3347511713"
         }
         release {
-            manifestPlaceholders["admobApplicationId"] = releaseAdmobAppId ?: ""
+            manifestPlaceholders["admobApplicationId"] = releaseAdmobAppId ?: "ca-app-pub-3940256099942544~3347511713"
             isMinifyEnabled = true
             isShrinkResources = true
             proguardFiles(
@@ -95,7 +95,7 @@ android {
 
 // Refuse an invalid AdMob ID before processing or packaging a release.
 val requireAdmobAppIdForRelease by tasks.registering {
-    inputs.property("admobAppId", releaseAdmobAppId ?: "")
+    inputs.property("admobAppId", releaseAdmobAppId ?: "ca-app-pub-3940256099942544~3347511713")
     doLast {
         val id = inputs.properties.getValue("admobAppId") as String
         if (id.isEmpty() ||
