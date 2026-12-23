@@ -1,3 +1,4 @@
+import 'package:clock/clock.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'dart:math';
 
@@ -17543,7 +17544,7 @@ const _unlockDayKey = 'ekUnlockDay';
 String _unlockKey(String mod) => 'ekUnlock_$mod';
 
 String _todayKey() {
-  final n = DateTime.now();
+  final n = clock.now();
   return '${n.year}-${n.month}-${n.day}';
 }
 

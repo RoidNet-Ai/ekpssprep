@@ -1,3 +1,4 @@
+import 'package:clock/clock.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -46,7 +47,7 @@ class _StudyPageState extends State<StudyPage> {
   int? get _days {
     final e = _exam;
     if (e == null) return null;
-    final now = DateTime.now();
+    final now = clock.now();
     return DateTime(
       e.year,
       e.month,
@@ -55,7 +56,7 @@ class _StudyPageState extends State<StudyPage> {
   }
 
   Future<void> _pickDate() async {
-    final now = DateTime.now();
+    final now = clock.now();
     final d = await showDatePicker(
       context: context,
       initialDate: _exam ?? now.add(const Duration(days: 60)),

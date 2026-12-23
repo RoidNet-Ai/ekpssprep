@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'dart:io' show Platform;
 
+import 'package:clock/clock.dart';
 import 'package:flutter/foundation.dart';
 import 'package:google_mobile_ads/google_mobile_ads.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -23,7 +24,7 @@ class AdService {
   static bool _loading = false;
   static int _retry = 2;
   static DateTime? _lastShown;
-  static final DateTime _startedAt = DateTime.now();
+  static final DateTime _startedAt = clock.now();
   static AppOpenAd? _appOpen;
   static bool _aoLoading = false;
 
@@ -39,12 +40,12 @@ class AdService {
   /// True while the suppression window is open.
   static bool get suppressed {
     final t = _lastAdClosedAt;
-    return t != null && DateTime.now().difference(t) < _suppressWindow;
+    return t != null && clock.now().difference(t) < _suppressWindow;
   }
 
   /// Test hook: pretend a full-screen ad just closed.
   @visibleForTesting
-  static void debugMarkAdClosed() => _lastAdClosedAt = DateTime.now();
+  static void debugMarkAdClosed() => _lastAdClosedAt = clock.now();
 
   /// The whole app-open decision, as a pure function so it can be tested.
   /// [coldStart] is a first launch of the process; otherwise the app has to
@@ -73,7 +74,7 @@ class AdService {
   static const _aoCountKey = 'ad_ao_count';
 
   static String _today() {
-    final n = DateTime.now();
+    final n = clock.now();
     return '${n.year}-${n.month.toString().padLeft(2, '0')}-${n.day.toString().padLeft(2, '0')}';
   }
 
@@ -236,7 +237,7 @@ class AdService {
   /// 4 per day, and never in the first 90 seconds of a session.
   static Future<void> maybeShowInterstitial() async {
     if (!canRequestAds || await isPremium()) return;
-    if (DateTime.now().difference(_startedAt).inSeconds < 90) return;
+    if (clock.now().difference(_startedAt).inSeconds < 90) return;
     if (!await _underDayCap(_interDayKey, _interCountKey, 4)) return;
     final ad = _interstitial;
     final last = _lastShown;
@@ -245,7 +246,7 @@ class AdService {
       return;
     }
     if (last != null &&
-        DateTime.now().difference(last) < const Duration(minutes: 3)) {
+        clock.now().difference(last) < const Duration(minutes: 3)) {
       return;
     }
     if (suppressed) return; // another full-screen ad just closed
@@ -254,23 +255,23 @@ class AdService {
     ad.fullScreenContentCallback = FullScreenContentCallback(
       onAdDismissedFullScreenContent: (a) {
         a.dispose();
-        _lastAdClosedAt = DateTime.now();
+        _lastAdClosedAt = clock.now();
         _loadInterstitial();
       },
       onAdFailedToShowFullScreenContent: (a, e) {
         a.dispose();
-        _lastAdClosedAt = DateTime.now();
+        _lastAdClosedAt = clock.now();
         _loadInterstitial();
       },
     );
-    _lastShown = DateTime.now();
+    _lastShown = clock.now();
     await ad.show();
   }
 
   // ---------------- app open (capped) ----------------
 
   static Future<void> onAppPaused() {
-    _pausedAt = DateTime.now();
+    _pausedAt = clock.now();
     return _loadAppOpen();
   }
 
@@ -282,7 +283,7 @@ class AdService {
     if (!await _underDayCap(_aoDayKey, _aoCountKey, 3)) return;
     final p = await SharedPreferences.getInstance();
     final last = p.getInt(_aoLastKey) ?? 0;
-    if (DateTime.now().millisecondsSinceEpoch - last < 4 * 3600 * 1000) return;
+    if (clock.now().millisecondsSinceEpoch - last < 4 * 3600 * 1000) return;
     if (_appOpen != null || _aoLoading) return;
     _aoLoading = true;
     AppOpenAd.load(
@@ -310,7 +311,7 @@ class AdService {
       ad.dispose();
       return;
     }
-    final now = DateTime.now();
+    final now = clock.now();
     final pausedAt = _pausedAt;
     _pausedAt = null;
     if (!appOpenAllowed(now: now, pausedAt: pausedAt, lastAdClosedAt: _lastAdClosedAt)) {
@@ -324,17 +325,17 @@ class AdService {
       return; // never stack two full-screen ads
     }
     final p = await SharedPreferences.getInstance();
-    await p.setInt(_aoLastKey, DateTime.now().millisecondsSinceEpoch);
+    await p.setInt(_aoLastKey, clock.now().millisecondsSinceEpoch);
     await _bumpDay(_aoDayKey, _aoCountKey);
-    _lastShown = DateTime.now();
+    _lastShown = clock.now();
     ad.fullScreenContentCallback = FullScreenContentCallback(
       onAdDismissedFullScreenContent: (a) {
         a.dispose();
-        _lastAdClosedAt = DateTime.now();
+        _lastAdClosedAt = clock.now();
       },
       onAdFailedToShowFullScreenContent: (a, _) {
         a.dispose();
-        _lastAdClosedAt = DateTime.now();
+        _lastAdClosedAt = clock.now();
       },
     );
     ad.show();
@@ -364,12 +365,12 @@ class AdService {
           ad.fullScreenContentCallback = FullScreenContentCallback(
             onAdDismissedFullScreenContent: (a) {
               a.dispose();
-              _lastAdClosedAt = DateTime.now();
+              _lastAdClosedAt = clock.now();
               finish(true);
             },
             onAdFailedToShowFullScreenContent: (a, _) {
               a.dispose();
-              _lastAdClosedAt = DateTime.now();
+              _lastAdClosedAt = clock.now();
               finish(false);
             },
           );

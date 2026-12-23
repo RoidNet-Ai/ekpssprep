@@ -1,5 +1,6 @@
 import 'dart:async';
 
+import 'package:clock/clock.dart';
 import 'package:go_router/go_router.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
@@ -50,7 +51,7 @@ class _MockPageState extends ConsumerState<MockPage> {
   }
 
   int _remaining() =>
-      ((_deadlineMs - DateTime.now().millisecondsSinceEpoch) / 1000).ceil();
+      ((_deadlineMs - clock.now().millisecondsSinceEpoch) / 1000).ceil();
 
   Future<void> _persist(int index) => saveMockSnapshot(
     MockSnapshot(
@@ -74,7 +75,7 @@ class _MockPageState extends ConsumerState<MockPage> {
   void _start() {
     final base = 30 * 60;
     final secs = base + base * _extra ~/ 3;
-    _deadlineMs = DateTime.now().millisecondsSinceEpoch + secs * 1000;
+    _deadlineMs = clock.now().millisecondsSinceEpoch + secs * 1000;
     _left = secs;
     final shuffled = questions.toList()..shuffle();
     setState(() {
