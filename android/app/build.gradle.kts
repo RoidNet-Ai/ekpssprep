@@ -76,7 +76,14 @@ android {
             manifestPlaceholders["admobApplicationId"] = "ca-app-pub-3940256099942544~3347511713"
         }
         release {
-            manifestPlaceholders["admobApplicationId"] = releaseAdmobAppId ?: "ca-app-pub-3940256099942544~3347511713"
+            if (releaseAdmobAppId == null &&
+                gradle.startParameter.taskNames.any { it.contains("Release", true) }) {
+                throw GradleException(
+                    "ADMOB: a release build needs ADMOB_APP_ID_ANDROID " +
+                        "(-PADMOB_APP_ID_ANDROID=<this app's app id>). There is no test-id fallback."
+                )
+            }
+            manifestPlaceholders["admobApplicationId"] = releaseAdmobAppId ?: ""
             isMinifyEnabled = true
             isShrinkResources = true
             proguardFiles(
@@ -95,7 +102,7 @@ android {
 
 // Refuse an invalid AdMob ID before processing or packaging a release.
 val requireAdmobAppIdForRelease by tasks.registering {
-    inputs.property("admobAppId", releaseAdmobAppId ?: "ca-app-pub-3940256099942544~3347511713")
+    inputs.property("admobAppId", releaseAdmobAppId ?: "")
     doLast {
         val id = inputs.properties.getValue("admobAppId") as String
         if (id.isEmpty() ||

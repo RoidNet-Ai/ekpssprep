@@ -53,7 +53,8 @@ jobs:
       - name: Build release APK (x86_64 for emulator; R8 + same keep rules)
         run: |
           flutter pub get
-          flutter build apk --release --target-platform android-x64
+          flutter build apk --release --target-platform android-x64 \
+            -PADMOB_APP_ID_ANDROID=${{ secrets.ADMOB_APP_ID_ANDROID }}
 
       - name: Free build intermediates
         run: |
