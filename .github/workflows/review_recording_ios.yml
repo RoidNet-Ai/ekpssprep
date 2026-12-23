@@ -64,6 +64,7 @@ jobs:
             --dart-define-from-file=revenuecat.dart_defines.json
       - name: Record review flow
         run: |
+          set -o pipefail
           mkdir -p review-recording
           xcrun simctl io "${{ steps.sim.outputs.udid }}" recordVideo \
             --codec=h264 --force review-recording/raw.mp4 &
