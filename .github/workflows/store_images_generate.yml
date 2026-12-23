@@ -21,10 +21,25 @@ jobs:
           cache: true
       - run: flutter pub get
       - name: Capture golden screens
-        run: flutter test --tags screenshots test/screenshot_test.dart --dart-define=CAPTURE_MODE=true
+        # --update-goldens on purpose: these captures are the app's store art,
+        # committed so the frames can be rebuilt from the commit that shot them.
+        # Without it a clock pin turns this job red instead of rewriting them,
+        # which is a run that cannot do the one thing it exists for.
+        run: flutter test --tags screenshots --update-goldens test/screenshot_test.dart --dart-define=CAPTURE_MODE=true
       - run: pip install --quiet pillow
       - name: Frame 10 screenshots per locale and store
         run: python3 tool/make_store_images.py
+      # The commit below is how this repo keeps its captures; the artifact is so a
+      # run can be looked at without checking the branch out.
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: store-frames
+          path: |
+            test/goldens
+            store/frames
+          if-no-files-found: error
+
       - name: Commit generated images to this branch
         run: |
           git config user.name "github-actions[bot]"
