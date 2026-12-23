@@ -30,7 +30,7 @@ class ExamText extends StatelessWidget {
           textAlign: TextAlign.left,
           style: base.copyWith(
             fontFamily: 'Roboto',
-            fontFamilyFallback: const ['Almarai'],
+            fontFamilyFallback: const ['Almarai', 'AppGlyphs'],
           ),
         ),
       ),

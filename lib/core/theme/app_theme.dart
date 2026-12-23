@@ -85,9 +85,13 @@ class AppTheme {
 
   /// Applies the Arabic font family when the active language is Arabic.
   static ThemeData forLang(ThemeData base, String lang) {
-    if (lang != 'ar') return base;
-    return base.copyWith(
-      textTheme: base.textTheme.apply(fontFamily: 'Almarai'),
+    final themed = lang == 'ar'
+        ? base.copyWith(textTheme: base.textTheme.apply(fontFamily: 'Almarai'))
+        : base;
+    // AppGlyphs carries the maths and superscript characters the question banks
+    // use and the text faces do not: a fallback, so nothing else changes.
+    return themed.copyWith(
+      textTheme: themed.textTheme.apply(fontFamilyFallback: const ['AppGlyphs']),
     );
   }
 }

@@ -58,6 +58,9 @@ flutter:
   assets:
     - assets/icon/icon.png
   fonts:
+    - family: AppGlyphs
+      fonts:
+        - asset: assets/fonts/app_glyphs.ttf
     - family: Almarai
       fonts:
         - asset: assets/fonts/almarai/Almarai-Light.ttf
