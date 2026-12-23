@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Frame the real golden captures (test/goldens/<lang>_<scene>.png, produced by
+"""Frame the real golden captures (test/captures/<lang>_<scene>.png, produced by
 test/screenshot_test.dart) into store screenshots: 10 per locale for Google
 Play (1080x1920), iPhone 6.7" (1290x2796) and iPad 13" (2064x2752).
 
@@ -21,7 +21,7 @@ import sys
 from PIL import Image, ImageDraw, ImageFont
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-GOLD = os.path.join(ROOT, "test", "goldens")
+GOLD = os.path.join(ROOT, "test", "captures")
 
 BG1 = (8, 22, 44)
 BG2 = (32, 70, 128)

@@ -36,9 +36,9 @@ void shotTest(String description, Future<void> Function(WidgetTester tester) bod
 
 /// Store screenshots. Run locally with:
 ///   flutter test --tags screenshots test/screenshot_test.dart
-/// The captures land in test/goldens/ and are committed on purpose: the
+/// The captures land in test/captures/ and are committed on purpose: the
 /// store-image workflow (.github/workflows/store_images_generate.yml) runs
-/// this test, builds the frames, then commits test/goldens back to the
+/// this test, builds the frames, then commits test/captures back to the
 /// branch it was dispatched on. Nothing ignores that directory.
 
 Future<void> _loadFonts() async {
@@ -88,7 +88,7 @@ Future<void> _save(WidgetTester tester, String name) async {
   await tester.runAsync(() async {
     final img = await ro.toImage(pixelRatio: 3.0);
     final data = await img.toByteData(format: ui.ImageByteFormat.png);
-    final f = File('test/goldens/$name.png')..createSync(recursive: true);
+    final f = File('test/captures/$name.png')..createSync(recursive: true);
     f.writeAsBytesSync(data!.buffer.asUint8List());
   });
   final now = <String, String>{
