@@ -17,6 +17,23 @@ import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+import 'package:clock/clock.dart';
+
+/// The instant every frame is drawn at: the day the set was shot. These screens
+/// print dates and countdowns, so a capture taken on the wall clock asserts that
+/// day - a countdown moves a day per day and the frame goes red with no commit
+/// to blame. The harness pins the clock here; lib/ reads it through clock.now().
+final DateTime kShotAt = DateTime.utc(2026, 12, 21, 9, 30);
+
+/// A capture test with the clock frozen at [kShotAt] for the whole body, so
+/// every date on every frame comes from the pin and not from the runner.
+void shotTest(String description, Future<void> Function(WidgetTester tester) body,
+    {dynamic skip, Timeout? timeout}) {
+  testWidgets(description,
+      (tester) => withClock(Clock.fixed(kShotAt), () => body(tester)),
+      skip: skip, timeout: timeout);
+}
+
 /// Store screenshots. Run locally with:
 ///   flutter test --tags screenshots test/screenshot_test.dart
 /// The captures land in test/goldens/ and are committed on purpose: the
@@ -137,7 +154,7 @@ void main() {
   });
 
   for (final l in supportedLangCodes) {
-    testWidgets('contrast $l', (tester) async {
+    shotTest('contrast $l', (tester) async {
       await _pump(tester, lang: l, theme: 'contrast', scale: 1.3);
       _go(tester, '/question/q8');
       await _settle(tester);
@@ -148,7 +165,7 @@ void main() {
       // must not go green: it fails here, and one that loses both leaves an
       // empty set for the count guard.
     }, skip: Platform.environment['STORE_SHOTS'] != '1');
-    testWidgets('screens $l', (tester) async {
+    shotTest('screens $l', (tester) async {
       await _pump(tester, lang: l);
       _go(tester, '/onboarding');
       await _settle(tester);
