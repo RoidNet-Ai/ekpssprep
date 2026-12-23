@@ -153,12 +153,25 @@ def frame(lang, scene, title, sub, w, h, phone_w_frac):
 
 
 def main():
+    # The set is the frame plan: every language in CAPS, every scene in SCENES.
+    # A missing capture is named below; this is the count of what the set owes,
+    # so a language dropped from CAPS fails as loudly as a file that is absent -
+    # the store would otherwise get ten frames in two languages and nothing would
+    # say a third was owed.
+    owed = len(CAPS) * len(SCENES)
     missing = [f"{lang}_{s}.png" for lang in CAPS for s in SCENES
                if not os.path.exists(os.path.join(GOLD, f"{lang}_{s}.png"))]
     if missing:
-        print("missing golden captures:", ", ".join(missing))
+        print("capture set shrank: %d of %d frames missing from %s: %s"
+              % (len(missing), owed, GOLD, ", ".join(missing[:10])))
         print("run: flutter test --tags screenshots test/screenshot_test.dart")
         return 1
+    have = [f for f in os.listdir(GOLD) if f.endswith(".png")]
+    if len(have) < owed:
+        print("capture set shrank: %d captures in %s, %d frames owed"
+              % (len(have), GOLD, owed))
+        return 1
+    print("%d of %d frames present" % (len(have), owed))
     for lang, caps in CAPS.items():
         play_dir = os.path.join(ROOT, "fastlane", "metadata", "android",
                                 PLAY_LOC[lang], "images", "phoneScreenshots")
