@@ -15,6 +15,7 @@ Outputs (committed):
 Feature graphics and header/search assets already exist per locale and are
 not regenerated here.
 """
+import importlib.util
 import os
 import sys
 
@@ -33,47 +34,39 @@ CIRCLE = (58, 66, 52)
 # Scene order: the first three are what search results show, so they lead
 # with the subject list, an answered question with its explanation, and the
 # mock exam.
-SCENES = ["library", "answered", "mock", "onboarding", "question",
-          "glossary", "examfacts", "stats", "settings", "contrast"]
 
-CAPS = {
-    "en": [
-        ("1,111 questions, 5 subjects", "Five subjects, each with its own bank"),
-        ("See the answer, learn why", "A short explanation under each question"),
-        ("Mock exams with a timer", "30 questions from all subjects, like the real exam"),
-        ("Made for EKPSS candidates", "Large text and read-aloud questions"),
-        ("Clear, readable questions", "Questions in Turkish, like the exam"),
-        ("Study cards", "Topic summaries at hand"),
-        ("Exam facts", "Based on the official ÖSYM guide"),
-        ("Track your progress", "Your accuracy, subject by subject"),
-        ("Text size and theme", "Settings for comfortable reading"),
-        ("High-contrast theme", "A sharper screen for low vision"),
-    ],
-    "tr": [
-        ("1.111 soru, 5 ders", "Her dersin kendi soru bankası"),
-        ("Cevabı gör, nedenini öğren", "Her sorunun altında kısa açıklama"),
-        ("Süreli deneme sınavları", "Tüm derslerden 30 soru, gerçek sınav gibi"),
-        ("EKPSS adayları için", "Büyük yazı ve sesli okunan sorular"),
-        ("Sade ve okunaklı sorular", "Sorular sınavdaki gibi Türkçe"),
-        ("Bilgi kartları", "Konu özetleri elinin altında"),
-        ("Sınav bilgileri", "ÖSYM kılavuzuna dayalı bilgiler"),
-        ("İlerlemeni takip et", "Ders ders doğru oranın"),
-        ("Yazı boyutu ve tema", "Rahat okuma için ayarlar"),
-        ("Yüksek kontrast tema", "Zor görenler için net ekran"),
-    ],
-    "ar": [
-        ("١١١١ سؤالًا و٥ مواد", "لكل مادة بنك أسئلتها"),
-        ("اعرف الإجابة وافهم السبب", "شرح مختصر تحت كل سؤال"),
-        ("اختبارات تجريبية بمؤقّت", "٣٠ سؤالًا من كل المواد كالامتحان الحقيقي"),
-        ("مصمم لمرشحي EKPSS", "خط كبير وأسئلة تُقرأ صوتيًا"),
-        ("أسئلة واضحة ومقروءة", "الأسئلة بالتركية كالامتحان"),
-        ("بطاقات المراجعة", "ملخصات المواضيع بين يديك"),
-        ("معلومات الامتحان", "مبنية على دليل ÖSYM الرسمي"),
-        ("تابع تقدمك", "نسبة صوابك مادة بمادة"),
-        ("حجم الخط والمظهر", "إعدادات لقراءة مريحة"),
-        ("مظهر عالي التباين", "شاشة أوضح لضعاف البصر"),
-    ],
-}
+# The copy lives in store/screenshots/tools/set_config.py so a gate can read it
+# and the set can be re-shot from a description rather than from this file.
+_spec = importlib.util.spec_from_file_location(
+    "set_config", os.path.join(ROOT, "store", "screenshots", "tools", "set_config.py"))
+_cfg = importlib.util.module_from_spec(_spec)
+_spec.loader.exec_module(_cfg)
+CAPS = _cfg.CAPTIONS
+SCENES = _cfg.SCENES
+
+
+def refuse_claims():
+    """Run the fleet's copy gates over this set before drawing anything.
+
+    The sheet is checked out beside the app; if it is not importable this
+    refuses rather than drawing ungated, because a gate that silently skips is
+    how "252 free" shipped in another app's art.
+    """
+    sheet = os.environ.get("SHEET_DIR") or os.path.abspath(
+        os.path.join(ROOT, "..", "roidnet-workflows", "store-sheet"))
+    if os.path.isdir(os.path.join(sheet, "store-sheet")):
+        sheet = os.path.join(sheet, "store-sheet")
+    if not os.path.isdir(os.path.join(sheet, "sheet")):
+        raise SystemExit("copy gates not importable: set SHEET_DIR to a "
+                         "roidnet-workflows checkout (looked in %s)" % sheet)
+    sys.path.insert(0, sheet)
+    from sheet import gates
+    problems = gates.no_price_claims(_cfg.as_frames()) or []
+    if problems:
+        for p in (problems if isinstance(problems, (list, tuple)) else [problems]):
+            print("REFUSED:", p)
+        raise SystemExit(1)
+    print("copy gates: clean")
 
 PLAY_LOC = {"en": "en-US", "tr": "tr-TR", "ar": "ar"}
 
