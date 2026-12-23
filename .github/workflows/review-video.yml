@@ -78,6 +78,7 @@ jobs:
 
       - name: Record externally-driven walk
         run: |
+          set -o pipefail
           mkdir -p out
           rm -f /tmp/review_raw.mov
           set +e
