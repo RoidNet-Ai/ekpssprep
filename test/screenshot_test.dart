@@ -19,7 +19,10 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 /// Store screenshots. Run locally with:
 ///   flutter test --tags screenshots test/screenshot_test.dart
-/// Output lands in test/goldens/ (excluded from git).
+/// The captures land in test/goldens/ and are committed on purpose: the
+/// store-image workflow (.github/workflows/store_images_generate.yml) runs
+/// this test, builds the frames, then commits test/goldens back to the
+/// branch it was dispatched on. Nothing ignores that directory.
 
 Future<void> _loadFonts() async {
   final icons = await File('test/fonts/MaterialIcons-Regular.otf').readAsBytes();
