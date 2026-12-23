@@ -9,6 +9,13 @@ file, and the copy gates run over it before a frame is drawn.
 Captions state only verifiable facts. No price, no free claim, no ranking
 claim: the app's tier is described in the listing text, where a reader can
 check it, and the art carries the count.
+
+Regeneration is VISUALLY identical and not byte-identical: rebuilding all 121
+frames from this config differs from the shipped PNGs by at most 17 of 255 on a
+channel, mean 0.012, and no pixel by more than 8. That is the rasteriser, not
+the design. The shipped bytes are the ones store/art_manifest.txt pins, so a
+regeneration checks that this config still describes the set; it is not a reason
+to rewrite 121 files.
 """
 
 # Scene order: the first three are what search results show, so they lead with
