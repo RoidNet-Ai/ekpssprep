@@ -7734,7 +7734,7 @@ const List<Question> questions = [
     ],
     correct: 2,
     expEn: 'Soru eki \'mi\' her zaman ayrı yazılır; \'okudunmu\' yanlıştır, doğrusu \'okudun mu?\' şeklindedir.',
-    expAr: 'لاحقة السؤال تُكتب منفصلة دائماً؛ الصواب \'okudun mu?\'.',
+    expAr: 'لاحقة السؤال تُكتب منفصلة دائماً؛ الصواب \u2066\'okudun mu?\'\u2069.',
   ),
   Question(
     id: 'q564',
@@ -16794,7 +16794,7 @@ const List<Question> questions = [
     id: 'q1131',
     mod: 'turkce',
     qEn: '\'Gel!\' cümlesindeki fiil hangi kiptedir?',
-    qAr: 'في أي صيغة الفعل في جملة \'تعال!\' (Gel!)؟',
+    qAr: 'في أي صيغة الفعل في جملة \'تعال!\' (\u2066Gel!\u2069)؟',
     choicesEn: ['Şart kipi', 'Gereklilik kipi', 'İstek kipi', 'Emir kipi'],
     choicesAr: ['صيغة الشرط', 'صيغة الوجوب', 'صيغة الرجاء', 'صيغة الأمر'],
     correct: 3,
