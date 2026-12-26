@@ -1,3 +1,7 @@
+// STATUS 24 Dec 2026: this capture test FAILS at head with its own gate.
+// The failure is an expect() on a JSON map the test builds itself
+// ('{"turkce":[10,8],"mat":[9,6],...}') rather than on the rendered frame.
+// Diagnosed, not fixed.
 @Tags(['screenshots'])
 library;
 
